@@ -7,7 +7,6 @@
 (let ((file-name-handler-alist nil))
   (setq gc-cons-threshold 10000000000)
 (defalias 'yes-or-no-p 'y-or-n-p)
-(setq default-directory "/Users/app/Git/")
 (require 'package)
 (setq-default tab-width 4)
 (add-to-list 'package-archives
@@ -259,19 +258,11 @@
   :ensure t
   :bind ("C-x C-1" . zoom-mode))
 
-;; (use-package dimmer
-;;   :ensure t
-;;   :config (dimmer-configure-hydra)
-;;   :hook ((zoom-mode) . dimmer-mode))
-
 (use-package which-key
   :ensure t
   :diminish
   :hook (after-init . which-key-mode))
 
-;; (use-package srefactor
-;;   :ensure t
-;;   :bind ("C-c r" . srefactor-refactor-at-point))
 
 (use-package lsp-mode
   :ensure t
@@ -286,11 +277,6 @@
   (custom-set-variables
    '(lsp-ui-doc-enable nil)))
 
-;; (use-package editorconfig
-;;   :ensure t
-;;   :diminish
-;;   :config
-;;   (editorconfig-mode 1))
 
 ;; (use-package cquery
 ;;   :ensure t
@@ -646,8 +632,6 @@
 	  ("\\subparagraph{%s}" . "\\subparagraph*{%s}"))))
  '(org-latex-default-packages-alist
    '(("AUTO" "inputenc" t
-	  ("pdflatex"))
-	 ("T2A" "fontenc" t
 	  ("pdflatex"))
 	 ("english" "babel" t
 	  ("pdflatex"))
