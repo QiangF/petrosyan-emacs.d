@@ -193,8 +193,8 @@
    ("M-] M-]" . sp-forward-slurp-sexp)
    ("M-[ M-]" . sp-backward-barf-sexp)
    ("M-] M-[" . sp-forward-barf-sexp)
-   ("C-v C-u" . sp-unwrap-sexp)
-   ("C-v C-r" . sp-rewrap-sexp)
+   ("M-] M-p" . sp-unwrap-sexp)
+   ("M-[ M-p" . sp-rewrap-sexp)
    :config
    (require 'smartparens-config)
    ;; markdown
