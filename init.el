@@ -51,7 +51,7 @@
 (use-package bind-key
   :ensure t)
 
-(bind-key "s-z" 'repeat)
+(bind-key "C-z" 'repeat)
 
 (use-package key-chord
   :ensure t)
@@ -122,7 +122,7 @@
   :hook ((prog-mode LaTeX-mode org-mode) . company-mode)
   :config
  (custom-set-variables
- '(company-idle-delay 2)
+ '(company-idle-delay 3)
  '(company-show-numbers t)
  '(company-echo-delay 2)
  '(company-minimum-prefix-length 3)
@@ -225,7 +225,9 @@
 	 (sp-local-pair "/" "/" :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
 	 (sp-local-pair "~" "~" :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
 	 (sp-local-pair "=" "=" :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-	 (sp-local-pair "\\[" "\\]")))
+	 (sp-local-pair "\\[" "\\]")
+	 (sp-local-pair "\\(" "\\)")
+	 (sp-local-pair "\emph{" "}")))
 
  (use-package drag-stuff
    :ensure t
@@ -561,6 +563,11 @@
 (use-package avy
   :ensure t)
 
+
+(use-package esh-autosuggest
+  :hook (eshell-mode . esh-autosuggest-mode)
+  :ensure t)
+
 (use-package elpy
   :ensure t)
 
@@ -597,6 +604,7 @@
  '(company-transformers
    '(company-sort-by-occurrence company-sort-by-backend-importance))
  '(helm-boring-buffer-regexp-list '("\\` " "\\`\\*helm" "\\`\\*Echo Area" "\\`\\*Minibuf"))
+ '(indicate-empty-lines t)
  '(inhibit-default-init t)
  '(inhibit-startup-buffer-menu t)
  '(inhibit-startup-echo-area-message "app")
@@ -605,6 +613,7 @@
  '(lsp-ui-doc-position 'bottom)
  '(lsp-ui-doc-use-webkit t)
  '(org-agenda-files nil)
+ '(org-highlight-latex-and-related '(native latex script entities))
  '(org-latex-classes
    '(("article" "\\documentclass[11pt]{article}"
 	  ("\\section{%s}" . "\\section*{%s}")
@@ -640,8 +649,10 @@
 	 ("" "grffile" nil nil)
 	 ("" "longtable" nil nil)
 	 ("" "capt-of" nil nil)))
+ '(org-src-fontify-natively t)
  '(package-selected-packages
-   '(edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
+   '(esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
+ '(tool-bar-mode nil)
  '(yas-global-mode 1)
  '(yas-use-menu 'abbreviate)
  '(yas-verbosity 3 t)
