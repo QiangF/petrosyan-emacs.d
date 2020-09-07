@@ -585,6 +585,9 @@
 (global-set-key (kbd "<C-wheel-down>") 'nil)
 (global-set-key (kbd "<C-wheel-up>") 'nil)
 
+(global-set-key (kbd "M-w w") 'kill-ring-save)
+(global-set-key (kbd "M-w q") 'kill)
+(global-set-key (kbd "M-w e") 'yank)
 (provide 'init)
 (setq gc-cons-threshold 1000000))
 (custom-set-variables
@@ -592,7 +595,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(company-auto-complete-chars 'ignore)
+ '(company-auto-commit-chars 'ignore)
  '(company-echo-delay 1 t)
  '(company-idle-delay 0.3)
  '(company-minimum-prefix-length 2)
