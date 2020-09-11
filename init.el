@@ -584,7 +584,7 @@
 
 (global-set-key (kbd "<C-wheel-down>") 'nil)
 (global-set-key (kbd "<C-wheel-up>") 'nil)
-
+(global-unset-key (kbd "M-w"))
 (global-set-key (kbd "M-w w") 'kill-ring-save)
 (global-set-key (kbd "M-w q") 'kill)
 (global-set-key (kbd "M-w e") 'yank)
