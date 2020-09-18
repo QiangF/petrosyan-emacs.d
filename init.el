@@ -33,6 +33,10 @@
 (setq kill-buffer-query-functions
 	  (delq 'process-kill-buffer-query-function
 			kill-buffer-query-functions))
+(global-unset-key (kbd "M-w"))
+(global-set-key (kbd "M-w w") 'kill-ring-save)
+(global-set-key (kbd "M-w q") 'kill-region)
+(global-set-key (kbd "M-w e") 'yank)
 
 (eval-when-compile
   (require 'use-package))
@@ -585,9 +589,7 @@
 (global-set-key (kbd "<C-wheel-down>") 'nil)
 (global-set-key (kbd "<C-wheel-up>") 'nil)
 
-(global-set-key (kbd "M-w w") 'kill-ring-save)
-(global-set-key (kbd "M-w q") 'kill)
-(global-set-key (kbd "M-w e") 'yank)
+
 (provide 'init)
 (setq gc-cons-threshold 1000000))
 (custom-set-variables
@@ -615,6 +617,8 @@
  '(lsp-ui-doc-enable nil)
  '(lsp-ui-doc-position 'bottom)
  '(lsp-ui-doc-use-webkit t)
+ '(mac-command-modifier 'super)
+ '(mac-option-modifier 'meta)
  '(org-agenda-files nil)
  '(org-highlight-latex-and-related '(native latex script entities))
  '(org-latex-classes
