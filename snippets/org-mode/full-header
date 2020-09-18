@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: full-header
+# key: <full
+# --
+#+TITLE: ${1:TITLE}
+#+AUTHOR: Aleksandr Petrosyan
+#+OPTIONS: toc:nil
+
