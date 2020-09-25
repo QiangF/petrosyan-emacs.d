@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: includegraphics
+# key: incg
+# --
+\includegraphics[width=\columnwidth]{.illustrations/${1:file}.pdf}
