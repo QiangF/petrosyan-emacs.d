@@ -37,6 +37,10 @@
 (global-set-key (kbd "M-w w") 'kill-ring-save)
 (global-set-key (kbd "M-w q") 'kill-region)
 (global-set-key (kbd "M-w e") 'yank)
+(global-set-key (kbd "<C-i>") 'indent-for-tab-command)
+(global-set-key (kbd "C-v") 'nil)
+(bind-key "C-z" 'repeat)
+
 
 (eval-when-compile
   (require 'use-package))
@@ -55,7 +59,6 @@
 (use-package bind-key
   :ensure t)
 
-(bind-key "C-z" 'repeat)
 
 (use-package key-chord
   :ensure t)
@@ -79,7 +82,6 @@
   :pin melpa
   :commands (esup))
 
-(global-set-key (kbd "C-v") 'nil)
 (use-package flyspell
   :ensure t
   :defer 5
@@ -295,8 +297,6 @@
 ;;   :config (setq ccls-executable "/usr/local/bin/ccls"))
 
 
-
-
 (use-package rainbow-delimiters
   :ensure t
   :hook ((prog-mode LaTeX-mode org-mode) . rainbow-delimiters-mode))
@@ -309,9 +309,6 @@
 
 (use-package mykie
   :ensure t)
-
-
-
 
 ;; (key-chord-define c++-mode-map ";;" 'add-semicolon-at-end)
 
@@ -672,6 +669,6 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- )
+ '(default ((t (:family "Ubuntu Mono" :foundry "nil" :slant normal :weight normal :height 141 :width normal)))))
 (provide 'init)
 ;;; init.el ends here
