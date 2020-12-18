@@ -3,3 +3,7 @@
 /elpa/
 /.emacs.d
 /eln-cache/
+/.cache/
+/.lsp-session-v1
+/auto-save-list/
+/tramp

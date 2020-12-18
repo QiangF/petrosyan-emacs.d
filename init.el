@@ -597,6 +597,14 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
+ '(TeX-view-program-selection
+   '(((output-dvi has-no-display-manager)
+	  "dvi2tty")
+	 ((output-dvi style-pstricks)
+	  "dvips and gv")
+	 (output-dvi "xdvi")
+	 (output-pdf "Okular")
+	 (output-html "xdg-open")))
  '(company-auto-commit-chars 'ignore)
  '(company-echo-delay 1 t)
  '(company-idle-delay 0.3)
