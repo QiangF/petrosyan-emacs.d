@@ -138,6 +138,15 @@
    '(company-sort-by-occurrence
 	 company-sort-by-backend-importance ))))
 
+(use-package helm-company
+  :ensure t
+  )
+
+(eval-after-load 'company
+  '(progn
+     (define-key company-mode-map (kbd "C-:") 'helm-company)
+     (define-key company-active-map (kbd "C-:") 'helm-company)))
+
 (use-package company-tabnine
   :ensure t
   :config
@@ -271,6 +280,12 @@
   :diminish
   :hook (after-init . which-key-mode))
 
+(use-package lsp-jedi
+  :ensure t
+  :config
+  (with-eval-after-load "lsp-mode"
+    (add-to-list 'lsp-disabled-clients 'pyls)
+    (add-to-list 'lsp-enabled-clients 'jedi)))
 
 (use-package lsp-mode
   :ensure t
@@ -284,6 +299,7 @@
   :config
   (custom-set-variables
    '(lsp-ui-doc-enable nil)))
+
 
 
 ;; (use-package cquery
@@ -583,6 +599,19 @@
 (use-package company-qml
   :ensure t)
 
+
+;; This UNFUCKS the default behaviour of inserting a ~(\ref{eq:}) and
+;; asking you ten questions.  Since the developers of the reftex
+;; package can't be bothered, I'll add this myself.
+(setq reftex-label-alist '((nil ?e nil "~\\eqref{%s}" nil nil)))
+(setq reftex-plug-into-AUCTeX t)
+(add-hook 'LaTeX-mode-hook
+		  '(lambda ()
+			 (progn
+			   (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
+			   (setq TeX-electric-math t)
+			   )))
+
 (global-set-key (kbd "<C-wheel-down>") 'nil)
 (global-set-key (kbd "<C-wheel-up>") 'nil)
 (global-unset-key (kbd "M-w"))
@@ -599,6 +628,8 @@
  ;; If there is more than one, they won't work right.
  '(company-auto-commit-chars 'ignore)
  '(company-echo-delay 1 t)
+ '(company-frontends
+   '(company-echo-strip-common-frontend company-echo-metadata-frontend company-preview-if-just-one-frontend))
  '(company-idle-delay 0.3)
  '(company-minimum-prefix-length 2)
  '(company-quickhelp-mode t)
@@ -608,6 +639,7 @@
  '(company-tabnine-always-trigger nil)
  '(company-transformers
    '(company-sort-by-occurrence company-sort-by-backend-importance))
+ '(font-latex-math-environments '("align"))
  '(helm-boring-buffer-regexp-list '("\\` " "\\`\\*helm" "\\`\\*Echo Area" "\\`\\*Minibuf"))
  '(indicate-empty-lines t)
  '(inhibit-default-init t)
@@ -658,7 +690,7 @@
 	 ("" "capt-of" nil nil)))
  '(org-src-fontify-natively t)
  '(package-selected-packages
-   '(esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
+   '(lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
  '(tool-bar-mode nil)
  '(yas-global-mode 1)
  '(yas-use-menu 'abbreviate)
