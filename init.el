@@ -69,6 +69,9 @@
 (use-package bind-chord
   :ensure t)
 
+(use-package kbd-mode
+  :load-path "~/.config/emacs/elisp")
+
 (use-package use-package-chords
   :ensure t
   :config (key-chord-mode 1))
@@ -161,6 +164,7 @@
 
 (use-package all-the-icons
   :ensure t)
+;;  M-x all-the-icons-install-fonts
 
 (use-package doom-modeline
   :ensure t
@@ -578,7 +582,10 @@
   (replace-match (number-to-string (1+ (string-to-number (match-string 0))))))
 
 (use-package avy
-  :ensure t)
+  :ensure t
+  :bind ("C-f SPC" . avy-goto-char)
+  ("C-f f" . avy-goto-line)
+  ("C-f C-f" . avy-goto-word-0))
 
 
 (use-package esh-autosuggest
