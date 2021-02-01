@@ -280,6 +280,9 @@
   :diminish
   :hook (after-init . which-key-mode))
 
+(use-package evil
+  :ensure t)
+
 (use-package lsp-jedi
   :ensure t
   :config
@@ -634,6 +637,8 @@
 	 (output-dvi "xdvi")
 	 (output-pdf "Okular")
 	 (output-html "xdg-open")))
+ '(cdlatex-paired-parens "")
+ '(cdlatex-use-dollar-to-ensure-math nil)
  '(company-auto-commit-chars 'ignore)
  '(company-echo-delay 1 t)
  '(company-frontends
@@ -659,7 +664,8 @@
  '(lsp-ui-doc-use-webkit t)
  '(mac-command-modifier 'super)
  '(mac-option-modifier 'meta)
- '(org-agenda-files nil)
+ '(org-agenda-files
+   '("~/Yandex.Disk.localized/org-notes/research-proposals.org"))
  '(org-highlight-latex-and-related '(native latex script entities))
  '(org-latex-classes
    '(("article" "\\documentclass[11pt]{article}"
@@ -698,7 +704,7 @@
 	 ("" "capt-of" nil nil)))
  '(org-src-fontify-natively t)
  '(package-selected-packages
-   '(lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
+   '(evil lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
  '(tool-bar-mode nil)
  '(yas-global-mode 1)
  '(yas-use-menu 'abbreviate)
@@ -709,6 +715,6 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(default ((t (:family "IBM Plex Mono" :foundry "IBM " :slant normal :weight normal :height 98 :width normal)))))
+ '(default ((t (:family "IBM Plex Mono" :foundry "IBM ")))))
 (provide 'init)
 ;;; init.el ends here
