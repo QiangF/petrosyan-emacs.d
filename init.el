@@ -113,10 +113,30 @@
   :ensure t
   :hook (after-init . global-flycheck-mode))
 
+
 (use-package esup
   :ensure t
   :pin melpa
   :commands (esup))
+
+(use-package rust-mode
+  :ensure t)
+
+(use-package rustic
+  :ensure t
+  :bind (:map rustic-mode-map
+              ("M-j" . lsp-ui-imenu)
+              ("M-?" . lsp-find-references)
+              ("C-c C-c l" . flycheck-list-errors)
+              ("C-c C-c a" . lsp-execute-code-action)
+              ("C-c C-c r" . lsp-rename)
+              ("C-c C-c q" . lsp-workspace-restart)
+              ("C-c C-c Q" . lsp-workspace-shutdown)
+              ("C-c C-c s" . lsp-rust-analyzer-status))
+  :config
+  (setq rustic-format-on-save t))
+
+
 
 (use-package flyspell
   :ensure t
@@ -326,7 +346,16 @@
   :hook
   (sh-mode . lsp)
   (python-mode . lsp)
-  (c++-mode . lsp))
+  (c++-mode . lsp)
+  (rust-mode . lsp)
+  :custom
+  (lsp-rust-analyzer-cargo-watch-command "clippy")
+  (lsp-eldoc-render-all t)
+  (lsp-idle-delay 1.2)
+  (lsp-rust-analyzer-server-display-inlay-hints t))
+
+(use-package dap-mode
+  :ensure t)
 
 (use-package lsp-ui
   :ensure t
@@ -752,7 +781,7 @@
 	 ("" "capt-of" nil nil)))
  '(org-src-fontify-natively t)
  '(package-selected-packages
-   '(projectile lsp-python-ms gcmh evil evil-mode lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
+   '(dap-mode rustic rust-mode projectile lsp-python-ms gcmh evil evil-mode lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
  '(pdf-view-midnight-colors (cons "#282a2e" "#ffffff"))
  '(rustic-ansi-faces
    ["#ffffff" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e"])
