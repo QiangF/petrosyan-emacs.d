@@ -705,8 +705,11 @@
 	 (output-dvi "xdvi")
 	 (output-pdf "Okular")
 	 (output-html "xdg-open")))
+<<<<<<< HEAD
  '(ansi-color-names-vector
    ["#ffffff" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e"])
+=======
+>>>>>>> origin/master
  '(cdlatex-paired-parens "")
  '(cdlatex-use-dollar-to-ensure-math nil)
  '(company-auto-commit-chars 'ignore)
@@ -781,10 +784,14 @@
 	 ("" "capt-of" nil nil)))
  '(org-src-fontify-natively t)
  '(package-selected-packages
+<<<<<<< HEAD
    '(dap-mode rustic rust-mode projectile lsp-python-ms gcmh evil evil-mode lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
  '(pdf-view-midnight-colors (cons "#282a2e" "#ffffff"))
  '(rustic-ansi-faces
    ["#ffffff" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e"])
+=======
+   '(evil lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
+>>>>>>> origin/master
  '(tool-bar-mode nil)
  '(vc-annotate-background "#ffffff")
  '(vc-annotate-color-map
@@ -817,6 +824,6 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(default ((t (:family "IBM Plex Mono" :foundry "IBM " :slant normal :weight normal :height 98 :width normal)))))
+ '(default ((t (:family "IBM Plex Mono" :foundry "IBM ")))))
 (provide 'init)
 ;;; init.el ends here
