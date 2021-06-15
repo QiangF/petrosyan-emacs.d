@@ -665,6 +665,9 @@
   :hook (qml-mode . (yas-activate-extra-mode 'qml-mode)) ; Either yas or qml-mode are misbehaving
   :bind ("s-{" . bsd-style-braces))
 
+(use-package nix-mode
+  :ensure t)
+
 (use-package company-qml
   :ensure t)
 
