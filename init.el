@@ -99,9 +99,6 @@
 (use-package bind-chord
   :ensure t)
 
-(use-package kbd-mode
-  :load-path "~/.config/emacs/elisp")
-
 (use-package use-package-chords
   :ensure t
   :config (key-chord-mode 1))
