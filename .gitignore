@@ -9,3 +9,8 @@
 /tramp
 /eshell/
 /snippets/*/.yas-compiled-snippets.el
+*.ttf
+/.dap-breakpoints
+/.directory
+/.mc-lists.el
+/%backup%~
