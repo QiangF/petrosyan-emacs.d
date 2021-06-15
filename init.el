@@ -33,9 +33,6 @@
   (package-refresh-contents)
   (package-install 'use-package))
 
-(setenv "PATH"
-		"/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Apple/usr/bin:/Library/TeX/texbin")
-
 (setq kill-buffer-query-functions
 	  (delq 'process-kill-buffer-query-function
 			kill-buffer-query-functions))
