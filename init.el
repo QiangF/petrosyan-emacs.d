@@ -202,7 +202,8 @@
 
 (use-package yaml-mode
   :ensure t
-  :defer 10)
+  :defer 10
+  :hook (yaml-mode . whitespace-mode))
 
 (use-package all-the-icons
   :ensure t)
