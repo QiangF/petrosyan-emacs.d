@@ -684,10 +684,6 @@
 			   (setq TeX-electric-math t)
 			   )))
 
-
-
-(provide 'init)
-(setq gc-cons-threshold 1000000)
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -718,7 +714,7 @@
  '(company-tabnine-always-trigger nil)
  '(company-transformers
    '(company-sort-by-occurrence company-sort-by-backend-importance))
- '(custom-enabled-themes '(app-monochrome-light))
+ ;; '(custom-enabled-themes '(app-monochrome-light))
  '(custom-safe-themes
    '("59ca0f1b4295419e598aa0caa44b8d6f2e2167b43a210844056eab639564c19c" "d9d291fe8fb9b4e097b4f06dccc4e2720b6b368e30b89fc05f1ff22cae53a8aa" "fd62a657e66dd0c4b05c4bce1da7336ef680d62ef32cd990b39aca651c74ee10" "e1cfc4f76ff6d01b0a8980df48f9be90d7e7be775211c64b05fe0dffb24613b3" "480fa1270cd9b29b19aed191d9244cf7738ed79ef43d8db725c76e880c623072" "fc8f8e5d0daf0f68c8b8b9dbe3bb858dbd344ec4de56bb2c1aa276993825844d" "cc884f975da4da8677ea5ee4fd27771bd9f81b5dce056572a2572028e3705eaa" "24165e913e9668e59ce9028a2113209de8051e6bd10c36998809e13cd9839e54" "c5214221b9b606048208bba6e9d508c86def32227ba661afcca97586c6c28a89" "d0de77b21564db8f2240825fc32a7ed02492212a8863e6742754c845677c9fd4" "ecf874130873c97c3d09b77264f551ddc6fa248e7bab679616b86c3ab283c515" "e4a8f305cdc6381957f7bf60746ff0be5af2f59771f499dba37a35ea278c3949" "f116d77095229ab78d060378611334947dcdb56b46b0a8804dff7ff0ad6607aa" "bf40357e691f1de877fa7913234acfa674ad240e57c59eb1dfa275cccc844652" "37d6575c29832658d139f93219b980f3384182ee1c09dc001af9ade9f1d71fad" "59ce5ffc63d0ed3f2a985bab713415c3eea1b8e8cd8085dc1aa726a4d2e69a10" "6c03c5e1185bb364a6e0c8605d3bb89e3f2f37b49a9c17ae7e55e9983eef76b9" "e386879bb1d749532b77d7b62f8c7c1128d585266b794135ae38c168738573a9" "6ddb53714f6166e051a00dd13b0a24b2bc4910313dd5bac0e39aeeea6c063750" "f3e8fdaff1b93f851d75f3238a7721ce32603f8e1b54ccd42aae4fe54209264b" "89a2f1804a6cc6c5dfe9616a574ed817bda6da5c01a29cbef948b6be33a38f63" "66016a07ce945e812c984a62c6629076a650f88b6c45cb7fe9c1853056010003" "e30a318417961a207f6f9e20fe84974f4d0aba7721d93768ad1a2ac25a4fd853" "c174940ccc3d6a5326ec2452031b950c54296bfa3c634c67b97a307d2a4fe6d1" "a81467a193244de110fa73bfb5dc313cb8a1e089cf97241bf1182c369c312e8f" "9f59d012e61f7b6783545343dbbdf141ccd7d0739e004422c162030ac085dfa6" "58448e2c31653d7ddb2ffbd4e85d91c6e8da26becd9a935b77fa264a6e661d69" "54cf3f8314ce89c4d7e20ae52f7ff0739efb458f4326a2ca075bf34bc0b4f499" "587938eeeaefd2b2f68a0970e02985246a28c02c1c140cb0943d2b6909c47261" "7d708f0168f54b90fc91692811263c995bebb9f68b8b7525d0e2200da9bc903c" "c83c095dd01cde64b631fb0fe5980587deec3834dc55144a6e78ff91ebc80b19" "730a87ed3dc2bf318f3ea3626ce21fb054cd3a1471dcd59c81a4071df02cb601" "2cdc13ef8c76a22daa0f46370011f54e79bae00d5736340a5ddfe656a767fddf" "93ed23c504b202cf96ee591138b0012c295338f38046a1f3c14522d4a64d7308" "2f1518e906a8b60fac943d02ad415f1d8b3933a5a7f75e307e6e9a26ef5bf570" "9efb2d10bfb38fe7cd4586afb3e644d082cbcdb7435f3d1e8dd9413cbe5e61fc" "cae81b048b8bccb7308cdcb4a91e085b3c959401e74a0f125e7c5b173b916bf9" "01cf34eca93938925143f402c2e6141f03abb341f27d1c2dba3d50af9357ce70" "5036346b7b232c57f76e8fb72a9c0558174f87760113546d3a9838130f1cdb74" "74ba9ed7161a26bfe04580279b8cad163c00b802f54c574bfa5d924b99daa4b9" "4a8d4375d90a7051115db94ed40e9abb2c0766e80e228ecad60e06b3b397acab" "37a4701758378c93159ad6c7aceb19fd6fb523e044efe47f2116bc7398ce20c9" "3df5335c36b40e417fec0392532c1b82b79114a05d5ade62cfe3de63a59bc5c6" "188fed85e53a774ae62e09ec95d58bb8f54932b3fd77223101d036e3564f9206" "e6ff132edb1bfa0645e2ba032c44ce94a3bd3c15e3929cdf6c049802cf059a2a" "76bfa9318742342233d8b0b42e824130b3a50dcc732866ff8e47366aed69de11" "c4bdbbd52c8e07112d1bfd00fee22bf0f25e727e95623ecb20c4fa098b74c1bd" "a3b6a3708c6692674196266aad1cb19188a6da7b4f961e1369a68f06577afa16" "f2927d7d87e8207fa9a0a003c0f222d45c948845de162c885bf6ad2a255babfd" "4bca89c1004e24981c840d3a32755bf859a6910c65b829d9441814000cf6c3d0" "990e24b406787568c592db2b853aa65ecc2dcd08146c0d22293259d400174e37" default))
  '(fci-rule-color "#c5c8c6")
@@ -739,6 +735,7 @@
  '(mac-option-modifier 'meta)
  '(objed-cursor-color "#282a2e")
  '(org-agenda-files nil)
+ '(org-export-backends '(ascii beamer html icalendar latex man md odt groff))
  '(org-highlight-latex-and-related '(native latex script entities))
  '(org-latex-classes
    '(("article" "\\documentclass[11pt]{article}"
@@ -777,14 +774,10 @@
 	 ("" "capt-of" nil nil)))
  '(org-src-fontify-natively t)
  '(package-selected-packages
-<<<<<<< HEAD
-   '(dap-mode rustic rust-mode projectile lsp-python-ms gcmh evil evil-mode lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
+   '(helm-tramp nix-mode kurecolor slurm dap-mode rustic rust-mode projectile lsp-python-ms gcmh evil evil-mode lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
  '(pdf-view-midnight-colors (cons "#282a2e" "#ffffff"))
  '(rustic-ansi-faces
    ["#ffffff" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e"])
-=======
-   '(evil lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
->>>>>>> origin/master
  '(tool-bar-mode nil)
  '(vc-annotate-background "#ffffff")
  '(vc-annotate-color-map
