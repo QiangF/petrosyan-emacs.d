@@ -459,9 +459,9 @@
   :ensure t
   :bind
   (:map cdlatex-mode-map
-		("(" . sp-wrap-round)
-		("[" . sp-wrap-square)
-		("{" . sp-wrap-curly)
+		("(" . LaTeX-insert-left-brace)
+		("[" . LaTeX-insert-left-brace)
+		("{" . LaTeX-insert-left-brace)
 		("s-]" . org-ref-helm-insert-ref-link)
 		("s-[" . org-ref-helm-insert-label-link))))
 
