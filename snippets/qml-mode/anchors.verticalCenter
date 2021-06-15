@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: anchors.verticalhorizontalCenter
+# key: avhc
+# --
+anchors.${1:$$(yas-choose-value '("verticalCenter" "horizontalCenter"))}: ${2:parent}.${3:$$(yas-choose-value '("verticalCenter" "top" "bottom" "left" "right" "horizontalCenter"))}

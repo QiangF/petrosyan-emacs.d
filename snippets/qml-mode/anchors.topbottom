@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: anchors.topbottom
+# key: atb
+# --
+anchors.${1:$$(yas-choose-value '("top" "bottom"))}: ${2:parent}.${3:$$(yas-choose-value '("top" "bottom"))}
