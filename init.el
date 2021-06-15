@@ -46,9 +46,6 @@
 (global-set-key (kbd "M-w w") 'kill-ring-save)
 (global-set-key (kbd "M-w q") 'kill-region)
 (global-set-key (kbd "M-w e") 'yank)
-(global-set-key (kbd "M-w w") 'kill-ring-save)
-(global-set-key (kbd "M-w q") 'kill-region)
-(global-set-key (kbd "M-w e") 'yank)
 (global-set-key (kbd "M-w a") 'mark-whole-buffer)
 (global-set-key (kbd "M-w M-1") 'mark-word)
 (global-set-key (kbd "M-w M-2") 'sp-mark-sexp)
@@ -231,9 +228,9 @@
 ;; 	(doom-themes-neotree-config)
 ;;   (doom-themes-org-config))
 
-(use-package company-lsp
-  :ensure t
-  :config (push 'company-lsp company-backends))
+;; (use-package company-lsp
+;;   :ensure t
+;;   :config (push 'company-lsp company-backends))
 
 (use-package expand-region
   :ensure t)
@@ -699,19 +696,16 @@
 	 (output-dvi "xdvi")
 	 (output-pdf "Okular")
 	 (output-html "xdg-open")))
-<<<<<<< HEAD
  '(ansi-color-names-vector
    ["#ffffff" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e"])
-=======
->>>>>>> origin/master
  '(cdlatex-paired-parens "")
  '(cdlatex-use-dollar-to-ensure-math nil)
  '(company-auto-commit-chars 'ignore)
- '(company-echo-delay 1 t)
+ '(company-echo-delay 2 t)
  '(company-frontends
    '(company-echo-strip-common-frontend company-echo-metadata-frontend company-preview-if-just-one-frontend))
- '(company-idle-delay 0.3)
- '(company-minimum-prefix-length 2)
+ '(company-idle-delay 3)
+ '(company-minimum-prefix-length 3)
  '(company-quickhelp-mode t)
  '(company-search-regexp-function 'company-search-flex-regexp)
  '(company-selection-wrap-around t)
@@ -813,6 +807,11 @@
  '(yas-use-menu 'abbreviate)
  '(yas-verbosity 3 t)
  '(yas-wrap-around-region t))
+
+
+(provide 'init)
+(setq gc-cons-threshold 1000000)
+
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
