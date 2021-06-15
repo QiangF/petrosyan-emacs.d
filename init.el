@@ -370,7 +370,7 @@
   :ensure t
   :hook
   ((prog-mode LaTeX-mode org-mode) . rainbow-delimiters-mode))
-
+(message "past rainbow delimiters")
 
 (defun add-semicolon-at-end ()
   "Insert semicolon at the end of a line."
@@ -617,6 +617,7 @@
 			   (forward-word) (insert "]")
 			   (left-char) (sp-backward-sexp 2) (insert "["))
   )
+(message "past MyKie")
 
 (defun increment-number-at-point ()
   "Increment the number at point."
