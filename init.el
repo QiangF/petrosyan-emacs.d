@@ -738,8 +738,6 @@
  '(lsp-ui-doc-enable nil)
  '(lsp-ui-doc-position 'bottom)
  '(lsp-ui-doc-use-webkit t)
- '(mac-command-modifier 'super)
- '(mac-option-modifier 'meta)
  '(objed-cursor-color "#282a2e")
  '(org-agenda-files nil)
  '(org-export-backends '(ascii beamer html icalendar latex man md odt groff))
