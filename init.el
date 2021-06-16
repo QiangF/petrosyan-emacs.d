@@ -21,6 +21,11 @@
   (setq package-pinned-packages
 		'((org-plus-contrib . "org"))))
 
+(if (eq system-type 'darwin)
+	(progn
+	  (customize-set-value 'mac-command-modifier 'super)
+	  (customize-set-value 'mac-option-modifier 'meta)))
+
 
 (package-initialize)
 
