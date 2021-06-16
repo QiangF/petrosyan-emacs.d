@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: tmp-F-p
+# key: Fp
+# --
+\mathbf{F}'_p${1:(t)}

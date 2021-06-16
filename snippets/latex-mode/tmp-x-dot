@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: tmp-x-dot
+# key: x.
+# --
+\mathbf{\dot{${1:x}}}

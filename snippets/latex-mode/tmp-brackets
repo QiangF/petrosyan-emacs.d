@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: tmp-brackets
+# key: []
+# --
+\left[ $0 \right]
