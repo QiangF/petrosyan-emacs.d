@@ -463,6 +463,9 @@
 (use-package cdlatex
   :ensure t
   :bind
+  :custom
+  (cdlatex-paired-parens "")
+  (cdlatex-use-dollar-to-ensure-math nil)
   (:map cdlatex-mode-map
 		("(" . LaTeX-insert-left-brace)
 		("[" . LaTeX-insert-left-brace)
@@ -704,8 +707,7 @@
 	 (output-html "xdg-open")))
  '(ansi-color-names-vector
    ["#ffffff" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e"])
- '(cdlatex-paired-parens "")
- '(cdlatex-use-dollar-to-ensure-math nil)
+
  '(company-auto-commit-chars 'ignore)
  '(company-echo-delay 2 t)
  '(company-frontends
