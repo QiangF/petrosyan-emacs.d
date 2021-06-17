@@ -14,7 +14,7 @@
 
 (setq kill-buffer-query-functions
   (remq 'process-kill-buffer-query-function
-         kill-buffer-query-functions))
+		 kill-buffer-query-functions))
 
 
 (when (boundp 'package-pinned-packages)
@@ -25,7 +25,6 @@
 	(progn
 	  (customize-set-value 'mac-command-modifier 'super)
 	  (customize-set-value 'mac-option-modifier 'meta)))
-
 
 (package-initialize)
 
@@ -41,6 +40,20 @@
 (setq kill-buffer-query-functions
 	  (delq 'process-kill-buffer-query-function
 			kill-buffer-query-functions))
+
+(defun sudo-save ()
+  (interactive)
+  (if (not buffer-file-name)
+      (write-file (concat "/sudo:root@localhost:" (ido-read-file-name "File:")))
+    (write-file (concat "/sudo:root@localhost:" buffer-file-name))))
+
+(defun sudo-before-save-hook ()
+    (unless(file-writable-p buffer-file-name)
+	    (sudo-save))))
+
+(add-hook 'before-save-hook 'sudo-before-save-hook)
+
+
 
 
 (global-set-key (kbd "<C-wheel-down>") 'nil)
@@ -120,23 +133,26 @@
 
 (use-package rustic
   :ensure t
-  :bind (:map rustic-mode-map
-              ("M-j" . lsp-ui-imenu)
-              ("M-?" . lsp-find-references)
-              ("C-c C-c l" . flycheck-list-errors)
-              ("C-c C-c a" . lsp-execute-code-action)
-              ("C-c C-c r" . lsp-rename)
-              ("C-c C-c q" . lsp-workspace-restart)
-              ("C-c C-c Q" . lsp-workspace-shutdown)
-              ("C-c C-c s" . lsp-rust-analyzer-status))
-  :config
-  (setq rustic-format-on-save t))
+  :bind
+  (:map rustic-mode-map
+		("M-j" . lsp-ui-imenu)
+		("M-?" . lsp-find-references)
+		("C-c C-c l" . flycheck-list-errors)
+		("C-c C-c a" . lsp-execute-code-action)
+		("C-c C-c r" . lsp-rename)
+		("C-c C-c q" . lsp-workspace-restart)
+		("C-c C-c Q" . lsp-workspace-shutdown)
+		("C-c C-c s" . lsp-rust-analyzer-status))
+  :custom
+  (rustic-format-on-save t))
 
 
 
 (use-package flyspell
   :ensure t
-  :hook ((markdown-mode text-mode LaTeX-mode) . (lambda () (flyspell-mode 1)))
+  :hook
+  ((markdown-mode text-mode LaTeX-mode)
+   . (lambda () (flyspell-mode 1)))
   :init
   (progn
 	(setq-default ispell-program-name "aspell")
@@ -149,13 +165,11 @@
   :diminish yas-global-mode
   :mode ("/\\.emacs\\.d/snippets/" . snippet-mode)
   :init
-  (custom-set-variables
-   '(yas-global-mode 1))
-  :config
-  (custom-set-variables
-   '(yas-verbosity 3)
-   '(yas-wrap-around-region t)
-   '(yas-use-menu 'abbreviate)))
+  (yas-global-mode)
+  :custom
+  (yas-verbosity 3)
+  (yas-wrap-around-region t)
+  (yas-use-menu 'abbreviate))
 
 
 
@@ -176,26 +190,23 @@
   :diminish
   :commands company-mode
   :hook ((prog-mode LaTeX-mode org-mode) . company-mode)
-  :config
- (custom-set-variables
- '(company-idle-delay 3)
- '(company-show-numbers t)
- '(company-echo-delay 2)
- '(company-minimum-prefix-length 3)
- '(company-selection-wrap-around t)
- '(company-show-numbers t)
- '(company-transformers
-   '(company-sort-by-occurrence
-	 company-sort-by-backend-importance ))))
+  :custom
+  (company-idle-delay 3)
+  (company-show-numbers t)
+  (company-echo-delay 2)
+  (company-minimum-prefix-length 3)
+  (company-selection-wrap-around t)
+  (company-show-numbers t)
+  (company-transformers
+   '(company-sort-by-occurrence company-sort-by-backend-importance)))
 
 (use-package helm-company
-  :ensure t
-  )
+  :ensure t)
 
 (eval-after-load 'company
   '(progn
-     (define-key company-mode-map (kbd "C-:") 'helm-company)
-     (define-key company-active-map (kbd "C-:") 'helm-company)))
+	 (define-key company-mode-map (kbd "C-SPC") 'helm-company)
+	 (define-key company-active-map (kbd "C-SPC") 'helm-company)))
 
 (use-package company-tabnine
   :ensure t
@@ -223,17 +234,6 @@
   (setq doom-modeline-lsp t))
 
 
-;; (use-package doom-themes
-;;   :ensure t
-;;   :config
-;;   ;; Global settings (defaults)
-;;   (setq doom-themes-enable-bold t
-;; 		doom-themes-enable-italic t)
-;;   (load-theme 'doom-acario-dark t)
-;;   (doom-themes-visual-bell-config)
-;; 	(doom-themes-neotree-config)
-;;   (doom-themes-org-config))
-
 ;; (use-package company-lsp
 ;;   :ensure t
 ;;   :config (push 'company-lsp company-backends))
@@ -249,77 +249,68 @@
   :defer t
   :hook global-company-mode)
 
- (use-package smartparens
-   :ensure t
-   :diminish smartparens-mode
-   :init (smartparens-global-mode)
-   :bind
-   ("M-<backspace>". sp-backward-kill-sexp)
-   ("M-H-<backspace>" . sp-kill-sexp)
-   ("M-[ M-[" . sp-backward-slurp-sexp)
-   ("M-] M-]" . sp-forward-slurp-sexp)
-   ("M-[ M-]" . sp-backward-barf-sexp)
-   ("M-] M-[" . sp-forward-barf-sexp)
-   ("M-] M-p" . sp-unwrap-sexp)
-   ("M-[ M-p" . sp-rewrap-sexp)
-   :config
-   (require 'smartparens-config)
-   ;; markdown
-   (defun sp--markdown-skip-asterisk (ms mb me)
-	 (save-excursion
-	(goto-char mb)
-	(save-match-data (looking-at "^\\* "))))
-   (sp-with-modes 'markdown-<mode
-	 (sp-local-pair "*" "*"
-	  :unless '(sp-point-after-word-p sp-point-at-bol-p)
-	  :skip-match 'sp--markdown-skip-asterisk)
-	 (sp-local-pair "**" "**")
-	 (sp-local-pair "_" "_" :unless '(sp-point-after-word-p)))
-   ;; haskell
-   (add-to-list 'sp-no-reindent-after-kill-modes 'haskell-mode)
+(use-package smartparens
+  :ensure t
+  :diminish smartparens-mode
+  :init (smartparens-global-mode)
+  :bind
+  ("M-<backspace>". sp-backward-kill-sexp)
+  ("M-H-<backspace>" . sp-kill-sexp)
+  ("M-[ M-[" . sp-backward-slurp-sexp)
+  ("M-] M-]" . sp-forward-slurp-sexp)
+  ("M-[ M-]" . sp-backward-barf-sexp)
+  ("M-] M-[" . sp-forward-barf-sexp)
+  ("M-] M-p" . sp-unwrap-sexp)
+  ("M-[ M-p" . sp-rewrap-sexp)
+  :config
+  (require 'smartparens-config)
+  ;; markdown
+  (defun sp--markdown-skip-asterisk (ms mb me)
+	(save-excursion
+	  (goto-char mb)
+	  (save-match-data (looking-at "^\\* "))))
+  (sp-with-modes 'markdown-<mode
+	(sp-local-pair "*" "*"
+				   :unless '(sp-point-after-word-p sp-point-at-bol-p)
+				   :skip-match 'sp--markdown-skip-asterisk)
+	(sp-local-pair "**" "**")
+	(sp-local-pair "_" "_" :unless '(sp-point-after-word-p)))
+  ;; haskell
+  (add-to-list 'sp-no-reindent-after-kill-modes 'haskell-mode)
    ;;; org-mode
-   (defun sp--org-skip-asterisk (ms mb me)
-	 (or (and (= (line-beginning-position) mb)
-		   (eq 32 (char-after (1+ mb))))
-	  (and (= (1+ (line-beginning-position)) me)
-		   (eq 32 (char-after me)))))
-   (defun sp--org-inside-LaTeX (id action context)
-	 (org-inside-LaTeX-fragment-p))
-   (sp-with-modes 'org-mode
-	 (sp-local-pair "*" "*"
-	  :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
-	  :skip-match 'sp--org-skip-asterisk)
-	 (sp-local-pair "/" "/"
-					:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-	 (sp-local-pair "~" "~"
-					:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-	 (sp-local-pair "=" "="
-					:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-	 (sp-local-pair "\\[" "\\]")
-	 (sp-local-pair "\\(" "\\)")
-	 (sp-local-pair "\emph{" "}")))
+  (defun sp--org-skip-asterisk (ms mb me)
+	(or (and (= (line-beginning-position) mb)
+			 (eq 32 (char-after (1+ mb))))
+		(and (= (1+ (line-beginning-position)) me)
+			 (eq 32 (char-after me)))))
+  (defun sp--org-inside-LaTeX (id action context)
+	(org-inside-LaTeX-fragment-p))
+  (sp-with-modes 'org-mode
+	(sp-local-pair "*" "*"
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
+				   :skip-match 'sp--org-skip-asterisk)
+	(sp-local-pair "/" "/"
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+	(sp-local-pair "~" "~"
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+	(sp-local-pair "=" "="
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+	(sp-local-pair "\\[" "\\]")
+	(sp-local-pair "\\(" "\\)")
+	(sp-local-pair "\emph{" "}")))
 
- (use-package drag-stuff
-   :ensure t
-   :config (drag-stuff-global-mode 1)
-   :bind
-   ("<s-up>" . drag-stuff-up)
-   ("<s-down>" . drag-stuff-down)
-   ("<s-left>" . drag-stuff-left)
-   ("<s-right>" . drag-stuff-right)
-   )
+(use-package drag-stuff
+  :ensure t
+  :config (drag-stuff-global-mode 1)
+  :bind
+  ("<s-up>" . drag-stuff-up)
+  ("<s-down>" . drag-stuff-down)
+  ("<s-left>" . drag-stuff-left)
+  ("<s-right>" . drag-stuff-right)
+  )
 
 
-(defun sudo-save ()
-  "Save the BUFFER with sudo permissions."
-  (interactive)
-  (if (not buffer-file-name)
-	  (write-file (concat "/sudo:root@localhost:"
-						  (ido-read-file-name "File:")))
-	(write-file (concat "/sudo:root@localhost:"
-						buffer-file-name))))
-
-(message "past sudo-save")
+(message "past drag-stuff")
 (use-package tramp
   :ensure t)
 
@@ -335,8 +326,6 @@
   :ensure t
   :diminish
   :hook (after-init . which-key-mode))
-
-
 
 (use-package lsp-mode
   :ensure t
@@ -357,8 +346,8 @@
 (use-package lsp-ui
   :ensure t
   :config
-  (custom-set-variables
-   '(lsp-ui-doc-enable nil)))
+  :custom
+  (lsp-ui-doc-enable nil))
 
 
 ;; (use-package cquery
@@ -412,7 +401,6 @@
 
 (add-hook 'tex-mode-hook (function (lambda () (setq ispell-parser 'tex))))
 
-(add-hook 'org-mode-hook 'visual-line-mode)
 
 ;; ;; We live in the 21-st century.
 ;; (define-key function-key-map [tab] nil)
@@ -454,11 +442,38 @@
   ("C-p" . mc/mark-previous-like-this))
 
 (use-package org
-  :ensure t)
+  :ensure t
+  :hook
+  (add-hook 'org-mode-hook 'visual-line-mode))
 
 (use-package tex
   :ensure auctex
-  :defer 10)
+  :defer 10
+  :config
+  (setq reftex-label-alist '((nil ?e nil "~\\eqref{%s}" nil nil)))
+  (setq reftex-plug-into-AUCTeX t)
+  (defun undollar ()
+	(interactive)
+	"Remove the obsolete LaTeX $ math mode delineation "
+	(if (texmathp)
+		(progn (save-excursion (search-backward "$")
+							   (delete-char 1)
+							   (insert "\\("))
+			   (save-excursion(search-forward "$")
+							  (backward-delete-char 1)
+							  (insert "\\)")))
+	  ((search-forward "$")
+	   (backward-delete-char 1)
+	   (insert "\\(")
+	   (search-forward "$")
+	   (backward-delete-char 1)
+	   (insert "\\)"))))
+  :hook (LaTeX-mode
+		 . (lambda ()
+			 (progn
+			   (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
+			   (setq TeX-electric-math t))))
+  :bind ("s-u" . undollar))
 
 (use-package cdlatex
   :ensure t
@@ -471,7 +486,7 @@
 		("[" . LaTeX-insert-left-brace)
 		("{" . LaTeX-insert-left-brace)
 		("s-]" . org-ref-helm-insert-ref-link)
-		("s-[" . org-ref-helm-insert-label-link))))
+		("s-[" . org-ref-helm-insert-label-link)))
 
 (use-package helm
   :ensure t
@@ -546,7 +561,11 @@
 
 
 (global-set-key (kbd "C-x w") 'kill-this-buffer)
+(global-set-key (kbd "C-x s") 'auto-save-visited-mode)
+(global-set-key (kbd "C-x M-q") 'auto-fill-mode)
+(global-set-key (kbd "C-x <C-tab>") 'aggressive-indent-mode)
 (global-set-key (kbd "s-a") 'er/expand-region)
+(global-set-key (kbd "s-q") 'save-buffers-kill-terminal)
 (global-set-key (kbd "C-j") 'join-line)
 (global-unset-key (kbd "s-k"))
 
@@ -633,7 +652,7 @@
   (interactive)
   (skip-chars-backward "0-9")
   (or (looking-at "[0-9]+")
-      (error "No number at point"))
+	  (error "No number at point"))
   (replace-match
    (number-to-string
 	(1+
@@ -670,7 +689,7 @@
 
 (use-package qml-mode
   :ensure t
-  :hook (qml-mode . (yas-activate-extra-mode 'qml-mode)) ; Either yas or qml-mode are misbehaving
+  :hook (qml-mode . (yas-activate-extra-mode 'qml-mode))
   :bind ("s-{" . bsd-style-braces))
 
 (use-package nix-mode
@@ -680,146 +699,8 @@
   :ensure t)
 
 
-;; This UNFUCKS the default behaviour of inserting a ~(\ref{eq:}) and
-;; asking you ten questions.  Since the developers of the reftex
-;; package can't be bothered, I'll add this myself.
-(setq reftex-label-alist '((nil ?e nil "~\\eqref{%s}" nil nil)))
-(setq reftex-plug-into-AUCTeX t)
-(add-hook 'LaTeX-mode-hook
-		  '(lambda ()
-			 (progn
-			   (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
-			   (setq TeX-electric-math t)
-			   )))
-
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(TeX-view-program-selection
-   '(((output-dvi has-no-display-manager)
-	  "dvi2tty")
-	 ((output-dvi style-pstricks)
-	  "dvips and gv")
-	 (output-dvi "xdvi")
-	 (output-pdf "Okular")
-	 (output-html "xdg-open")))
- '(ansi-color-names-vector
-   ["#ffffff" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e"])
-
- '(company-auto-commit-chars 'ignore)
- '(company-echo-delay 2 t)
- '(company-frontends
-   '(company-echo-strip-common-frontend company-echo-metadata-frontend company-preview-if-just-one-frontend))
- '(company-idle-delay 3)
- '(company-minimum-prefix-length 3)
- '(company-quickhelp-mode t)
- '(company-search-regexp-function 'company-search-flex-regexp)
- '(company-selection-wrap-around t)
- '(company-show-numbers t)
- '(company-tabnine-always-trigger nil)
- '(company-transformers
-   '(company-sort-by-occurrence company-sort-by-backend-importance))
- '(custom-safe-themes
-   '("59ca0f1b4295419e598aa0caa44b8d6f2e2167b43a210844056eab639564c19c" "d9d291fe8fb9b4e097b4f06dccc4e2720b6b368e30b89fc05f1ff22cae53a8aa" "fd62a657e66dd0c4b05c4bce1da7336ef680d62ef32cd990b39aca651c74ee10" "e1cfc4f76ff6d01b0a8980df48f9be90d7e7be775211c64b05fe0dffb24613b3" "480fa1270cd9b29b19aed191d9244cf7738ed79ef43d8db725c76e880c623072" "fc8f8e5d0daf0f68c8b8b9dbe3bb858dbd344ec4de56bb2c1aa276993825844d" "cc884f975da4da8677ea5ee4fd27771bd9f81b5dce056572a2572028e3705eaa" "24165e913e9668e59ce9028a2113209de8051e6bd10c36998809e13cd9839e54" "c5214221b9b606048208bba6e9d508c86def32227ba661afcca97586c6c28a89" "d0de77b21564db8f2240825fc32a7ed02492212a8863e6742754c845677c9fd4" "ecf874130873c97c3d09b77264f551ddc6fa248e7bab679616b86c3ab283c515" "e4a8f305cdc6381957f7bf60746ff0be5af2f59771f499dba37a35ea278c3949" "f116d77095229ab78d060378611334947dcdb56b46b0a8804dff7ff0ad6607aa" "bf40357e691f1de877fa7913234acfa674ad240e57c59eb1dfa275cccc844652" "37d6575c29832658d139f93219b980f3384182ee1c09dc001af9ade9f1d71fad" "59ce5ffc63d0ed3f2a985bab713415c3eea1b8e8cd8085dc1aa726a4d2e69a10" "6c03c5e1185bb364a6e0c8605d3bb89e3f2f37b49a9c17ae7e55e9983eef76b9" "e386879bb1d749532b77d7b62f8c7c1128d585266b794135ae38c168738573a9" "6ddb53714f6166e051a00dd13b0a24b2bc4910313dd5bac0e39aeeea6c063750" "f3e8fdaff1b93f851d75f3238a7721ce32603f8e1b54ccd42aae4fe54209264b" "89a2f1804a6cc6c5dfe9616a574ed817bda6da5c01a29cbef948b6be33a38f63" "66016a07ce945e812c984a62c6629076a650f88b6c45cb7fe9c1853056010003" "e30a318417961a207f6f9e20fe84974f4d0aba7721d93768ad1a2ac25a4fd853" "c174940ccc3d6a5326ec2452031b950c54296bfa3c634c67b97a307d2a4fe6d1" "a81467a193244de110fa73bfb5dc313cb8a1e089cf97241bf1182c369c312e8f" "9f59d012e61f7b6783545343dbbdf141ccd7d0739e004422c162030ac085dfa6" "58448e2c31653d7ddb2ffbd4e85d91c6e8da26becd9a935b77fa264a6e661d69" "54cf3f8314ce89c4d7e20ae52f7ff0739efb458f4326a2ca075bf34bc0b4f499" "587938eeeaefd2b2f68a0970e02985246a28c02c1c140cb0943d2b6909c47261" "7d708f0168f54b90fc91692811263c995bebb9f68b8b7525d0e2200da9bc903c" "c83c095dd01cde64b631fb0fe5980587deec3834dc55144a6e78ff91ebc80b19" "730a87ed3dc2bf318f3ea3626ce21fb054cd3a1471dcd59c81a4071df02cb601" "2cdc13ef8c76a22daa0f46370011f54e79bae00d5736340a5ddfe656a767fddf" "93ed23c504b202cf96ee591138b0012c295338f38046a1f3c14522d4a64d7308" "2f1518e906a8b60fac943d02ad415f1d8b3933a5a7f75e307e6e9a26ef5bf570" "9efb2d10bfb38fe7cd4586afb3e644d082cbcdb7435f3d1e8dd9413cbe5e61fc" "cae81b048b8bccb7308cdcb4a91e085b3c959401e74a0f125e7c5b173b916bf9" "01cf34eca93938925143f402c2e6141f03abb341f27d1c2dba3d50af9357ce70" "5036346b7b232c57f76e8fb72a9c0558174f87760113546d3a9838130f1cdb74" "74ba9ed7161a26bfe04580279b8cad163c00b802f54c574bfa5d924b99daa4b9" "4a8d4375d90a7051115db94ed40e9abb2c0766e80e228ecad60e06b3b397acab" "37a4701758378c93159ad6c7aceb19fd6fb523e044efe47f2116bc7398ce20c9" "3df5335c36b40e417fec0392532c1b82b79114a05d5ade62cfe3de63a59bc5c6" "188fed85e53a774ae62e09ec95d58bb8f54932b3fd77223101d036e3564f9206" "e6ff132edb1bfa0645e2ba032c44ce94a3bd3c15e3929cdf6c049802cf059a2a" "76bfa9318742342233d8b0b42e824130b3a50dcc732866ff8e47366aed69de11" "c4bdbbd52c8e07112d1bfd00fee22bf0f25e727e95623ecb20c4fa098b74c1bd" "a3b6a3708c6692674196266aad1cb19188a6da7b4f961e1369a68f06577afa16" "f2927d7d87e8207fa9a0a003c0f222d45c948845de162c885bf6ad2a255babfd" "4bca89c1004e24981c840d3a32755bf859a6910c65b829d9441814000cf6c3d0" "990e24b406787568c592db2b853aa65ecc2dcd08146c0d22293259d400174e37" default))
- '(fci-rule-color "#c5c8c6")
- '(font-latex-math-environments '("align"))
- '(helm-boring-buffer-regexp-list '("\\` " "\\`\\*helm" "\\`\\*Echo Area" "\\`\\*Minibuf"))
- '(indicate-empty-lines t)
- '(inhibit-default-init t)
- '(inhibit-startup-buffer-menu t)
- '(inhibit-startup-echo-area-message "app")
- '(inhibit-startup-screen t)
- '(jdee-db-active-breakpoint-face-colors (cons "#969896" "#444444"))
- '(jdee-db-requested-breakpoint-face-colors (cons "#969896" "#282a2e"))
- '(jdee-db-spec-breakpoint-face-colors (cons "#969896" "#282a2e"))
- '(lsp-ui-doc-enable nil)
- '(lsp-ui-doc-position 'bottom)
- '(lsp-ui-doc-use-webkit t)
- '(objed-cursor-color "#282a2e")
- '(org-agenda-files nil)
- '(org-export-backends '(ascii beamer html icalendar latex man md odt groff))
- '(org-highlight-latex-and-related '(native latex script entities))
- '(org-latex-classes
-   '(("article" "\\documentclass[11pt]{article}"
-	  ("\\section{%s}" . "\\section*{%s}")
-	  ("\\subsection{%s}" . "\\subsection*{%s}")
-	  ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
-	  ("\\paragraph{%s}" . "\\paragraph*{%s}")
-	  ("\\subparagraph{%s}" . "\\subparagraph*{%s}"))
-	 ("report" "\\documentclass[11pt]{report}"
-	  ("\\part{%s}" . "\\part*{%s}")
-	  ("\\chapter{%s}" . "\\chapter*{%s}")
-	  ("\\section{%s}" . "\\section*{%s}")
-	  ("\\subsection{%s}" . "\\subsection*{%s}")
-	  ("\\subsubsection{%s}" . "\\subsubsection*{%s}"))
-	 ("book" "\\documentclass[11pt]{book}"
-	  ("\\part{%s}" . "\\part*{%s}")
-	  ("\\chapter{%s}" . "\\chapter*{%s}")
-	  ("\\section{%s}" . "\\section*{%s}")
-	  ("\\subsection{%s}" . "\\subsection*{%s}")
-	  ("\\subsubsection{%s}" . "\\subsubsection*{%s}"))
-	 ("mnras" "\\documentclass[usenatbib]{mnras}"
-	  ("\\section{%s}" . "\\section*{%s}")
-	  ("\\subsection{%s}" . "\\subsection*{%s}")
-	  ("\\subsubsection{%s}" . "\\subsubsection*{%s}")
-	  ("\\paragraph{%s}" . "\\paragraph*{%s}")
-	  ("\\subparagraph{%s}" . "\\subparagraph*{%s}"))))
- '(org-latex-default-packages-alist
-   '(("AUTO" "inputenc" t
-	  ("pdflatex"))
-	 ("english" "babel" t
-	  ("pdflatex"))
-	 ("" "hyperref" nil nil)
-	 ("" "ulem" nil nil)
-	 ("" "grffile" nil nil)
-	 ("" "longtable" nil nil)
-	 ("" "capt-of" nil nil)))
- '(org-src-fontify-natively t)
- '(package-selected-packages
-   '(helm-tramp nix-mode kurecolor slurm dap-mode rustic rust-mode projectile lsp-python-ms gcmh evil evil-mode lsp-jedi helm-company company-helm esh-autosuggest edit-indirect drag-stuff zoom yasnippet-snippets yaml-mode which-key use-package-ensure-system-package use-package-chords smartparens rainbow-delimiters org-ref mykie multiple-cursors magit lsp-ui highlight-parentheses flycheck expand-region esup elpygen elpy elmacro editorconfig doom-themes doom-modeline diminish company-tabnine company-quickhelp company-qml company-lsp cdlatex ccls avy auctex aggressive-indent))
- '(pdf-view-midnight-colors (cons "#282a2e" "#ffffff"))
- '(prettify-symbols-unprettify-at-point t)
- '(rustic-ansi-faces
-   ["#ffffff" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e" "#282a2e"])
- '(tool-bar-mode nil)
- '(vc-annotate-background "#ffffff")
- '(vc-annotate-color-map
-   (list
-	(cons 20 "#282a2e")
-	(cons 40 "#282a2e")
-	(cons 60 "#282a2e")
-	(cons 80 "#282a2e")
-	(cons 100 "#282a2e")
-	(cons 120 "#282a2e")
-	(cons 140 "#282a2e")
-	(cons 160 "#282a2e")
-	(cons 180 "#282a2e")
-	(cons 200 "#282a2e")
-	(cons 220 "#282a2e")
-	(cons 240 "#282a2e")
-	(cons 260 "#282a2e")
-	(cons 280 "#282a2e")
-	(cons 300 "#282a2e")
-	(cons 320 "#282a2e")
-	(cons 340 "#c5c8c6")
-	(cons 360 "#c5c8c6")))
- '(vc-annotate-very-old-color nil)
- '(yas-global-mode 1)
- '(yas-use-menu 'abbreviate)
- '(yas-verbosity 3 t)
- '(yas-wrap-around-region t))
 
 
-(provide 'init)
 (setq gc-cons-threshold 1000000)
-
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(default ((t (:family "IBM Plex Mono" :foundry "IBM ")))))
 (provide 'init)
 ;;; init.el ends here
