@@ -1,0 +1,180 @@
+;;; keybinds --- my personal keybinds.
+
+;;; Commentary:
+
+;;; Code:
+
+;; Less insane defaults:
+(global-set-key (kbd "<C-wheel-down>") 'nil)
+(global-set-key (kbd "<C-wheel-up>") 'nil)
+(global-unset-key (kbd "s-k"))
+
+;; Bringing emacs into the 21-st century
+(define-key input-decode-map "\C-i" [C-i])
+(define-key input-decode-map "\C-m" [C-m])
+(define-key input-decode-map "\C-[" [C-\[])
+(define-key input-decode-map "C-S-SPC" [C-S-SPC])
+
+;; ;; Main keybinds for C++
+;; (define-key c++-mode-map (kbd "<C-[>") 'bsd-style-braces)
+;; (define-key c-mode-map (kbd "<C-[>") 'bsd-style-braces)
+;; (define-key c++-mode-map (kbd "C-;") 'add-semicolon-at-end)
+;; (define-key c-mode-map (kbd "C-;") 'add-semicolon-at-end)
+
+;; ;; Global Keybindings for ``very'' useful stuff
+;; (global-set-key (kbd "<f5>") 'compile)
+;; (global-set-key (kbd "s-<backspace>")'kill-whole-line)
+
+;; Function keys.
+(global-set-key (kbd "<f2>") 'helm-M-x)
+(global-unset-key (kbd "<f3>"))
+(global-set-key (kbd "<f3> <f3>") 'kmacro-start-macro-or-insert-counter)
+(global-set-key (kbd "<f3> <f4>") 'kmacro-end-or-call-macro)
+(global-set-key (kbd "<f3> b") 'kmacro-bind-to-key)
+(global-set-key (kbd "<f3> d") 'elmacro-show-last-macro)
+
+
+(global-set-key (kbd "C-x w") 'kill-this-buffer)
+(global-set-key (kbd "C-x s") 'auto-save-visited-mode)
+(global-set-key (kbd "C-x M-q") 'auto-fill-mode)
+(global-set-key (kbd "C-x <C-tab>") 'aggressive-indent-mode)
+(global-set-key (kbd "C-j") 'join-line)
+(global-set-key (kbd "M-SPC") 'dabbrev-expand)
+
+
+(global-set-key (kbd "s-a") 'er/expand-region)
+(global-set-key (kbd "s-q") 'save-buffers-kill-terminal)
+
+
+;; Yank commands.
+(global-unset-key (kbd "M-w"))
+(global-set-key (kbd "M-w w") 'kill-ring-save)
+(global-set-key (kbd "M-w q") 'kill-region)
+(global-set-key (kbd "M-w e") 'yank)
+(global-set-key (kbd "M-w a") 'mark-whole-buffer)
+(global-set-key (kbd "M-w M-1") 'mark-word)
+(global-set-key (kbd "M-w M-2") 'er/mark-inside-pairs)
+(global-set-key (kbd "M-w M-3") 'er/mark-text-sentence)
+
+
+(global-set-key (kbd "M-w M-r")
+				(lambda () (interactive) (erase-buffer) (yank)))
+(global-set-key (kbd "C-z") 'repeat)
+
+
+(define-key company-mode-map (kbd "C-SPC") 'helm-company)
+(define-key company-active-map (kbd "C-SPC") 'helm-company)
+
+;; Search commands.
+(key-chord-define-global ";;" 'add-semicolon-at-end)
+(key-chord-define-global "{{" 'bsd-style-braces)
+(key-chord-define-global "@@" 'set-mark-command)
+(key-chord-define-global "``" 'universal-argument)
+(key-chord-define-global "//" 'comment-dwim-2)
+
+
+;; MyKie
+(defun my:before-space ()
+  "See if there is whitespace before the point."
+  (interactive "P")
+  (eq ?\s (char-after)))
+
+(defun my:before-whitespace ()
+  "Return t if the point lies before whitespace."
+  (interactive "P")
+  (string-match-p "^\\s-+" (buffer-substring-no-properties (point) (point-at-eol))))
+
+(defun my:after-whitespace ()
+  "Return non-nil if we're after whitespace."
+  (interactive "P")
+  (string-match-p "\\s-+$" (buffer-substring-no-properties (point-at-bol) (point))))
+
+(defun my:at-indentation ()
+  "Return t if at indentation."
+  (interactive "P")
+  (string-match-p "^\\s-+$" (buffer-substring-no-properties (point-at-bol) (point))))
+
+(defun my:interword ()
+  "Return t if inside a word."
+  (interactive "P"))
+
+  (add-to-list 'mykie:normal-conditions
+			   '(:before-space . (my:before-space)))
+
+  (add-to-list 'mykie:normal-conditions
+			   '(:before-whitespace . (my:before-whitespace)))
+
+  (add-to-list 'mykie:normal-conditions
+			   '(:after-whitespace . (my:after-whitespace)))
+  (add-to-list 'mykie:normal-conditions
+			   '(:at-indentation . (my:at-indentation)))
+
+  (add-to-list 'mykie:normal-conditions
+			   '(:interword . (and
+							   (not (my:before-whitespace))
+							   (not (my:after-whitespace)))))
+  (add-to-list 'mykie:normal-conditions
+			   '(:word-begin . (and
+								(not (my:before-whitespace))
+								(my:after-whitespace))))
+
+  (add-to-list 'mykie:normal-conditions
+			   '(word-end . (and
+							 (my:before-whitespace)
+							 (not (my:after-whitespace)))))
+
+  (add-to-list 'mykie:normal-conditions
+			   '(:in-quotes . (er--point-inside-string-p)))
+
+
+
+
+(mykie:set-keys nil
+  "C-a"
+  :default (back-to-indentation)
+  :bolp left-char
+  :at-indentation beginning-of-line
+
+  "s-k s-l"
+  :default local-set-key
+  
+  "C-e"
+  :default end-of-visual-line
+  :eolp right-char
+  :bolp (if (my:before-whitespace)
+			(forward-to-indentation 0) (end-of-visual-line))
+  :repeat end-of-line
+  
+  "s-9"
+  :default (insert "(")
+  :in-quotes (insert "(")
+  :eolp (progn (insert "(") (save-excursion (insert ")")))
+  :at-indentation (save-excursion (insert "(") (end-of-line) (insert ")"))
+  :word-begin (save-excursion (insert "(") (sp-forward-sexp) (insert ")"))
+  :interword (save-excursion (insert "(") (sp-forward-sexp) (insert ")"))
+  
+  "s-0"
+  :default (insert ")")
+  :in-quotes (insert ")")
+  :eolp (save-excursion (insert ")") (back-to-indentation) (insert "("))
+  :word-end (save-excursion (insert ")") (sp-backward-sexp) (insert "("))
+  :interword (save-excursion
+			   (forward-word) (insert ")")
+			   (left-char) (sp-backward-sexp 2) (insert "("))
+  "s-["
+  :default (insert "[")
+  :in-quotes (insert "[")
+  :eolp (progn (insert "[") (save-excursion (insert "]")))
+  :at-indentation (save-excursion (insert "[") (end-of-line) (insert "]"))
+  :word-begin (save-excursion (insert "[") (sp-forward-sexp) (insert "]"))
+  :interword (save-excursion (insert "[") (sp-forward-sexp) (insert "]"))
+  
+  "s-]"
+  :default (insert "]")
+  :in-quotes (insert "]")
+  :eolp (save-excursion (insert "]") (back-to-indentation) (insert "["))
+  :word-end (save-excursion (insert "]") (sp-backward-sexp) (insert "["))
+  :interword (save-excursion
+			   (forward-word) (insert "]")
+			   (left-char) (sp-backward-sexp 2) (insert "["))
+  )

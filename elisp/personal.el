@@ -1,0 +1,88 @@
+;;; personal --- my personal function definitions.
+
+;;; Commentary:
+;; personal function file
+
+;;; Code:
+(defun add-semicolon-at-end ()
+	"Insert semicolon at the end of a line."
+	(interactive)
+	(move-end-of-line 1)
+	(insert ";"))
+
+(defun bsd-style-braces (beg end)
+  "Insert a BSD-style brace at function body.  BEG END."
+  (interactive "r")
+  (let ((x nil))
+	(when mark-active
+	  (progn
+		(kill-region beg end)
+		(setq x 1)))
+	(progn
+	  (move-end-of-line 1)
+	  (c-indent-line-or-region nil nil)
+	  (insert "{")
+	  (newline nil 1)
+	  (newline nil 1)
+	  (insert "}")
+	  (c-indent-line-or-region nil nil)
+	  (forward-line -1)
+	  (c-indent-line-or-region nil nil))))
+
+(defun increment-number-at-point ()
+  "Increment the number at point."
+  (interactive)
+  (skip-chars-backward "0-9")
+  (or (looking-at "[0-9]+")
+	  (error "No number at point"))
+  (replace-match
+   (number-to-string
+	(1+
+	 (string-to-number (match-string 0))))))
+
+(defun sudo-save ()
+  (interactive)
+  (if (not buffer-file-name)
+	  (write-file (concat "/sudo:root@localhost:" (ido-read-file-name "File:")))
+    (write-file (concat "/sudo:root@localhost:" buffer-file-name))))
+
+(defun sudo-before-save-hook ()
+  (unless(file-writable-p buffer-file-name)
+	(sudo-save)))
+
+(if (eq system-type 'darwin)
+	(progn
+	  (customize-set-value 'mac-command-modifier 'super)
+	  (customize-set-value 'mac-option-modifier 'meta)
+	  (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
+	  (add-to-list 'default-frame-alist '(ns-appearance . dark))))
+
+;; Less insane defaults. 
+(add-hook 'before-save-hook 'sudo-before-save-hook)
+(setq make-backup-files nil)
+(defalias 'yes-or-no-p 'y-or-n-p)
+(setq-default tab-width 4)
+(global-auto-composition-mode t)
+(tool-bar-mode -1)
+
+(use-package bind-key
+  :ensure t)
+
+(use-package key-chord
+  :ensure t)
+
+(use-package bind-chord
+  :ensure t)
+
+(use-package use-package-chords
+  :ensure t
+  :config (key-chord-mode 1))
+
+(use-package diminish
+  :ensure t)
+
+(use-package eldoc
+  :ensure t)
+
+(provide 'personal)
+;;; personal.el ends here
