@@ -1,7 +1,7 @@
 (use-package yasnippet
   :ensure t
   :hook (after-init . (lambda () (yas-global-mode 1)))
-  :init (customize-set-variable 'yas-wrap-around-region t))
+  :custom (yas-wrap-around-region t))
 
 (use-package yasnippet-snippets
   :defer t
@@ -11,8 +11,6 @@
   :ensure t
   :init (global-company-mode 1))
 
-(use-package lsp-mode
-  :ensure t)
 
 (use-package flycheck
   :ensure t

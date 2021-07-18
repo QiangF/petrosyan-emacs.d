@@ -3,6 +3,7 @@
 
 (use-package lsp-jedi
   :ensure t
+  :requires lsp-mode
   :after lsp-mode
   :config
   (with-eval-after-load "lsp-mode"
