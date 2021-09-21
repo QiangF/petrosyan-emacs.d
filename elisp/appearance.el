@@ -14,3 +14,6 @@
   :ensure t
   :hook
   ((prog-mode LaTeX-mode org-mode) . rainbow-delimiters-mode))
+
+(add-hook 'prog-mode-hook 'hs-minor-mode)
+(provide 'appearance)

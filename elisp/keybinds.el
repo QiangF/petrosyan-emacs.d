@@ -5,6 +5,9 @@
 ;;; Code:
 
 ;; Less insane defaults:
+(require 'personal)
+(require 'packages)
+
 (global-set-key (kbd "<C-wheel-down>") 'nil)
 (global-set-key (kbd "<C-wheel-up>") 'nil)
 (global-unset-key (kbd "s-k"))
@@ -28,10 +31,12 @@
 ;; Function keys.
 (global-set-key (kbd "<f2>") 'helm-M-x)
 (global-unset-key (kbd "<f3>"))
+(global-set-key (kbd "C-<return>") 'yas-expand)
 (global-set-key (kbd "<f3> <f3>") 'kmacro-start-macro-or-insert-counter)
 (global-set-key (kbd "<f3> <f4>") 'kmacro-end-or-call-macro)
 (global-set-key (kbd "<f3> b") 'kmacro-bind-to-key)
 (global-set-key (kbd "<f3> d") 'elmacro-show-last-macro)
+(global-set-key (kbd "C-<tab>") 'other-window)
 
 
 (global-set-key (kbd "C-x w") 'kill-this-buffer)
@@ -40,12 +45,12 @@
 (global-set-key (kbd "C-x <C-tab>") 'aggressive-indent-mode)
 (global-set-key (kbd "C-j") 'join-line)
 (global-set-key (kbd "M-SPC") 'dabbrev-expand)
-
+(global-set-key (kbd "ESC ESC RET") 'evil-mode)
 
 (global-set-key (kbd "s-a") 'er/expand-region)
 (global-set-key (kbd "s-q") 'save-buffers-kill-terminal)
 
-
+(define-key python-mode-map (kbd "<f1>") 'run-python)
 ;; Yank commands.
 (global-unset-key (kbd "M-w"))
 (global-set-key (kbd "M-w w") 'kill-ring-save)
@@ -71,8 +76,17 @@
 (key-chord-define-global "@@" 'set-mark-command)
 (key-chord-define-global "``" 'universal-argument)
 (key-chord-define-global "//" 'comment-dwim-2)
+;; (key-chord-define org-mode-map ".." 'full-stop)
+(add-hook 'org-mode-hook
+		  (lambda ()
+			(define-key org-mode-map (kbd ".") 'full-stop)))
 
+(global-set-key (kbd "M-s TAB") 'hs-toggle-hiding)
+(global-set-key (kbd "s-,") 'customize)
 
+(define-key elpy-mode-map (kbd "M-q") 'elpy-format-code)
+(define-key elpy-mode-map (kbd "s-e f") 'elpy-refactor-extract-function)
+(define-key elpy-mode-map (kbd "s-e v") 'elpy-refactor-extract-variable)
 ;; MyKie
 (defun my:before-space ()
   "See if there is whitespace before the point."
@@ -137,14 +151,14 @@
 
   "s-k s-l"
   :default local-set-key
-  
+
   "C-e"
   :default end-of-visual-line
   :eolp right-char
   :bolp (if (my:before-whitespace)
 			(forward-to-indentation 0) (end-of-visual-line))
   :repeat end-of-line
-  
+
   "s-9"
   :default (insert "(")
   :in-quotes (insert "(")
@@ -152,7 +166,7 @@
   :at-indentation (save-excursion (insert "(") (end-of-line) (insert ")"))
   :word-begin (save-excursion (insert "(") (sp-forward-sexp) (insert ")"))
   :interword (save-excursion (insert "(") (sp-forward-sexp) (insert ")"))
-  
+
   "s-0"
   :default (insert ")")
   :in-quotes (insert ")")
@@ -168,7 +182,7 @@
   :at-indentation (save-excursion (insert "[") (end-of-line) (insert "]"))
   :word-begin (save-excursion (insert "[") (sp-forward-sexp) (insert "]"))
   :interword (save-excursion (insert "[") (sp-forward-sexp) (insert "]"))
-  
+
   "s-]"
   :default (insert "]")
   :in-quotes (insert "]")
@@ -176,5 +190,6 @@
   :word-end (save-excursion (insert "]") (sp-backward-sexp) (insert "["))
   :interword (save-excursion
 			   (forward-word) (insert "]")
-			   (left-char) (sp-backward-sexp 2) (insert "["))
-  )
+			   (left-char) (sp-backward-sexp 2) (insert "[")))
+(provide 'keybinds)
+;;; keybinds.el ends here

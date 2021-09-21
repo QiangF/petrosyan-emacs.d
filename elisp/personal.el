@@ -44,11 +44,26 @@
   (interactive)
   (if (not buffer-file-name)
 	  (write-file (concat "/sudo:root@localhost:" (ido-read-file-name "File:")))
-    (write-file (concat "/sudo:root@localhost:" buffer-file-name))))
+	(write-file (concat "/sudo:root@localhost:" buffer-file-name))))
 
 (defun sudo-before-save-hook ()
   (unless(file-writable-p buffer-file-name)
 	(sudo-save)))
+
+(defun full-stop ()
+  "Produce a full stop, fill column and save file."
+  (interactive)
+  (insert ".")
+  (if (eolp)
+	  (progn
+		(org-fill-paragraph)
+		(save-buffer)
+		(insert " "))
+	(progn
+	  (save-excursion (capitalize-word 1))
+	  (insert " ")
+	  (forward-char 1)
+	  )))
 
 (if (eq system-type 'darwin)
 	(progn
@@ -57,13 +72,17 @@
 	  (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
 	  (add-to-list 'default-frame-alist '(ns-appearance . dark))))
 
-;; Less insane defaults. 
+;; Less insane defaults.
 (add-hook 'before-save-hook 'sudo-before-save-hook)
+(add-hook 'before-save-hook 'whitespace-cleanup)
 (setq make-backup-files nil)
 (defalias 'yes-or-no-p 'y-or-n-p)
 (setq-default tab-width 4)
 (global-auto-composition-mode t)
 (tool-bar-mode -1)
+
+(add-hook 'prog-mode-hook 'linum-mode)
+
 
 (use-package bind-key
   :ensure t)
