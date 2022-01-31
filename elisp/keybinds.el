@@ -1,4 +1,4 @@
-;;; keybinds --- my personal keybinds.
+;;; keybindings --- my personal key binds.
 
 ;;; Commentary:
 
@@ -16,18 +16,6 @@
 (define-key input-decode-map [?\C-i] (kbd "<C-i>"))
 (define-key input-decode-map [?\C-m] (kbd "<C-m>"))
 (define-key input-decode-map [?\C-\[] (kbd "<C-[>"))
-(define-key input-decode-map (kbd "C-S-SPC") (kbd "<C-S-SPC>"))
-(define-key input-decode-map (kbd "C-S-s") (kbd "<C-S-s>"))
-
-;; ;; Main keybinds for C++
-;; (define-key c++-mode-map (kbd "<C-[>") 'bsd-style-braces)
-;; (define-key c-mode-map (kbd "<C-[>") 'bsd-style-braces)
-;; (define-key c++-mode-map (kbd "C-;") 'add-semicolon-at-end)
-;; (define-key c-mode-map (kbd "C-;") 'add-semicolon-at-end)
-
-;; ;; Global Keybindings for ``very'' useful stuff
-;; (global-set-key (kbd "<f5>") 'compile)
-;; (global-set-key (kbd "s-<backspace>")'kill-whole-line)
 
 ;; Function keys.
 (global-set-key (kbd "<f2>") 'counsel-M-x)
@@ -39,6 +27,7 @@
 (global-set-key (kbd "<f3> d") 'elmacro-show-last-macro)
 (global-set-key (kbd "C-<tab>") 'other-window)
 (global-set-key (kbd "ESC ESC <f1>") 'counsel-bookmark)
+(global-set-key (kbd "ESC ESC d") 'bookmark-delete)
 (global-set-key (kbd "ESC <f1>") 'imenu)
 (global-set-key (kbd "<mouse-8>") 'previous-buffer)
 (global-set-key (kbd "<mouse-9>") 'next-buffer)
@@ -52,28 +41,22 @@
 (global-set-key (kbd "M-SPC") 'dabbrev-expand)
 (global-set-key (kbd "ESC ESC RET") 'evil-mode)
 
-(global-set-key (kbd "s-a") 'er/expand-region)
-(global-set-key (kbd "s-q") 'save-buffers-kill-terminal)
-
-(define-key python-mode-map (kbd "<f1>") 'run-python)
 ;; Yank commands.
-(global-unset-key (kbd "C-w"))
+
 
 (global-set-key (kbd "C-z") 'repeat)
 
+;; delete commands
 (global-set-key (kbd "C-S-<backspace>") (lambda () (interactive) (delete-region (line-beginning-position) (line-end-position))))
 (global-set-key (kbd "C-k") (lambda () (interactive) (delete-region (point) (line-end-position))))
 (global-set-key (kbd "C-S-M-<backspace>") (lambda () (interactive) (delete-region (line-beginning-position) (line-end-position)) (yank)))
-;; (define-key company-mode-map (kbd "C-SPC") 'helm-company)
-;; (define-key company-active-map (kbd "C-SPC") 'helm-company)
 
 ;; Search commands.
 (key-chord-define-global ";;" 'add-semicolon-at-end)
 (key-chord-define-global "{{" 'bsd-style-braces)
-(key-chord-define-global "@@" 'set-mark-command)
 (key-chord-define-global "}}" 'universal-argument)
 (key-chord-define-global "//" 'comment-dwim-2)
-;; (key-chord-define org-mode-map ".." 'full-stop)
+
 (add-hook 'org-mode-hook
           (lambda ()
             (define-key org-mode-map (kbd ".") 'full-stop)))
@@ -85,8 +68,8 @@
 
 (global-set-key (kbd "s-l") 'lsp)
 (define-key elpy-mode-map (kbd "M-q") 'elpy-format-code)
-;; (define-key elpy-mode-map (kbd "s-e f") 'elpy-refactor-extract-function)
-;; (define-key elpy-mode-map (kbd "s-e v") 'elpy-refactor-extract-variable)
+
+
 ;; MyKie
 (defun my:before-space ()
   "See if there is whitespace before the point."
@@ -133,13 +116,14 @@
                                 (my:after-whitespace))))
 
   (add-to-list 'mykie:normal-conditions
-               '(word-end . (and
+               '(:word-end . (and
                              (my:before-whitespace)
                              (not (my:after-whitespace)))))
 
   (add-to-list 'mykie:normal-conditions
                '(:in-quotes . (er--point-inside-string-p)))
 
+(global-unset-key (kbd "C-w"))
 (mykie:set-keys nil
   "C-a"
   :default (back-to-indentation)
@@ -149,8 +133,12 @@
   "C-v"
   :default yank
   :C-u yank-pop
+  :bolp yank
+  :at-indentation (progn (beginning-of-line) (yank))
   :region (progn (delete-active-region) (yank))
+  :interword (progn (forward-word 1) (yank))
   
+
   "C-w"
   :default er/expand-region
   :in-quotes er/mark-inside-python-string
