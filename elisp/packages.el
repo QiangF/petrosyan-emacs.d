@@ -6,24 +6,40 @@
 (use-package origami
   :ensure t)
 
+(use-package comment-dwim-2
+  :ensure t)
+
+(use-package which-key
+  :ensure t)
+
 (use-package yasnippet-snippets
   :defer t
   :ensure t)
 
 (use-package company
+  :ensure t)
+
+(use-package aggressive-indent
+  :ensure t)
+
+(use-package git-grep
   :ensure t
-  :init (global-company-mode 1)
-  :config)
+  :commands (git-grep git-grep-repo)
+  :bind (("C-c g g" . git-grep)
+         ("C-c g r" . git-grep-repo)))
+
 
 (use-package company-tabnine
   :ensure t
   :hook
-  (company-mode
+  (org-mode
    . (lambda ()
 	   (add-to-list 'company-backends #'company-tabnine)))
   :custom
-  (company-idle-delay 0)
   (company-show-numbers t))
+
+(use-package coverlay
+  :ensure t)
 
 (use-package syntactic-close
   :ensure t
@@ -42,18 +58,16 @@
   :init
   (progn
 	(setq-default ispell-program-name "aspell")
-	(setq-default ispell-dictionary "english")))
+	(setq-default ispell-dictionary "english")
+	(setq-default flyspell-issue-message-flag nil)))
 
-(use-package helm
-  :ensure t
-  :bind
-  ("C-x C-f" . helm-find-files)
-  ("C-x b" . helm-buffers-list)
-  ("M-x" . helm-M-x)
-  :init (helm-mode 1))
+(add-hook 'prog-mode-hook 'flyspell-prog-mode)
 
-(use-package helm-company
+(use-package string-inflection
   :ensure t)
+
+
+
 
 (use-package expand-region
   :ensure t)
@@ -66,15 +80,6 @@
 
 (use-package tramp
   :ensure t)
-
-(use-package magit
-  :ensure t
-  :bind ("C-x g" . magit-status))
-
-(use-package zoom
-  :ensure t
-  :bind ("C-x C-1" . zoom-mode))
-
 
 (use-package smartparens
   :ensure t
@@ -125,15 +130,6 @@
 	 (sp-local-pair "\\(" "\\)")
 	 (sp-local-pair "\emph{" "}")))
 
-(use-package helm
-  :ensure t
-  :bind
-  ("C-x C-f" . helm-find-files)
-  ("C-x b" . helm-buffers-list))
-
-
-(use-package helm-company
-  :ensure t)
 
 (use-package expand-region
   :ensure t)
@@ -142,25 +138,13 @@
   :ensure t
   :hook global-company-mode)
 
-(use-package zoom
-  :ensure t
-  :init (zoom-mode)
-  :bind ("C-x C-1" . zoom-mode))
-
 (use-package magit
   :ensure t
   :bind ("C-x g" . magit-status))
 
-(use-package tramp
-  :ensure t)
-
 (use-package org
   :ensure t
   :hook (org-mode . toggle-text-mode-auto-fill))
-
-(use-package rainbow-delimiters
-  :ensure t
-  :hook (after-init . rainbow-delimiters-mode))
 
 (use-package mykie
   :ensure t)

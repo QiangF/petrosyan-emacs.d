@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: post
+# key: post
+# --
+\\mathcal{P}(\mathbf{\theta})

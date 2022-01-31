@@ -15,5 +15,20 @@
   :hook
   ((prog-mode LaTeX-mode org-mode) . rainbow-delimiters-mode))
 
+(use-package ivy
+  :ensure t)
+
+
+(use-package swiper
+  :ensure t)
+
+(use-package counsel
+  :ensure t
+  :bind ("C-x C-f" . counsel-find-file))
+
+(use-package zoom
+  :ensure t
+  :bind ("C-x C-1" . zoom-mode))
+
 (add-hook 'prog-mode-hook 'hs-minor-mode)
 (provide 'appearance)

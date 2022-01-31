@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: to_owned
+# key: \".to
+# --
+.to_owned()$0

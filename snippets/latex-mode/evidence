@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: evidence
+# key: ev
+# --
+\\(\mathcal{Z}$1\\)$0

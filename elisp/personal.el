@@ -74,9 +74,10 @@
 
 ;; Less insane defaults.
 (add-hook 'before-save-hook 'sudo-before-save-hook)
-(add-hook 'before-save-hook 'whitespace-cleanup)
+;; (add-hook 'before-save-hook 'whitespace-cleanup)
 (setq make-backup-files nil)
 (defalias 'yes-or-no-p 'y-or-n-p)
+(setq revert-without-query '(".*"))
 (setq-default tab-width 4)
 (global-auto-composition-mode t)
 (tool-bar-mode -1)
@@ -102,6 +103,10 @@
 
 (use-package eldoc
   :ensure t)
+
+(use-package hl-fill-column
+  :ensure t
+  :hook (prog-mode . hl-fill-column-mode))
 
 (provide 'personal)
 ;;; personal.el ends here

@@ -8,14 +8,21 @@
 		("M-j" . lsp-ui-imenu)
 		("M-?" . lsp-find-references)
 		("C-c C-c l" . flycheck-list-errors)
-		("C-v" . lsp-execute-code-action)
+		("C-r" . lsp-execute-code-action)
 		("C-c C-c r" . lsp-rename)
 		("C-c C-c q" . lsp-workspace-restart)
 		("C-c C-c Q" . lsp-workspace-shutdown)
-		("C-c C-c s" . lsp-rust-analyzer-status))
-  :hook (rust-mode . rustic-mode)
+		("C-c C-c s" . lsp-rust-analyzer-status)
+        ("C-c C-c C-l" . rustic-cargo-lints))
   :custom
   (rustic-format-on-save t))
+
+
+(use-package cargo-mode
+  :ensure t
+  :hook
+  (rust-mode . cargo-minor-mode))
+
 
 (use-package yaml-mode
   :ensure t
@@ -23,6 +30,9 @@
   :hook (yaml-mode . whitespace-mode))
 
 (use-package ccls
+  :ensure t)
+
+(use-package dockerfile-mode
   :ensure t)
 
 (use-package tex
@@ -56,8 +66,15 @@
 			 (progn
 			   (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
 			   (setq TeX-electric-math t)
-			   (turn-on-reftex))))
+			   (turn-on-reftex)))
+		 )
   :bind ("s-u" . undollar))
+
+(add-hook 'LaTeX-mode-hook 'toggle-text-mode-auto-fill)
+(add-hook 'LaTeX-mode-hook 'aggressive-indent-mode)
+
+(add-hook 'emacs-lisp-mode-hook 'company-mode)
+
 
 (use-package cdlatex
   :ensure t
@@ -66,8 +83,9 @@
 		("(" . LaTeX-insert-left-brace)
 		("[" . LaTeX-insert-left-brace)
 		("{" . LaTeX-insert-left-brace)
-		("s-]" . org-ref-helm-insert-ref-link)
-		("s-[" . org-ref-helm-insert-label-link))
+		;; ("s-]" . org-ref-helm-insert-ref-link)
+		;; ("s-[" . org-ref-helm-insert-label-link)
+		)
   :custom
   (cdlatex-paired-parens "")
   (cdlatex-use-dollar-to-ensure-math nil))
@@ -80,11 +98,6 @@
 
 (use-package elpygen
   :ensure t)
-
-(use-package importmagic
-	:ensure t
-	:config
-	(add-hook 'python-mode-hook 'importmagic-mode))
 
 (use-package nix-mode
   :ensure t)

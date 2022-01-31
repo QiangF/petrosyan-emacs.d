@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: pub(crate)
+# key: pc
+# --
+pub(crate) $0

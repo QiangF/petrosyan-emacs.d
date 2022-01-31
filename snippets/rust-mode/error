@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: error
+# key: err
+# --
+/// $3
+#[error("$1")]
+$2,$0

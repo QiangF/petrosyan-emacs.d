@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: docs-errors
+# key: de
+# --
+///
+/// # Errors
+/// $0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: safety
+# key: saf
+# --
+// Safety: $0
