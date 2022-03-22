@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: doc_safety
+# key: ds
+# --
+// SAFETY: $0

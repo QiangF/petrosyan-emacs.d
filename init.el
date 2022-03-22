@@ -7,6 +7,7 @@
 ;;; Code:
 (let ((file-name-handler-alist nil))
   (require 'package)
+  
   (add-to-list 'package-archives
 			   '("melpa" . "http://melpa.org/packages/") t)
   (when (boundp 'package-pinned-packages)
@@ -50,7 +51,7 @@
  '(auto-save-default nil)
  '(auto-save-interval 150)
  '(auto-save-timeout 10)
- '(auto-save-visited-interval 3)
+ '(auto-save-visited-interval 1)
  '(auto-save-visited-mode t)
  '(byte-compile-call-tree-sort 'calls+callers)
  '(company-tabnine-context-radius 7500)
@@ -58,7 +59,7 @@
  '(company-tabnine-max-restart-count 3)
  '(company-tabnine-no-continue nil)
  '(cursor-type 'bar)
- '(custom-enabled-themes '(app-monochrome-light))
+ '(custom-enabled-themes '(modus-vivendi))
  '(custom-safe-themes
    '("21d412f7d8b4909218975ad9aa4f9c264badb43dea882b6acf826c6a886653f1" "59ca0f1b4295419e598aa0caa44b8d6f2e2167b43a210844056eab639564c19c" default))
  '(expand-region-smart-cursor t)
@@ -78,6 +79,7 @@
    '(evil-mode evil coverlay git-grep string-inflection edit-indirect hl-fill-column cargo-mode cargo-el markdown-toc dockerfile-mode docker-mode virtual-auto-fill which-key gcmh zoom yasnippet-snippets yaml-mode use-package-chords syntactic-close smartparens rustic rust-mode rainbow-delimiters origami nix-mode mykie multiple-cursors magit lsp-ui importmagic helm-lsp helm-company fold-dwim flycheck expand-region elpygen elpy elmacro doom-modeline diminish counsel company-tabnine company-quickhelp company-qml comment-dwim-2 cdlatex ccls auctex aggressive-indent))
  '(prettify-symbols-unprettify-at-point t)
  '(revert-without-query nil)
+ '(rustic-cargo-check-arguments "--workspace --benches --tests")
  '(rustic-default-test-arguments "--workspace")
  '(rustic-format-on-save nil t)
  '(rustic-lints-arguments "clippy --workspace --benches --tests --all-features")

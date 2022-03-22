@@ -19,6 +19,9 @@
 (use-package company
   :ensure t)
 
+(use-package ansi-color
+  :ensure t)
+
 (use-package aggressive-indent
   :ensure t)
 
@@ -34,7 +37,7 @@
   :hook
   (org-mode
    . (lambda ()
-	   (add-to-list 'company-backends #'company-tabnine)))
+       (add-to-list 'company-backends #'company-tabnine)))
   :custom
   (company-show-numbers t))
 
@@ -57,9 +60,9 @@
   :hook ((markdown-mode text-mode LaTeX-mode) . (lambda () (flyspell-mode 1)))
   :init
   (progn
-	(setq-default ispell-program-name "aspell")
-	(setq-default ispell-dictionary "english")
-	(setq-default flyspell-issue-message-flag nil)))
+    (setq-default ispell-program-name "aspell")
+    (setq-default ispell-dictionary "english")
+    (setq-default flyspell-issue-message-flag nil)))
 
 (add-hook 'prog-mode-hook 'flyspell-prog-mode)
 
@@ -95,40 +98,29 @@
   ("M-[ M-p" . sp-rewrap-sexp)
   :config
   (require 'smartparens-config)
-   ;; markdown
-   (defun sp--markdown-skip-asterisk (ms mb me)
-	 (save-excursion
-	(goto-char mb)
-	(save-match-data (looking-at "^\\* "))))
-   (sp-with-modes 'markdown-<mode
-	 (sp-local-pair "*" "*"
-	  :unless '(sp-point-after-word-p sp-point-at-bol-p)
-	  :skip-match 'sp--markdown-skip-asterisk)
-	 (sp-local-pair "**" "**")
-	 (sp-local-pair "_" "_" :unless '(sp-point-after-word-p)))
    ;; haskell
    (add-to-list 'sp-no-reindent-after-kill-modes 'haskell-mode)
    ;;; org-mode
    (defun sp--org-skip-asterisk (ms mb me)
-	 (or (and (= (line-beginning-position) mb)
-		   (eq 32 (char-after (1+ mb))))
-	  (and (= (1+ (line-beginning-position)) me)
-		   (eq 32 (char-after me)))))
+     (or (and (= (line-beginning-position) mb)
+           (eq 32 (char-after (1+ mb))))
+      (and (= (1+ (line-beginning-position)) me)
+           (eq 32 (char-after me)))))
    (defun sp--org-inside-LaTeX (id action context)
-	 (org-inside-LaTeX-fragment-p))
+     (org-inside-LaTeX-fragment-p))
    (sp-with-modes 'org-mode
-	 (sp-local-pair "*" "*"
-	  :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
-	  :skip-match 'sp--org-skip-asterisk)
-	 (sp-local-pair "/" "/"
-					:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-	 (sp-local-pair "~" "~"
-					:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-	 (sp-local-pair "=" "="
-					:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-	 (sp-local-pair "\\[" "\\]")
-	 (sp-local-pair "\\(" "\\)")
-	 (sp-local-pair "\emph{" "}")))
+     (sp-local-pair "*" "*"
+      :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
+      :skip-match 'sp--org-skip-asterisk)
+     (sp-local-pair "/" "/"
+                    :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+     (sp-local-pair "~" "~"
+                    :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+     (sp-local-pair "=" "="
+                    :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+     (sp-local-pair "\\[" "\\]")
+     (sp-local-pair "\\(" "\\)")
+     (sp-local-pair "\emph{" "}")))
 
 
 (use-package expand-region

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: allow(clippy::expect_used)
+# key: clae
+# --
+#[allow(clippy::expect_used)]

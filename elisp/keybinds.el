@@ -28,18 +28,20 @@
 (global-set-key (kbd "C-<tab>") 'other-window)
 (global-set-key (kbd "ESC ESC <f1>") 'counsel-bookmark)
 (global-set-key (kbd "ESC ESC d") 'bookmark-delete)
-(global-set-key (kbd "ESC <f1>") 'imenu)
 (global-set-key (kbd "<mouse-8>") 'previous-buffer)
 (global-set-key (kbd "<mouse-9>") 'next-buffer)
-
-
 (global-set-key (kbd "C-x w") 'kill-this-buffer)
 (global-set-key (kbd "C-x s") 'auto-save-visited-mode)
 (global-set-key (kbd "C-x M-q") 'auto-fill-mode)
 (global-set-key (kbd "C-x <C-tab>") 'aggressive-indent-mode)
+(global-set-key (kbd "<f1>") 'imenu)
+(global-set-key (kbd "<f9>") 'hs-toggle-hiding)
+(global-set-key (kbd "C-<f9>") 'hs-hide-all)
+(global-set-key (kbd "S-<f9>") 'hs-show-all)
 (global-set-key (kbd "C-j") 'join-line)
 (global-set-key (kbd "M-SPC") 'dabbrev-expand)
 (global-set-key (kbd "ESC ESC RET") 'evil-mode)
+(global-set-key (kbd "C-c w") 'whitespace-cleanup)
 
 ;; Yank commands.
 
@@ -47,9 +49,30 @@
 (global-set-key (kbd "C-z") 'repeat)
 
 ;; delete commands
-(global-set-key (kbd "C-S-<backspace>") (lambda () (interactive) (delete-region (line-beginning-position) (line-end-position))))
-(global-set-key (kbd "C-k") (lambda () (interactive) (delete-region (point) (line-end-position))))
-(global-set-key (kbd "C-S-M-<backspace>") (lambda () (interactive) (delete-region (line-beginning-position) (line-end-position)) (yank)))
+(global-set-key
+ (kbd "C-S-<backspace>")
+ (lambda ()
+   (interactive)
+   (delete-region
+    (line-beginning-position)
+    (line-end-position))))
+
+(global-set-key
+ (kbd "C-k")
+ (lambda ()
+   (interactive)
+   (delete-region
+    (point)
+    (line-end-position))))
+
+(global-set-key
+ (kbd "C-S-M-<backspace>")
+ (lambda ()
+   (interactive)
+   (delete-region
+    (line-beginning-position)
+    (line-end-position))
+   (yank)))
 
 ;; Search commands.
 (key-chord-define-global ";;" 'add-semicolon-at-end)
@@ -124,6 +147,7 @@
                '(:in-quotes . (er--point-inside-string-p)))
 
 (global-unset-key (kbd "C-w"))
+
 (mykie:set-keys nil
   "C-a"
   :default (back-to-indentation)
@@ -136,8 +160,6 @@
   :bolp yank
   :at-indentation (progn (beginning-of-line) (yank))
   :region (progn (delete-active-region) (yank))
-  :interword (progn (forward-word 1) (yank))
-  
 
   "C-w"
   :default er/expand-region
@@ -149,6 +171,7 @@
   :default kill-word
   :region kill-region
   :at-indentation kill-whole-line
+  :bolp kill-whole-line
   :interword (progn (backward-word) (kill-word 1))
   :eolp (progn (forward-char) (kill-whole-line))
 
