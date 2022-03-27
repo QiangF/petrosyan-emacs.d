@@ -29,6 +29,10 @@
   :defer 10
   :hook (yaml-mode . whitespace-mode))
 
+(use-package json-mode
+  :ensure t
+  :config (setq js-indent-level 2))
+
 (use-package ccls
   :ensure t)
 

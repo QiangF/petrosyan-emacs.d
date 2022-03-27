@@ -30,6 +30,14 @@
   :ensure t
   :bind ("C-x C-1" . zoom-mode))
 
+(use-package which-key
+  :ensure t
+  :init (which-key-mode))
+
+(use-package fold-dwim
+  :ensure t)
+
+
 (defun toggle-transparency ()
   (interactive)
   (let ((alpha (frame-parameter nil 'alpha)))

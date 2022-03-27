@@ -21,31 +21,38 @@
 (global-set-key (kbd "<f2>") 'counsel-M-x)
 (global-unset-key (kbd "<f3>"))
 (global-set-key (kbd "C-<return>") 'yas-expand)
+
 (global-set-key (kbd "<f3> <f3>") 'kmacro-start-macro-or-insert-counter)
 (global-set-key (kbd "<f3> <f4>") 'kmacro-end-or-call-macro)
 (global-set-key (kbd "<f3> b") 'kmacro-bind-to-key)
 (global-set-key (kbd "<f3> d") 'elmacro-show-last-macro)
+(global-set-key (kbd "<f3> v") 'yas-visit-snippet-file)
+(global-set-key (kbd "<f3> n") 'yas-new-snippet)
+
 (global-set-key (kbd "C-<tab>") 'other-window)
-(global-set-key (kbd "ESC ESC <f1>") 'counsel-bookmark)
+
+(global-set-key (kbd "S-<f1>") 'counsel-bookmark)
 (global-set-key (kbd "ESC ESC d") 'bookmark-delete)
 (global-set-key (kbd "<mouse-8>") 'previous-buffer)
 (global-set-key (kbd "<mouse-9>") 'next-buffer)
+
 (global-set-key (kbd "C-x w") 'kill-this-buffer)
 (global-set-key (kbd "C-x s") 'auto-save-visited-mode)
 (global-set-key (kbd "C-x M-q") 'auto-fill-mode)
 (global-set-key (kbd "C-x <C-tab>") 'aggressive-indent-mode)
+
 (global-set-key (kbd "<f1>") 'imenu)
 (global-set-key (kbd "<f9>") 'hs-toggle-hiding)
 (global-set-key (kbd "C-<f9>") 'hs-hide-all)
 (global-set-key (kbd "S-<f9>") 'hs-show-all)
 (global-set-key (kbd "C-j") 'join-line)
 (global-set-key (kbd "M-SPC") 'dabbrev-expand)
-(global-set-key (kbd "ESC ESC RET") 'evil-mode)
+
 (global-set-key (kbd "C-c w") 'whitespace-cleanup)
 
-;; Yank commands.
-
-
+(global-set-key (kbd "M-C") 'string-inflection-upcase)
+(global-set-key (kbd "M-c") 'string-inflection-camelcase)
+(global-set-key (kbd "C-M-c") 'string-inflection-all-cycle)
 (global-set-key (kbd "C-z") 'repeat)
 
 ;; delete commands
@@ -76,9 +83,10 @@
 
 ;; Search commands.
 (key-chord-define-global ";;" 'add-semicolon-at-end)
-(key-chord-define-global "{{" 'bsd-style-braces)
-(key-chord-define-global "}}" 'universal-argument)
+;; (key-chord-define-global "}}" 'universal-argument)
 (key-chord-define-global "//" 'comment-dwim-2)
+(key-chord-define-global "{}" 'bsd-style-braces)
+
 
 (add-hook 'org-mode-hook
           (lambda ()

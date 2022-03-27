@@ -9,9 +9,6 @@
 (use-package comment-dwim-2
   :ensure t)
 
-(use-package which-key
-  :ensure t)
-
 (use-package yasnippet-snippets
   :defer t
   :ensure t)
@@ -49,9 +46,6 @@
 (use-package syntactic-close
   :ensure t
   :bind ("M-p" . syntactic-close))
-
-(use-package fold-dwim
-  :ensure t)
 
 (use-package flycheck
   :ensure t
@@ -142,12 +136,11 @@
 
 (use-package elmacro
   :ensure t
-  :init (elmacro-mode)
-  :bind ("<C-m>" . elmacro-show-last-macro))
+  :init (elmacro-mode))
 
 (use-package multiple-cursors
   :ensure t
   :bind
-  ("C-n" . mc/mark-next-like-this)
-  ("C-p" . mc/mark-previous-like-this))
+  ("<C-m>" . mc/mark-more-like-this-extended))
+
 (provide 'packages)
