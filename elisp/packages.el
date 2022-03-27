@@ -31,6 +31,8 @@
   :bind (("C-c g g" . git-grep)
          ("C-c g r" . git-grep-repo)))
 
+(use-package vmd-mode
+  :ensure t)
 
 (use-package company-tabnine
   :ensure t
@@ -68,9 +70,6 @@
 
 (use-package string-inflection
   :ensure t)
-
-
-
 
 (use-package expand-region
   :ensure t)
