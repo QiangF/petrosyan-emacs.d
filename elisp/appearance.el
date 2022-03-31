@@ -1,3 +1,9 @@
+;;; package --- Summary
+
+;;; Commentary:
+;; None
+
+;;; Code:
 (use-package all-the-icons
   :ensure t)
 ;;  M-x all-the-icons-install-fonts
@@ -37,8 +43,14 @@
 (use-package fold-dwim
   :ensure t)
 
+(defun ansi-colourise ()
+  "Apply ANSI colour escape sequences.  Useful for Iroha logs."
+  (interactive)
+  (ansi-color-apply-on-region (point-min) (point-max)))
+
 
 (defun toggle-transparency ()
+  "Toggle transparency on main Emacs frame."
   (interactive)
   (let ((alpha (frame-parameter nil 'alpha)))
     (set-frame-parameter
@@ -55,3 +67,4 @@
 
 (add-hook 'prog-mode-hook 'hs-minor-mode)
 (provide 'appearance)
+;;; appearance.el ends here
