@@ -41,12 +41,14 @@
 	 (string-to-number (match-string 0))))))
 
 (defun sudo-save ()
+  "Sudo-save the file using TRAMP."
   (interactive)
   (if (not buffer-file-name)
 	  (write-file (concat "/sudo:root@localhost:" (ido-read-file-name "File:")))
 	(write-file (concat "/sudo:root@localhost:" buffer-file-name))))
 
 (defun sudo-before-save-hook ()
+  "Hook for sudo save for non-writeable files."
   (unless(file-writable-p buffer-file-name)
 	(sudo-save)))
 
@@ -64,6 +66,18 @@
 	  (insert " ")
 	  (forward-char 1)
 	  )))
+
+(defun is-top-line ()
+   "Non-nil if at the top of the buffer."
+   (interactive)
+   (eq (line-beginning-position) 1))
+
+(defun previous-line-is-rust-docstring ()
+  "Non-nil if previous line is a rust //! docstring."
+  (interactive)
+  (save-excursion
+    (forward-line -1)
+    (re-search-forward "^//!" (+ 3 (line-end-position)) t)))
 
 (if (eq system-type 'darwin)
 	(progn

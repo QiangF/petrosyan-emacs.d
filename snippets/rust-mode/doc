@@ -2,4 +2,4 @@
 # name: doc
 # key: d
 # --
-/// $0
+//`(if (or (previous-line-is-rust-docstring) (is-top-line)) "!" "/")` $0
