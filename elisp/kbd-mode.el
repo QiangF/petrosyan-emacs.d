@@ -39,6 +39,7 @@
 ;; highlighting of already defined macros (i.e. of "@macro-name"), you
 ;; can set `kbd-mode-show-macros' to `nil'.
 
+
 ;;; Code:
 
 (defgroup kbd nil

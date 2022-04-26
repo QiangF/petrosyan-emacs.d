@@ -51,6 +51,20 @@
   (interactive)
   (ansi-color-apply-on-region (point-min) (point-max)))
 
+(setq prettify-symbols-alist
+      '(("lambda" . ?λ)
+        ("->" . ?→)
+        ("->>" . ?↠)
+        ("=>" . ?⇒)
+        ("/=" . ?≠)
+        ("!=" . ?≠)
+        ("==" . ?≡)
+        ("<=" . ?≤)
+        (">=" . ?≥)))
+
+(add-hook 'prog-mode-hook (lambda () (prettify-symbols-mode 1)))
+(add-hook 'org-mode-hook (lambda () (prettify-symbols-mode 1)))
+
 
 (defun toggle-transparency ()
   "Toggle transparency on main Emacs frame."
