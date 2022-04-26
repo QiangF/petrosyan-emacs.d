@@ -13,6 +13,9 @@
   :defer t
   :ensure t)
 
+(use-package evil
+  :ensure t)
+
 (use-package company
   :ensure t)
 
@@ -127,12 +130,19 @@
   :ensure t
   :bind ("C-x g" . magit-status))
 
+(use-package magit-libgit
+  :ensure t)
+
 (use-package org
   :ensure t
   :hook (org-mode . toggle-text-mode-auto-fill))
 
 (use-package mykie
   :ensure t)
+
+(use-package editorconfig
+  :ensure t)
+
 
 (use-package elmacro
   :ensure t

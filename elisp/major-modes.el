@@ -23,6 +23,12 @@
   :hook
   (rust-mode . cargo-minor-mode))
 
+(use-package logview
+  :ensure t)
+
+(use-package kotlin-mode
+  :ensure t)
+
 
 (use-package yaml-mode
   :ensure t
@@ -32,6 +38,10 @@
 (use-package json-mode
   :ensure t
   :config (setq js-indent-level 2))
+
+(use-package flymake-hadolint
+  :ensure t
+  :hook (dockerfile-mode . flymake-hadolint-setup))
 
 (use-package ccls
   :ensure t)

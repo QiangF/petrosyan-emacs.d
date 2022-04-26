@@ -64,6 +64,8 @@
     (line-beginning-position)
     (line-end-position))))
 
+(global-set-key (kbd ",") (lambda ()  (interactive) (insert ", ")))
+
 (global-set-key
  (kbd "C-k")
  (lambda ()
@@ -83,14 +85,14 @@
 
 ;; Search commands.
 (key-chord-define-global ";;" 'add-semicolon-at-end)
-;; (key-chord-define-global "}}" 'universal-argument)
 (key-chord-define-global "//" 'comment-dwim-2)
 (key-chord-define-global "{}" 'bsd-style-braces)
 
 
+
 (add-hook 'org-mode-hook
           (lambda ()
-            (define-key org-mode-map (kbd ".") 'full-stop)))
+            (key-chord-define org-mode-map ".." 'full-stop)))
 
 (global-set-key (kbd "M-s TAB") 'hs-toggle-hiding)
 (global-set-key (kbd "s-,") 'customize)
@@ -100,6 +102,9 @@
 (global-set-key (kbd "s-l") 'lsp)
 (define-key elpy-mode-map (kbd "M-q") 'elpy-format-code)
 
+(define-key smerge-mode-map (kbd "M-<down>") 'smerge-keep-lower)
+(define-key smerge-mode-map (kbd "M-<up>") 'smerge-keep-upper)
+(define-key smerge-mode-map (kbd "C-M-=") 'smerge-keep-current)
 
 ;; MyKie
 (defun my:before-space ()
@@ -172,7 +177,6 @@
   "C-w"
   :default er/expand-region
   :in-quotes er/mark-inside-python-string
-  :C-u er/expand-region
   :region kill-ring-save
 
   "C-d"
@@ -186,9 +190,6 @@
   "C-s"
   :default swiper
   :C-u isearch-forward
-
-  "s-k s-l"
-  :default local-set-key
 
   "C-e"
   :default end-of-visual-line

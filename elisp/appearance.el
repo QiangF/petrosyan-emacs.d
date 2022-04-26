@@ -24,6 +24,9 @@
 (use-package ivy
   :ensure t)
 
+(use-package beacon
+  :ensure t
+  :init (beacon-mode 1))
 
 (use-package swiper
   :ensure t)
@@ -64,6 +67,11 @@
 
 (global-set-key (kbd "C-c t") 'toggle-transparency)
 (toggle-transparency)
+
+(use-package org-superstar
+  :ensure t
+  :hook
+  (org-mode . org-superstar-mode))
 
 (add-hook 'prog-mode-hook 'hs-minor-mode)
 (provide 'appearance)
