@@ -15,3 +15,6 @@
 /.mc-lists.el
 /%backup%~
 session.*
+/elpy/
+/ede-projects.el
+/bookmarks
