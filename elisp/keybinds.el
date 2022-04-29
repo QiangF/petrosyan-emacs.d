@@ -102,10 +102,10 @@
 (global-set-key (kbd "s-l") 'lsp)
 (define-key elpy-mode-map (kbd "M-q") 'elpy-format-code)
 
-;; (add-hook 'smerge-mode-hook '(lambda ()
-;; 							   (define-key smerge-mode-map (kbd "M-<down>") 'smerge-keep-lower)
-;; 							   (define-key smerge-mode-map (kbd "M-<up>") 'smerge-keep-upper)
-;; 							   (define-key smerge-mode-map (kbd "C-M-=") 'smerge-keep-current)))
+(add-hook 'smerge-mode-hook '(lambda ()
+							   (define-key smerge-mode-map (kbd "M-<down>") 'smerge-keep-lower)
+							   (define-key smerge-mode-map (kbd "M-<up>") 'smerge-keep-upper)
+							   (define-key smerge-mode-map (kbd "C-M-=") 'smerge-keep-current)))
 
 ;; MyKie
 (defun my:before-space ()

@@ -43,6 +43,13 @@
   :ensure t
   :init (which-key-mode))
 
+(use-package capf-autosuggest
+  :ensure t
+  :hook ((eshell-mode . capf-autosuggest-mode)))
+
+
+
+
 (use-package fold-dwim
   :ensure t)
 
