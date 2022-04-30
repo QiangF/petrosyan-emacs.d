@@ -13,9 +13,6 @@
   :defer t
   :ensure t)
 
-(use-package evil
-  :ensure t)
-
 (use-package company
   :ensure t)
 

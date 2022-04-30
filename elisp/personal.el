@@ -5,67 +5,67 @@
 
 ;;; Code:
 (defun add-semicolon-at-end ()
-	"Insert semicolon at the end of a line."
-	(interactive)
-	(move-end-of-line 1)
-	(insert ";"))
+    "Insert semicolon at the end of a line."
+    (interactive)
+    (move-end-of-line 1)
+    (insert ";"))
 
 (defun bsd-style-braces (beg end)
   "Insert a BSD-style brace at function body.  BEG END."
   (interactive "r")
   (let ((x nil))
-	(when mark-active
-	  (progn
-		(kill-region beg end)
-		(setq x 1)))
-	(progn
-	  (move-end-of-line 1)
-	  (c-indent-line-or-region nil nil)
-	  (insert "{")
-	  (newline nil 1)
-	  (newline nil 1)
-	  (insert "}")
-	  (c-indent-line-or-region nil nil)
-	  (forward-line -1)
-	  (c-indent-line-or-region nil nil))))
+    (when mark-active
+      (progn
+        (kill-region beg end)
+        (setq x 1)))
+    (progn
+      (move-end-of-line 1)
+      (c-indent-line-or-region nil nil)
+      (insert "{")
+      (newline nil 1)
+      (newline nil 1)
+      (insert "}")
+      (c-indent-line-or-region nil nil)
+      (forward-line -1)
+      (c-indent-line-or-region nil nil))))
 
 (defun increment-number-at-point ()
   "Increment the number at point."
   (interactive)
   (skip-chars-backward "0-9")
   (or (looking-at "[0-9]+")
-	  (error "No number at point"))
+      (error "No number at point"))
   (replace-match
    (number-to-string
-	(1+
-	 (string-to-number (match-string 0))))))
+    (1+
+     (string-to-number (match-string 0))))))
 
 (defun sudo-save ()
   "Sudo-save the file using TRAMP."
   (interactive)
   (if (not buffer-file-name)
-	  (write-file (concat "/sudo:root@localhost:" (ido-read-file-name "File:")))
-	(write-file (concat "/sudo:root@localhost:" buffer-file-name))))
+      (write-file (concat "/sudo:root@localhost:" (ido-read-file-name "File:")))
+    (write-file (concat "/sudo:root@localhost:" buffer-file-name))))
 
 (defun sudo-before-save-hook ()
   "Hook for sudo save for non-writeable files."
   (unless(file-writable-p buffer-file-name)
-	(sudo-save)))
+    (sudo-save)))
 
 (defun full-stop ()
   "Produce a full stop, fill column and save file."
   (interactive)
   (insert ".")
   (if (eolp)
-	  (progn
-		(org-fill-paragraph)
-		(save-buffer)
-		(insert " "))
-	(progn
-	  (save-excursion (capitalize-word 1))
-	  (insert " ")
-	  (forward-char 1)
-	  )))
+      (progn
+        (org-fill-paragraph)
+        (save-buffer)
+        (insert " "))
+    (progn
+      (save-excursion (capitalize-word 1))
+      (insert " ")
+      (forward-char 1)
+      )))
 
 (defun is-top-line ()
    "Non-nil if at the top of the buffer."
@@ -80,11 +80,11 @@
     (re-search-forward "^//!" (+ 3 (line-end-position)) t)))
 
 (if (eq system-type 'darwin)
-	(progn
-	  (customize-set-value 'mac-command-modifier 'super)
-	  (customize-set-value 'mac-option-modifier 'meta)
-	  (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
-	  (add-to-list 'default-frame-alist '(ns-appearance . dark))))
+    (progn
+      (customize-set-value 'mac-command-modifier 'super)
+      (customize-set-value 'mac-option-modifier 'meta)
+      (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
+      (add-to-list 'default-frame-alist '(ns-appearance . dark))))
 
 ;; Less insane defaults.
 (add-hook 'before-save-hook 'sudo-before-save-hook)
@@ -95,6 +95,7 @@
 (setq-default tab-width 4)
 (global-auto-composition-mode t)
 (tool-bar-mode -1)
+(abbrev-mode 1)
 
 (add-hook 'prog-mode-hook 'linum-mode)
 

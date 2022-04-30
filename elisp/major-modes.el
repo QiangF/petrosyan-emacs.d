@@ -5,17 +5,18 @@
   :ensure t
   :bind
   (:map rustic-mode-map
-		("M-j" . lsp-ui-imenu)
-		("M-?" . lsp-find-references)
-		("C-c C-c l" . flycheck-list-errors)
-		("C-r" . lsp-execute-code-action)
-		("C-c C-c r" . lsp-rename)
-		("C-c C-c q" . lsp-workspace-restart)
-		("C-c C-c Q" . lsp-workspace-shutdown)
-		("C-c C-c s" . lsp-rust-analyzer-status)
+        ("M-j" . lsp-ui-imenu)
+        ("M-?" . lsp-find-references)
+        ("C-c C-c l" . flycheck-list-errors)
+        ("C-r" . lsp-execute-code-action)
+        ("C-c C-c r" . lsp-rename)
+        ("C-c C-c q" . lsp-workspace-restart)
+        ("C-c C-c Q" . lsp-workspace-shutdown)
+        ("C-c C-c s" . lsp-rust-analyzer-status)
         ("C-c C-c C-l" . rustic-cargo-lints))
   :custom
-  (rustic-format-on-save t))
+  (rustic-format-on-save t)
+  :hook ((rustic-mode . tree-sitter-hl-mode)))
 
 
 (use-package cargo-mode
@@ -57,31 +58,31 @@
   (setq reftex-plug-into-AUCTeX t)
   (add-hook 'tex-mode-hook (function (lambda () (setq ispell-parser 'tex))))
   (defun undollar ()
-	(interactive)
-	"Remove the obsolete LaTeX $ math mode delineation "
-	(if (texmathp)
-		(progn (save-excursion (search-backward "$")
-							   (delete-char 1)
-							   (insert "\\("))
-			   (save-excursion(search-forward "$")
-							  (backward-delete-char 1)
-							  (insert "\\)")))
-	  ((search-forward "$")
-	   (backward-delete-char 1)
-	   (insert "\\(")
-	   (search-forward "$")
-	   (backward-delete-char 1)
-	   (insert "\\)"))))
+    (interactive)
+    "Remove the obsolete LaTeX $ math mode delineation "
+    (if (texmathp)
+        (progn (save-excursion (search-backward "$")
+                               (delete-char 1)
+                               (insert "\\("))
+               (save-excursion(search-forward "$")
+                              (backward-delete-char 1)
+                              (insert "\\)")))
+      ((search-forward "$")
+       (backward-delete-char 1)
+       (insert "\\(")
+       (search-forward "$")
+       (backward-delete-char 1)
+       (insert "\\)"))))
   (setq TeX-source-correlate-mode t
-		TeX-source-correlate-start-server t)
+        TeX-source-correlate-start-server t)
   (setcar (cdr (assoc 'output-pdf TeX-view-program-selection)) "Okular")
   :hook (LaTeX-mode
-		 . (lambda ()
-			 (progn
-			   (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
-			   (setq TeX-electric-math t)
-			   (turn-on-reftex)))
-		 )
+         . (lambda ()
+             (progn
+               (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
+               (setq TeX-electric-math t)
+               (turn-on-reftex)))
+         )
   :bind ("s-u" . undollar))
 
 (add-hook 'LaTeX-mode-hook 'toggle-text-mode-auto-fill)
@@ -94,12 +95,12 @@
   :ensure t
   :bind
   (:map cdlatex-mode-map
-		("(" . LaTeX-insert-left-brace)
-		("[" . LaTeX-insert-left-brace)
-		("{" . LaTeX-insert-left-brace)
-		;; ("s-]" . org-ref-helm-insert-ref-link)
-		;; ("s-[" . org-ref-helm-insert-label-link)
-		)
+        ("(" . LaTeX-insert-left-brace)
+        ("[" . LaTeX-insert-left-brace)
+        ("{" . LaTeX-insert-left-brace)
+        ;; ("s-]" . org-ref-helm-insert-ref-link)
+        ;; ("s-[" . org-ref-helm-insert-label-link)
+        )
   :custom
   (cdlatex-paired-parens "")
   (cdlatex-use-dollar-to-ensure-math nil))
@@ -108,6 +109,8 @@
   :ensure t
   :init
   (elpy-enable)
+  :hook
+  ((python-mode . tree-sitter-hl-mode))
   :config)
 
 (use-package elpygen
