@@ -22,6 +22,9 @@
 (use-package aggressive-indent
   :ensure t)
 
+(use-package async
+  :ensure t)
+
 (use-package git-grep
   :ensure t
   :commands (git-grep git-grep-repo)

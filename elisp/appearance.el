@@ -47,7 +47,13 @@
   :ensure t
   :hook ((eshell-mode . capf-autosuggest-mode)))
 
+(use-package alert
+  :ensure t)
 
+(use-package all-the-icons-completion
+  :ensure t
+  :init
+  (all-the-icons-completion-mode))
 
 
 (use-package fold-dwim
@@ -72,6 +78,23 @@
 (add-hook 'prog-mode-hook (lambda () (prettify-symbols-mode 1)))
 (add-hook 'org-mode-hook (lambda () (prettify-symbols-mode 1)))
 
+
+(use-package eshell-git-prompt
+  :ensure t
+  :config (eshell-git-prompt-use-theme 'multiline2))
+
+(use-package eshell-syntax-highlighting
+  :after eshell-mode
+  :ensure t
+  :config
+  ;; Enable in all Eshell buffers.
+  (eshell-syntax-highlighting-global-mode +1))
+
+(use-package vterm
+  :ensure t)
+
+(use-package visual-fill-column
+  :ensure t)
 
 (defun toggle-transparency ()
   "Toggle transparency on main Emacs frame."

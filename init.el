@@ -46,6 +46,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
+ '(alert-default-style 'libnotify)
  '(auth-source-save-behavior nil)
  '(auto-save-default nil)
  '(auto-save-interval 150)
@@ -68,6 +69,7 @@
  '(global-tree-sitter-mode t)
  '(indent-tabs-mode nil)
  '(ivy-mode t)
+ '(lsp-keymap-prefix "C-c C-l")
  '(lsp-ui-doc-show-with-cursor nil)
  '(lsp-vetur-format-options-use-tabs nil)
  '(magit-section-visibility-indicator '("…" . t))
@@ -77,7 +79,7 @@
  '(org-export-creator-string "Aleksandr Petrosyan")
  '(org-export-in-background t)
  '(package-selected-packages
-   '(tree-sitter-langs tree-sitter capf-autosuggest beacon editorconfig magit-libgit kotlin-mode org-superstar paradox logview logview-mode flymake-hadolint json-mode vmd-mode flymd flymd-flyit evil-mode evil coverlay git-grep string-inflection edit-indirect hl-fill-column cargo-mode cargo-el markdown-toc dockerfile-mode docker-mode virtual-auto-fill which-key gcmh zoom yasnippet-snippets yaml-mode use-package-chords syntactic-close smartparens rustic rust-mode rainbow-delimiters origami nix-mode mykie multiple-cursors magit lsp-ui importmagic helm-lsp helm-company fold-dwim flycheck expand-region elpygen elpy elmacro doom-modeline diminish counsel company-tabnine company-quickhelp company-qml comment-dwim-2 cdlatex ccls auctex aggressive-indent))
+   '(async all-the-icons-completion alert visual-fill-column visual-fill vterm eshell-syntax-highlighting eshell-git-prompt tree-sitter-langs tree-sitter capf-autosuggest beacon editorconfig magit-libgit kotlin-mode org-superstar paradox logview logview-mode flymake-hadolint json-mode vmd-mode flymd flymd-flyit evil-mode evil coverlay git-grep string-inflection edit-indirect hl-fill-column cargo-mode cargo-el markdown-toc dockerfile-mode docker-mode virtual-auto-fill which-key gcmh zoom yasnippet-snippets yaml-mode use-package-chords syntactic-close smartparens rustic rust-mode rainbow-delimiters origami nix-mode mykie multiple-cursors magit lsp-ui importmagic helm-lsp helm-company fold-dwim flycheck expand-region elpygen elpy elmacro doom-modeline diminish counsel company-tabnine company-quickhelp company-qml comment-dwim-2 cdlatex ccls auctex aggressive-indent))
  '(paradox-github-token t)
  '(prettify-symbols-unprettify-at-point t)
  '(revert-without-query nil)
