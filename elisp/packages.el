@@ -14,7 +14,10 @@
   :ensure t)
 
 (use-package company
-  :ensure t)
+  :ensure t
+  :bind
+  (("C-f" . company-complete-common)))
+
 
 (use-package ansi-color
   :ensure t)
