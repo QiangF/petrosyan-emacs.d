@@ -11,6 +11,10 @@
 (global-set-key (kbd "<C-wheel-down>") 'nil)
 (global-set-key (kbd "<C-wheel-up>") 'nil)
 (global-unset-key (kbd "s-k"))
+(global-unset-key (kbd "C-w"))
+(global-unset-key (kbd "<f3>"))
+(global-unset-key (kbd "C-r"))
+
 
 ;; Bringing emacs into the 21-st century
 (define-key input-decode-map [?\C-i] (kbd "<C-i>"))
@@ -18,10 +22,6 @@
 (define-key input-decode-map [?\C-\[] (kbd "<C-[>"))
 
 ;; Function keys.
-(global-set-key (kbd "<f2>") 'counsel-M-x)
-(global-unset-key (kbd "<f3>"))
-(global-set-key (kbd "C-<return>") 'yas-expand)
-
 (global-set-key (kbd "<f3> <f3>") 'kmacro-start-macro-or-insert-counter)
 (global-set-key (kbd "<f3> <f4>") 'kmacro-end-or-call-macro)
 (global-set-key (kbd "<f3> b") 'kmacro-bind-to-key)
@@ -29,90 +29,26 @@
 (global-set-key (kbd "<f3> v") 'yas-visit-snippet-file)
 (global-set-key (kbd "<f3> n") 'yas-new-snippet)
 
-(global-set-key (kbd "C-<tab>") 'other-window)
-
-(global-set-key (kbd "S-<f1>") 'counsel-bookmark)
 (global-set-key (kbd "ESC ESC d") 'bookmark-delete)
-(global-set-key (kbd "<mouse-8>") 'previous-buffer)
-(global-set-key (kbd "<mouse-9>") 'next-buffer)
-
 (global-set-key (kbd "C-x w") 'kill-this-buffer)
 (global-set-key (kbd "C-x s") 'auto-save-visited-mode)
 (global-set-key (kbd "C-x M-q") 'auto-fill-mode)
-(global-set-key (kbd "C-x <C-tab>") 'aggressive-indent-mode)
-
-(global-set-key (kbd "<f1>") 'imenu)
-(global-set-key (kbd "<f9>") 'hs-toggle-hiding)
-(global-set-key (kbd "C-<f9>") 'hs-hide-all)
-(global-set-key (kbd "S-<f9>") 'hs-show-all)
 (global-set-key (kbd "C-j") 'join-line)
-(global-set-key (kbd "M-SPC") 'dabbrev-expand)
-
 (global-set-key (kbd "C-c w") 'whitespace-cleanup)
+(global-set-key (kbd "C-z") 'universal-argument)
 
-(global-set-key (kbd "M-C") 'string-inflection-upcase)
-(global-set-key (kbd "M-c") 'string-inflection-camelcase)
-(global-set-key (kbd "C-M-c") 'string-inflection-all-cycle)
-(global-set-key (kbd "C-z") 'repeat)
-
-;; delete commands
-(global-set-key
- (kbd "C-S-<backspace>")
- (lambda ()
-   (interactive)
-   (delete-region
-    (line-beginning-position)
-    (line-end-position))))
-
-(global-set-key (kbd ",") (lambda ()  (interactive) (insert ", ")))
-
-(global-set-key
- (kbd "C-k")
- (lambda ()
-   (interactive)
-   (delete-region
-    (point)
-    (line-end-position))))
-
-(global-set-key
- (kbd "C-S-M-<backspace>")
- (lambda ()
-   (interactive)
-   (delete-region
-    (line-beginning-position)
-    (line-end-position))
-   (yank)))
-
-;; Search commands.
 (key-chord-define-global ";;" 'add-semicolon-at-end)
-(key-chord-define-global "//" 'comment-dwim-2)
-(key-chord-define-global "{}" 'bsd-style-braces)
+(key-chord-define-global "{}" 'bsd-style-braces) ;TODO: buggy fn.
+(key-chord-define-global [?\C-h ?\C-h] 'help)
+(key-chord-define-global [?\C-r ?\C-r] 'revert-buffer)
 
-
-
-(add-hook 'org-mode-hook
-          (lambda ()
-            (key-chord-define org-mode-map ".." 'full-stop)))
-
-(global-set-key (kbd "M-s TAB") 'hs-toggle-hiding)
 (global-set-key (kbd "s-,") 'customize)
 (global-set-key (kbd "C-x r") 'revert-buffer)
 (global-set-key (kbd "C-x C-r") 'auto-revert-mode)
 
 (global-set-key (kbd "s-l") 'lsp)
-(define-key elpy-mode-map (kbd "M-q") 'elpy-format-code)
-
-(add-hook 'smerge-mode-hook '(lambda ()
-							   (define-key smerge-mode-map (kbd "M-<down>") 'smerge-keep-lower)
-							   (define-key smerge-mode-map (kbd "M-<up>") 'smerge-keep-upper)
-							   (define-key smerge-mode-map (kbd "C-M-=") 'smerge-keep-current)))
 
 ;; MyKie
-(defun my:before-space ()
-  "See if there is whitespace before the point."
-  (interactive "P")
-  (eq ?\s (char-after)))
-
 (defun my:before-whitespace ()
   "Return t if the point lies before whitespace."
   (interactive "P")
@@ -128,69 +64,121 @@
   (interactive "P")
   (string-match-p "^\\s-+$" (buffer-substring-no-properties (point-at-bol) (point))))
 
-(defun my:interword ()
+(defun my:interword ()                  ;TODO fix.
   "Return t if inside a word."
   (interactive "P"))
 
-  (add-to-list 'mykie:normal-conditions
-               '(:before-space . (my:before-space)))
 
-  (add-to-list 'mykie:normal-conditions
-               '(:before-whitespace . (my:before-whitespace)))
+(add-to-list 'mykie:normal-conditions
+             '(:before-space . (my:before-space)))
 
-  (add-to-list 'mykie:normal-conditions
-               '(:after-whitespace . (my:after-whitespace)))
-  (add-to-list 'mykie:normal-conditions
-               '(:at-indentation . (my:at-indentation)))
+(add-to-list 'mykie:normal-conditions
+             '(:before-whitespace . (my:before-whitespace)))
 
-  (add-to-list 'mykie:normal-conditions
-               '(:interword . (and
-                               (not (my:before-whitespace))
-                               (not (my:after-whitespace)))))
-  (add-to-list 'mykie:normal-conditions
-               '(:word-begin . (and
-                                (not (my:before-whitespace))
-                                (my:after-whitespace))))
+(add-to-list 'mykie:normal-conditions
+             '(:after-whitespace . (my:after-whitespace)))
 
-  (add-to-list 'mykie:normal-conditions
-               '(:word-end . (and
-                             (my:before-whitespace)
+(add-to-list 'mykie:normal-conditions
+             '(:at-indentation . (my:at-indentation)))
+
+(add-to-list 'mykie:normal-conditions
+             '(:interword . (and
+                             (not (my:before-whitespace))
                              (not (my:after-whitespace)))))
 
-  (add-to-list 'mykie:normal-conditions
-               '(:in-quotes . (er--point-inside-string-p)))
+(add-to-list 'mykie:normal-conditions
+             '(:word-begin . (and
+                              (not (my:before-whitespace))
+                              (my:after-whitespace))))
 
-(global-unset-key (kbd "C-w"))
+(add-to-list 'mykie:normal-conditions
+             '(:word-end . (and
+                            (my:before-whitespace)
+                            (not (my:after-whitespace)))))
+(add-to-list 'mykie:normal-conditions
+             '(:macro . defining-kbd-macro))
+
+
+(add-to-list 'mykie:normal-conditions
+             '(:in-quotes . (er--point-inside-string-p)))
+
 
 (mykie:set-keys nil
   "C-a"
   :default (back-to-indentation)
   :bolp (progn (whitespace-cleanup) (left-char))
   :at-indentation (progn (whitespace-cleanup) (beginning-of-line))
+  :C-u beginning-of-buffer
+
+  "C-w"
+  :default er/expand-region
+  :in-quotes er/mark-inside-python-string
+  :at-indentation mark-paragraph
+  :region kill-ring-save
+
+  "<mouse-8>"
+  :default previous-buffer
+
+  "<mouse-9>"
+  :default next-buffer
+
+  "C-<mouse-8>"
+  :default (progn (bookmark-jump "history") (bookmark-delete "history"))
+
+  "C-<mouse-9>"
+  :default (bookmark-set-no-overwrite "history" t)
+
+  "<f1>"
+  :default imenu
+  :at-indentation counsel-bookmark
+  :region hs-toggle-hiding
 
   "C-v"
   :default yank
   :C-u yank-pop
   :bolp yank
   :at-indentation (progn (beginning-of-line) (yank))
+  :before-whitespace (progn (insert " ") (yank))
+  :interword (progn (forward-word 1) (insert " ") (yank))
   :region (progn (delete-active-region) (yank))
 
-  "C-w"
-  :default er/expand-region
-  :in-quotes er/mark-inside-python-string
-  :region kill-ring-save
+  "C-<tab>"
+  :default other-window
+  :bobp delete-window
+  ;; TODO, figure out how to tell if only one.
+
+  "<f2>"
+  :default counsel-M-x
+  :bobp counsel-major
+  :minibuffer keyboard-quit
 
   "C-d"
   :default kill-word
+  :bolp kill-whole-line
+  :eolp (progn (forward-char) (kill-whole-line))
   :region kill-region
   :at-indentation kill-whole-line
-  :bolp kill-whole-line
+  :word-begin (sp-kill-sexp)
+  :word-end (kill-word -1)
   :interword (progn (backward-word) (kill-word 1))
-  :eolp (progn (forward-char) (kill-whole-line))
+  :C-u kill-whole-line
+
+  "C-e"
+  :default end-of-visual-line
 
   "C-s"
   :default swiper
-  :C-u isearch-forward
+  :macro isearch-forward
+  :region swiper-all-thing-at-point
+
+  "C-S-s"
+  :default counsel-git-grep
+  :C-u git-grep
+  :region projectile-replace
+
+  "C-S-d"
+  :default delete-end-of-line
+  :eolp kill-whole-line
 
   "C-e"
   :default end-of-visual-line
@@ -218,6 +206,16 @@
   :word-begin (save-excursion (insert "(") (sp-forward-sexp) (insert ")"))
   :interword (save-excursion (forward-word 1) (insert "(") (sp-forward-sexp) (insert ")"))
 
+  ","
+  :default (insert ",")
+  :eolp (insert ",")
+  :at-indentation (insert ",")
+  :in-quotes (insert ",")
+  :interword (progn (sp-forward-sexp) (insert ","))
+  :word-begin (progn (left-char) (insert ",") (left-char))
+  ;; TODO: comma separate for region
+
+
   "C-)"
   :default (insert ")")
   :in-quotes (insert ")")
@@ -226,6 +224,7 @@
   :interword (save-excursion
                (forward-word) (insert ")")
                (left-char) (sp-backward-sexp 2) (insert "("))
+
   "<C-[>"
   :default (insert "[")
   :in-quotes (insert "[")
@@ -242,8 +241,6 @@
   :interword (save-excursion
                (forward-word) (insert "]")
                (left-char) (sp-backward-sexp 2) (insert "[")))
-
-
 
 (provide 'keybinds)
 ;;; keybinds.el ends here

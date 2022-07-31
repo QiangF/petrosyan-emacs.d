@@ -1,8 +1,18 @@
 (use-package rust-mode
   :ensure t)
 
+(use-package projectile
+  :ensure t
+  :hook (prog-mode . projectile-mode))
+
 (use-package rustic
   :ensure t
+  :config
+  (key-chord-define rustic-mode-map ".i" (lambda () (interactive) (insert ".into()")))
+  (key-chord-define rustic-mode-map ".c" (lambda () (interactive) (insert ".clone()")))
+  (key-chord-define rustic-mode-map ".t" (lambda () (interactive) (insert ".to_owned()")))
+  (key-chord-define rustic-mode-map ".m" (lambda () (interactive) (insert ".map()")))
+  (key-chord-define rustic-mode-map ".e" (lambda () (interactive) (insert ".expect(\"Valid\")")))
   :bind
   (:map rustic-mode-map
         ("M-j" . lsp-ui-imenu)
@@ -19,17 +29,21 @@
   :hook ((rustic-mode . tree-sitter-hl-mode)))
 
 
-(use-package cargo-mode
+(use-package cargo-mode                 ;TODO sane bindings
   :ensure t
   :hook
   (rust-mode . cargo-minor-mode))
+
+(use-package cargo-transient
+  :ensure t
+  :custom
+  (cargo-transient-buffer-name-function 'project-prefixed-buffer-name))
 
 (use-package logview
   :ensure t)
 
 (use-package kotlin-mode
   :ensure t)
-
 
 (use-package yaml-mode
   :ensure t
@@ -111,7 +125,8 @@
   (elpy-enable)
   :hook
   ((python-mode . tree-sitter-hl-mode))
-  :config)
+  :config
+  :bind (:map elpy-mode-map ("M-q" . elpy-format-code)))
 
 (use-package elpygen
   :ensure t)
@@ -121,8 +136,7 @@
 
 (use-package qml-mode
   :ensure t
-  :hook (qml-mode . (yas-activate-extra-mode 'qml-mode))
-  :bind ("s-{" . bsd-style-braces))
+  :hook (qml-mode . (yas-activate-extra-mode 'qml-mode)))
 
 (use-package company-qml
   :ensure t)

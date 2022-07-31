@@ -7,7 +7,8 @@
   :ensure t)
 
 (use-package comment-dwim-2
-  :ensure t)
+  :ensure t
+  :chords (("//" . comment-dwim-2)))
 
 (use-package yasnippet-snippets
   :defer t
@@ -18,12 +19,24 @@
   :bind
   (("C-f" . company-complete-common)))
 
+(use-package smerge-mode
+  :ensure t
+  :bind (:map smerge-mode-map
+              ("M-<down>" . smerge-keep-lower)
+              ("M-<up>" . smerge-keep-upper)
+              ("C-c C-c" . smerge-keep-current)))
+
+(use-package company-try-hard
+  :ensure t
+  :bind
+  (("M-f" . company-try-hard)))
 
 (use-package ansi-color
   :ensure t)
 
 (use-package aggressive-indent
-  :ensure t)
+  :ensure t
+  :bind (("C-x <C-tab>" . aggressive-indent-mode)))
 
 (use-package async
   :ensure t)
@@ -69,7 +82,14 @@
 (add-hook 'prog-mode-hook 'flyspell-prog-mode)
 
 (use-package string-inflection
-  :ensure t)
+  :ensure t
+  :bind (("M-C" . string-inflection-upcase)
+         ("M-c" . string-inflection-camelcase)
+         ("C-M-c" . string-inflection-all-cycle)))
+
+(use-package dabbrev
+  :ensure t
+  :bind (("M-SPC" . dabbrev-expand)))
 
 (use-package expand-region
   :ensure t)
@@ -138,7 +158,8 @@
 
 (use-package org
   :ensure t
-  :hook (org-mode . toggle-text-mode-auto-fill))
+  :hook (org-mode . toggle-text-mode-auto-fill)
+  :chords ((".." . 'full-stop))
 
 (use-package mykie
   :ensure t)

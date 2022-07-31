@@ -22,7 +22,9 @@
   ((prog-mode LaTeX-mode org-mode) . rainbow-delimiters-mode))
 
 (use-package ivy
-  :ensure t)
+  :ensure t
+  :bind (:map ivy-minibuffer-map
+              ("M-SPC" . ivy-call)))
 
 (use-package beacon
   :ensure t
@@ -34,6 +36,11 @@
 (use-package counsel
   :ensure t
   :bind ("C-x C-f" . counsel-find-file))
+
+(use-package hideshow
+  :ensure t
+  :bind (("M-S-<f1>" . hs-hide-all)
+         ("S-<f1>" . hs-show-all)))
 
 (use-package zoom
   :ensure t
@@ -79,6 +86,7 @@
 (add-hook 'org-mode-hook (lambda () (prettify-symbols-mode 1)))
 
 
+
 (use-package eshell-git-prompt
   :ensure t
   :config (eshell-git-prompt-use-theme 'multiline2))
@@ -118,5 +126,6 @@
   (org-mode . org-superstar-mode))
 
 (add-hook 'prog-mode-hook 'hs-minor-mode)
+(add-hook 'prog-mode-hook 'linum-mode)
 (provide 'appearance)
 ;;; appearance.el ends here

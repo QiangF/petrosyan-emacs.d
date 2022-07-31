@@ -29,7 +29,7 @@
       (forward-line -1)
       (c-indent-line-or-region nil nil))))
 
-(defun increment-number-at-point ()
+(defun increment-number-at-point ()     ;TODO add numerical argument.
   "Increment the number at point."
   (interactive)
   (skip-chars-backward "0-9")
@@ -49,7 +49,7 @@
 
 (defun sudo-before-save-hook ()
   "Hook for sudo save for non-writeable files."
-  (unless(file-writable-p buffer-file-name)
+  (unless (file-writable-p buffer-file-name)
     (sudo-save)))
 
 (defun full-stop ()
@@ -64,8 +64,7 @@
     (progn
       (save-excursion (capitalize-word 1))
       (insert " ")
-      (forward-char 1)
-      )))
+      (forward-char 1))))
 
 (defun is-top-line ()
    "Non-nil if at the top of the buffer."
@@ -86,18 +85,32 @@
       (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
       (add-to-list 'default-frame-alist '(ns-appearance . dark))))
 
+
+(defun delete-whole-line ()
+  "Delete the entire line without putting it in the kill-ring."
+  (interactive)
+  (delete-region
+    (line-beginning-position)
+    (line-end-position)))
+
+(defun delete-end-of-line ()
+  "Delete (i.e. remove without adding to kill ring) from point to end of line."
+  (interactive)
+  (delete-region (point) (line-end-position)))
+
+
 ;; Less insane defaults.
 (add-hook 'before-save-hook 'sudo-before-save-hook)
 ;; (add-hook 'before-save-hook 'whitespace-cleanup)
 (setq make-backup-files nil)
 (defalias 'yes-or-no-p 'y-or-n-p)
+
 (setq revert-without-query '(".*"))
 (setq-default tab-width 4)
 (global-auto-composition-mode t)
 (tool-bar-mode -1)
 (abbrev-mode 1)
-
-(add-hook 'prog-mode-hook 'linum-mode)
+(defalias 'delete-bookmark 'bookmark-delete)
 
 
 (use-package bind-key
