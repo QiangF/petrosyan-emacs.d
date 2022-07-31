@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: superstar
+# key: ss
+# --
+use super::*;

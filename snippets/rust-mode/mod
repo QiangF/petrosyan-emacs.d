@@ -1,0 +1,6 @@
+# key: m
+# name: mod
+# --
+pub mod ${1:test} {
+    $0
+}

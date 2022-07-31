@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: defalias
+# key: da
+# --
+(defalias '${1:source} '${2:dest})
