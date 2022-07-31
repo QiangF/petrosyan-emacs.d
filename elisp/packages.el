@@ -153,13 +153,10 @@
   :ensure t
   :bind ("C-x g" . magit-status))
 
-(use-package magit-libgit
-  :ensure t)
-
 (use-package org
   :ensure t
   :hook (org-mode . toggle-text-mode-auto-fill)
-  :chords ((".." . 'full-stop))
+  :chords ((".." . 'full-stop)))
 
 (use-package mykie
   :ensure t)
