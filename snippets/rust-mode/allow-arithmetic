@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: allow-arithmetic
+# key: aa
+# --
+#![allow(clippy::arithmetic, clippy::std_instead_of_core, clippy::std_instead_of_alloc)]

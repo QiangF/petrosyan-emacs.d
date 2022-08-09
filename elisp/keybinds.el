@@ -25,6 +25,7 @@
 (global-set-key (kbd "<f3> <f3>") 'kmacro-start-macro-or-insert-counter)
 (global-set-key (kbd "<f3> <f4>") 'kmacro-end-or-call-macro)
 (global-set-key (kbd "<f3> b") 'kmacro-bind-to-key)
+(global-set-key (kbd "<f3> e") 'yas-insert-snippet)
 (global-set-key (kbd "<f3> d") 'elmacro-show-last-macro)
 (global-set-key (kbd "<f3> v") 'yas-visit-snippet-file)
 (global-set-key (kbd "<f3> n") 'yas-new-snippet)
@@ -145,6 +146,7 @@
   "C-<tab>"
   :default other-window
   :bobp delete-window
+  :C-u yas-insert-snippet
   ;; TODO, figure out how to tell if only one.
 
   "<f2>"
@@ -205,16 +207,6 @@
   :at-indentation (save-excursion (insert "(") (end-of-line) (insert ")"))
   :word-begin (save-excursion (insert "(") (sp-forward-sexp) (insert ")"))
   :interword (save-excursion (forward-word 1) (insert "(") (sp-forward-sexp) (insert ")"))
-
-  ","
-  :default (insert ",")
-  :eolp (insert ",")
-  :at-indentation (insert ",")
-  :in-quotes (insert ",")
-  :interword (progn (sp-forward-sexp) (insert ","))
-  :word-begin (progn (left-char) (insert ",") (left-char))
-  ;; TODO: comma separate for region
-
 
   "C-)"
   :default (insert ")")

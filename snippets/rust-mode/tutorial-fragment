@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: tutorial-fragment
+# key: F
+# --
+// BEGIN FRAGMENT: ${1:fragment_name}
+$0
+// END FRAGMENT
