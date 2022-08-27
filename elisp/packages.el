@@ -19,7 +19,10 @@
 (use-package company
   :ensure t
   :bind
-  (("C-f" . company-complete-common)))
+  (("C-f" . company-complete-common))
+  :custom
+  (company-idle-delay 60 "Not a huge fan of it interrupting my work")
+  (company-insertion-triggers nil "Not a huge fan of it holding TAB hostage either"))
 
 (use-package smerge-mode
   :ensure t
@@ -38,7 +41,8 @@
 
 (use-package aggressive-indent
   :ensure t
-  :bind (("C-x <C-tab>" . aggressive-indent-mode)))
+  :bind (("C-x <C-tab>" . aggressive-indent-mode))
+  :hook ((emacs-lisp-mode rust-mode) . aggressive-indent-mode))
 
 (use-package async
   :ensure t)
@@ -94,7 +98,9 @@
   :bind (("M-SPC" . dabbrev-expand)))
 
 (use-package expand-region
-  :ensure t)
+  :ensure t
+  :custom
+  (expand-region-smart-cursor t))
 
 (use-package company-quickhelp
   :ensure t
@@ -117,6 +123,10 @@
   ("M-] M-[" . sp-forward-barf-sexp)
   ("M-] M-p" . sp-unwrap-sexp)
   ("M-[ M-p" . sp-rewrap-sexp)
+  :custom
+  (sp-autoinsert-pair nil "Don't like it")
+  (sp-autoskip-closing-pair "Even worse than autoinsert")
+  (sp-wrap-entire-symbol 'globally)
   :config
   (require 'smartparens-config)
    ;; haskell
@@ -143,9 +153,6 @@
      (sp-local-pair "\\(" "\\)")
      (sp-local-pair "\emph{" "}")))
 
-
-(use-package expand-region
-  :ensure t)
 
 (use-package company-quickhelp
   :ensure t
