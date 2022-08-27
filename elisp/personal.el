@@ -29,6 +29,14 @@
       (forward-line -1)
       (c-indent-line-or-region nil nil))))
 
+
+(defun switch-to-minibuffer ()
+  "Switch to minibuffer window."
+  (interactive)
+  (if (active-minibuffer-window)
+      (select-window (active-minibuffer-window))
+    (error "Minibuffer is not active")))
+
 (defun increment-number-at-point ()     ;TODO add numerical argument.
   "Increment the number at point."
   (interactive)
@@ -72,7 +80,7 @@
    (eq (line-beginning-position) 1))
 
 (defun previous-line-is-rust-docstring ()
-  "Non-nil if previous line is a rust //! docstring."
+  "Non-nil if previous line is a rust //! doc-string."
   (interactive)
   (save-excursion
     (forward-line -1)
@@ -87,7 +95,7 @@
 
 
 (defun delete-whole-line ()
-  "Delete the entire line without putting it in the kill-ring."
+  "Delete the entire line without putting it in the `kill-ring`."
   (interactive)
   (delete-region
     (line-beginning-position)

@@ -29,7 +29,7 @@
 (global-set-key (kbd "<f3> d") 'elmacro-show-last-macro)
 (global-set-key (kbd "<f3> v") 'yas-visit-snippet-file)
 (global-set-key (kbd "<f3> n") 'yas-new-snippet)
-
+(global-set-key (kbd "<f4>") 'switch-to-minibuffer)
 (global-set-key (kbd "ESC ESC d") 'bookmark-delete)
 (global-set-key (kbd "C-x w") 'kill-this-buffer)
 (global-set-key (kbd "C-x s") 'auto-save-visited-mode)
