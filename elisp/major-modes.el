@@ -32,6 +32,12 @@
         ("C-c C-c C-l" . rustic-cargo-lints))
   :custom
   (rustic-format-on-save t)
+  (rustic-lints-arguments "clippy --workspace --benches --tests --all-features")
+  (rustic-default-test-arguments "--workspace")
+  (rustic-cargo-check-arguments "--workspace --benches --tests --examples")
+  (rustic-list-project-buffers-function 'rustic-project-buffer-list)
+  (rustic-ansi-faces
+   ["black" "red3" "red3" "yellow3" "blue2" "magenta3" "cyan3" "white"])
   :hook ((rustic-mode . tree-sitter-hl-mode)))
 
 
@@ -58,7 +64,8 @@
 
 (use-package json-mode
   :ensure t
-  :config (setq js-indent-level 2))
+  :config (setq js-indent-level 2)
+  :bind (:map json-mode-map ("M-q" . json-pretty-print-buffer)))
 
 (use-package flymake-hadolint
   :ensure t
@@ -74,12 +81,16 @@
   :ensure auctex
   :defer 10
   :config
+  (defvar reftex-label-alist)
+  (defvar reftex-plug-into-AUCTeX)
+  (defvar ispell-parser)
   (setq reftex-label-alist '((nil ?e nil "~\\eqref{%s}" nil nil)))
   (setq reftex-plug-into-AUCTeX t)
   (add-hook 'tex-mode-hook (function (lambda () (setq ispell-parser 'tex))))
+
   (defun undollar ()
+    "Remove the obsolete LaTeX $ math mode delineation."
     (interactive)
-    "Remove the obsolete LaTeX $ math mode delineation "
     (if (texmathp)
         (progn (save-excursion (search-backward "$")
                                (delete-char 1)
@@ -87,14 +98,13 @@
                (save-excursion(search-forward "$")
                               (backward-delete-char 1)
                               (insert "\\)")))
-      ((search-forward "$")
+      (progn (search-forward "$")
        (backward-delete-char 1)
        (insert "\\(")
        (search-forward "$")
        (backward-delete-char 1)
        (insert "\\)"))))
-  (setq TeX-source-correlate-mode t
-        TeX-source-correlate-start-server t)
+
   (setcar (cdr (assoc 'output-pdf TeX-view-program-selection)) "Okular")
   :hook (LaTeX-mode
          . (lambda ()
@@ -103,7 +113,10 @@
                (setq TeX-electric-math t)
                (turn-on-reftex)))
          )
-  :bind ("s-u" . undollar))
+  :bind ("s-u" . undollar)
+  :custom
+  (TeX-source-correlate-mode t)
+  (TeX-source-correlate-start-server t))
 
 (add-hook 'LaTeX-mode-hook 'toggle-text-mode-auto-fill)
 (add-hook 'LaTeX-mode-hook 'aggressive-indent-mode)
@@ -149,4 +162,32 @@
 
 (use-package nix-mode
   :ensure t)
+
+(use-package lsp-mode
+  :ensure t
+  :custom
+  (lsp-keymap-prefix "C-c C-l"))
+
+(setq read-process-output-max (* 1024 1024))
+
+;; (use-package lsp-jedi
+;;   :ensure t
+;;   :config
+;;   (with-eval-after-load "lsp-mode"
+;;     (add-to-list 'lsp-disabled-clients 'pyls)
+;;     (add-to-list 'lsp-enabled-clients 'jedi)))
+
+(use-package lsp-ui
+  :ensure t
+  :hook (lsp . lsp-ui-mode)
+  :custom
+  (lsp-ui-doc-show-with-cursor nil))
+
+;; (use-package helm-lsp
+  ;; :ensure t
+  ;; :commands helm-lsp-workspace-symbol)
+
+(provide 'language-servers)
+
 (provide 'major-modes)
+;;; major-modes.el ends here
