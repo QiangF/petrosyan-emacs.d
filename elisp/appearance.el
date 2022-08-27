@@ -1,4 +1,4 @@
-;;; package --- Summary
+;;; package --- Summary  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 ;; None
@@ -23,8 +23,22 @@
 
 (use-package ivy
   :ensure t
-  :bind (:map ivy-minibuffer-map
-              ("M-SPC" . ivy-call)))
+  :custom
+  (ivy-mode t)
+  :bind
+  (:map ivy-minibuffer-map
+        ("M-SPC" . ivy-call)))
+
+(use-package tree-sitter
+  :ensure t
+  :custom
+  (global-tree-sitter-mode t))
+
+(use-package paradox
+  :ensure t
+  :init (paradox-enable)
+  :custom
+  (paradox-github-token t))
 
 (use-package beacon
   :ensure t
@@ -55,7 +69,9 @@
   :hook ((eshell-mode . capf-autosuggest-mode)))
 
 (use-package alert
-  :ensure t)
+  :ensure t
+  :custom
+  (alert-default-style 'libnotify))
 
 (use-package all-the-icons-completion
   :ensure t
