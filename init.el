@@ -25,7 +25,6 @@
 
   (gcmh-mode)
 
-  (add-to-list 'load-path "~/Git/emacs/elisp/")
   (add-to-list 'load-path "~/.emacs.d/elisp/")
 
   (require 'personal)

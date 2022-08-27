@@ -1,3 +1,9 @@
+;;; package --- Summary
+
+;;; Commentary:
+;;; Major-mode specific bindings
+
+;;; Code:
 (use-package rust-mode
   :ensure t)
 

@@ -1,10 +1,12 @@
+;;; package --- Summary
+;;; Commentary:
+;;; General purpose packages.
+
+;;; Code:
 (use-package yasnippet
   :ensure t
   :hook (after-init . (lambda () (yas-global-mode 1)))
   :custom (yas-wrap-around-region t))
-
-(use-package origami
-  :ensure t)
 
 (use-package comment-dwim-2
   :ensure t
@@ -175,3 +177,4 @@
   ("<C-m>" . mc/mark-more-like-this-extended))
 
 (provide 'packages)
+;;; packages.el ends here
