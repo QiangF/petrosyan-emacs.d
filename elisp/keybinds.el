@@ -29,10 +29,12 @@
 (global-set-key (kbd "<f3> d") 'elmacro-show-last-macro)
 (global-set-key (kbd "<f3> v") 'yas-visit-snippet-file)
 (global-set-key (kbd "<f3> n") 'yas-new-snippet)
-(global-set-key (kbd "<f4>") 'switch-to-minibuffer)
+
+(global-set-key (kbd "C-b") 'switch-to-minibuffer)
 (global-set-key (kbd "ESC ESC d") 'bookmark-delete)
 (global-set-key (kbd "C-x w") 'kill-this-buffer)
 (global-set-key (kbd "C-x s") 'auto-save-visited-mode)
+(global-set-key (kbd "C-x ,") 'customize)
 (global-set-key (kbd "C-x M-q") 'auto-fill-mode)
 (global-set-key (kbd "C-j") 'join-line)
 (global-set-key (kbd "C-c w") 'whitespace-cleanup)
@@ -40,14 +42,14 @@
 
 (key-chord-define-global ";;" 'add-semicolon-at-end)
 (key-chord-define-global "{}" 'bsd-style-braces) ;TODO: buggy fn.
-(key-chord-define-global [?\C-h ?\C-h] 'help)
-(key-chord-define-global [?\C-r ?\C-r] 'revert-buffer)
 
-(global-set-key (kbd "s-,") 'customize)
 (global-set-key (kbd "C-x r") 'revert-buffer)
 (global-set-key (kbd "C-x C-r") 'auto-revert-mode)
+(global-set-key (kbd "C-x C-l") 'lsp)
 
-(global-set-key (kbd "s-l") 'lsp)
+
+(use-package mykie
+  :ensure t)
 
 ;; MyKie
 (defun my:before-whitespace ()
@@ -151,8 +153,6 @@
 
   "<f2>"
   :default counsel-M-x
-  :bobp counsel-major
-  :minibuffer keyboard-quit
 
   "C-d"
   :default kill-word

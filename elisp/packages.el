@@ -68,9 +68,6 @@
 (use-package coverlay
   :ensure t)
 
-(use-package syntactic-close
-  :ensure t
-  :bind ("M-p" . syntactic-close))
 
 (use-package flycheck
   :ensure t
@@ -129,29 +126,31 @@
   (sp-wrap-entire-symbol 'globally)
   :config
   (require 'smartparens-config)
-   ;; haskell
-   (add-to-list 'sp-no-reindent-after-kill-modes 'haskell-mode)
+  ;; haskell
+  (add-to-list 'sp-no-reindent-after-kill-modes 'haskell-mode)
    ;;; org-mode
-   (defun sp--org-skip-asterisk (ms mb me)
-     (or (and (= (line-beginning-position) mb)
-           (eq 32 (char-after (1+ mb))))
-      (and (= (1+ (line-beginning-position)) me)
-           (eq 32 (char-after me)))))
-   (defun sp--org-inside-LaTeX (id action context)
-     (org-inside-LaTeX-fragment-p))
-   (sp-with-modes 'org-mode
-     (sp-local-pair "*" "*"
-      :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
-      :skip-match 'sp--org-skip-asterisk)
-     (sp-local-pair "/" "/"
-                    :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-     (sp-local-pair "~" "~"
-                    :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-     (sp-local-pair "=" "="
-                    :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-     (sp-local-pair "\\[" "\\]")
-     (sp-local-pair "\\(" "\\)")
-     (sp-local-pair "\emph{" "}")))
+  (defun sp--org-skip-asterisk (ms mb me)
+    (or (and (= (line-beginning-position) mb)
+             (eq 32 (char-after (1+ mb))))
+        (and (= (1+ (line-beginning-position)) me)
+             (eq 32 (char-after me)))))
+  
+  (defun sp--org-inside-LaTeX (id action context)
+    (org-inside-LaTeX-fragment-p))
+  
+  (sp-with-modes 'org-mode
+    (sp-local-pair "*" "*"
+                   :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
+                   :skip-match 'sp--org-skip-asterisk)
+    (sp-local-pair "/" "/"
+                   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+    (sp-local-pair "~" "~"
+                   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+    (sp-local-pair "=" "="
+                   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+    (sp-local-pair "\\[" "\\]")
+    (sp-local-pair "\\(" "\\)")
+    (sp-local-pair "\emph{" "}")))
 
 
 (use-package company-quickhelp
@@ -167,8 +166,7 @@
   :hook (org-mode . toggle-text-mode-auto-fill)
   :chords ((".." . 'full-stop)))
 
-(use-package mykie
-  :ensure t)
+
 
 (use-package editorconfig
   :ensure t)

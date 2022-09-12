@@ -27,7 +27,11 @@
   (ivy-mode t)
   :bind
   (:map ivy-minibuffer-map
-        ("M-SPC" . ivy-call)))
+        ("M-SPC" . ivy-call)
+        ("C-SPC" . ivy-immediate-done)
+        ("M-<up>" . ivy-previous-history-element)
+        ("M-<down>" . ivy-next-history-element)
+        ("C-w" . ivy-kill-ring-save)))
 
 (use-package tree-sitter
   :ensure t
@@ -116,6 +120,16 @@
 
 (use-package vterm
   :ensure t)
+
+(use-package eshell-toggle
+  :ensure t
+  :custom
+  (eshell-toggle-size-fraction 3)
+  (eshell-toggle-use-projectile-root t)
+  (eshell-toggle-run-command nil)
+  (eshell-toggle-init-function #'eshell-toggle-init-ansi-term)
+  :bind
+  ("M-`" . eshell-toggle))
 
 (use-package visual-fill-column
   :ensure t)

@@ -4,6 +4,36 @@
 ;;; Major-mode specific bindings
 
 ;;; Code:
+
+(use-package lsp-mode
+  :ensure t
+  :custom
+  (lsp-keymap-prefix "C-c C-l"))
+
+(use-package lsp-ui
+  :ensure t
+  :hook (lsp . lsp-ui-mode))
+
+(setq read-process-output-max (* 1024 1024))
+
+(use-package dap-mode
+  :ensure t
+  :hook (dap-stopped . (lambda (arg) (call-interactively #'dap-hydra)))
+  :config
+  (dap-ui-mode)
+  (dap-ui-controls-mode)
+  (require 'dap-cpptools)
+  (require 'dap-gdb-lldb)
+
+  (dap-register-debug-template
+   "Rust::GDB Run Configuration"
+   (list :type "gdb"
+         :request "launch"
+         :name "GDB::Run"
+         :gdbpath "rust-gdb"
+         :target nil
+         :cwd nil)))
+
 (use-package rust-mode
   :ensure t)
 
@@ -40,6 +70,12 @@
    ["black" "red3" "red3" "yellow3" "blue2" "magenta3" "cyan3" "white"])
   :hook ((rustic-mode . tree-sitter-hl-mode)))
 
+
+(defun my-query-when-save ()
+  "Set `buffer-save-without-query' to nil for this buffer."
+  (setq buffer-save-without-query nil))
+
+(add-hook 'rustic-mode-hook #'my-query-when-save)
 
 (use-package cargo-mode                 ;TODO sane bindings
   :ensure t
@@ -163,19 +199,6 @@
 (use-package nix-mode
   :ensure t)
 
-(use-package lsp-mode
-  :ensure t
-  :custom
-  (lsp-keymap-prefix "C-c C-l"))
-
-(setq read-process-output-max (* 1024 1024))
-
-;; (use-package lsp-jedi
-;;   :ensure t
-;;   :config
-;;   (with-eval-after-load "lsp-mode"
-;;     (add-to-list 'lsp-disabled-clients 'pyls)
-;;     (add-to-list 'lsp-enabled-clients 'jedi)))
 
 (use-package lsp-ui
   :ensure t

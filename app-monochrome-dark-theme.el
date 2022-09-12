@@ -115,6 +115,9 @@
  '(markdown-header-face-2 ((t (:inherit markdown-header-face :height 1.25))))
  '(markdown-header-face-3 ((t (:inherit markdown-header-face :height 1.0))))
  '(markdown-header-face-4 ((t (:inherit markdown-header-face :height 0.75))))
- '(default ((t (:inherit nil :extend nil :stipple nil :background "grey24" :foreground "white" :inverse-video nil :box nil :strike-through nil :overline nil :underline nil :slant normal :weight regular :height 98 :width normal :foundry "CTDB" :family "Fira Code")))))
+ '(default ((t (:inherit nil :extend nil :stipple nil :background "grey24" :foreground "white" :inverse-video nil :box nil :strike-through nil :overline nil :underline nil :slant normal :weight regular :height 98 :width normal :foundry "CTDB" :family "Fira Code"))))
+ '(lsp-rust-analyzer-inlay-param-face ((t (:inherit (lsp-rust-analyzer-inlay-face)))))
+ '(lsp-rust-analyzer-inlay-type-face ((t (:inherit (lsp-rust-analyzer-inlay-face)))))
+ '(lsp-rust-analyzer-inlay-face ((t (:inherit font-lock-comment-face :foreground "black" :background "white")))))
 
 (provide-theme 'app-monochrome-dark)
