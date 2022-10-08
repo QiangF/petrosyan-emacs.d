@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: astdc
-# key: astdc
-# --
-#![allow(clippy::std_instead_of_core)]

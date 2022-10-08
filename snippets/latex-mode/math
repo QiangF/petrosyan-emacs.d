@@ -1,6 +1,0 @@
-# key: nil
-# name: math
-# binding: [36]
-# expand-env: ((yas-wrap-around-region 't))
-# --
-\\($0\\)

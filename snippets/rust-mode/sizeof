@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: sizeof
-# key: sz
-# --
-println!("$1 : {}", std::mem::size_of::<$1>());

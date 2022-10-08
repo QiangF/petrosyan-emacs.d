@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: metrics
-# key: me
-# --
-#[metrics($0)]

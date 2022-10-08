@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: tmp-avg
-# key: <>
-# --
-\left\langle $0 \right\rangle

@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: to_owned
-# key: .t
-# --
-.to_owned()

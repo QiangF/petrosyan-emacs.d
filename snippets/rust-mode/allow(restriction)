@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: allow(restriction)
-# key: ar
-# --
-#![allow(clippy::restriction)]
