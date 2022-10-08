@@ -136,6 +136,7 @@
   "<f1>"
   :default imenu
   :at-indentation counsel-bookmark
+  :bolp counsel-bookmark
   :region hs-toggle-hiding
 
   "C-v"
