@@ -8,6 +8,14 @@
   :ensure t)
 ;;  M-x all-the-icons-install-fonts
 
+(use-package all-the-icons-dired
+  :ensure t
+  :hook ((dired-mode) . all-the-icons-dired-mode))
+
+(use-package all-the-icons-ivy
+  :init (add-hook 'after-init-hook 'all-the-icons-ivy-setup))
+
+
 (use-package doom-modeline
   :ensure t
   :init (doom-modeline-mode 1)
@@ -156,6 +164,5 @@
   (org-mode . org-superstar-mode))
 
 (add-hook 'prog-mode-hook 'hs-minor-mode)
-(add-hook 'prog-mode-hook 'linum-mode)
 (provide 'appearance)
 ;;; appearance.el ends here
