@@ -29,7 +29,6 @@
 
   (require 'personal)
   (require 'packages)
-  (require 'language-servers)
   (require 'major-modes)
   (require 'appearance)
   (require 'keybinds))
@@ -84,7 +83,7 @@
  '(org-export-creator-string "Aleksandr Petrosyan")
  '(org-export-in-background t)
  '(package-selected-packages
-   '(dap-cpptools dap-mode eshell-toggle smerge cargo-transient 0blayout company-try-hard async all-the-icons-completion alert visual-fill-column visual-fill vterm eshell-syntax-highlighting eshell-git-prompt tree-sitter-langs tree-sitter capf-autosuggest beacon editorconfig magit-libgit kotlin-mode org-superstar paradox logview logview-mode flymake-hadolint json-mode vmd-mode flymd flymd-flyit evil-mode evil coverlay git-grep string-inflection edit-indirect hl-fill-column cargo-mode cargo-el markdown-toc dockerfile-mode docker-mode virtual-auto-fill which-key gcmh zoom yasnippet-snippets yaml-mode use-package-chords syntactic-close smartparens rustic rust-mode rainbow-delimiters origami nix-mode mykie multiple-cursors magit lsp-ui importmagic helm-lsp helm-company fold-dwim flycheck expand-region elpygen elpy elmacro doom-modeline diminish counsel company-tabnine company-quickhelp company-qml comment-dwim-2 cdlatex ccls auctex aggressive-indent))
+   '(all-the-icons-ivy all-the-icons-dired ement dap-cpptools dap-mode eshell-toggle smerge cargo-transient 0blayout company-try-hard async all-the-icons-completion alert visual-fill-column visual-fill vterm eshell-syntax-highlighting eshell-git-prompt tree-sitter-langs tree-sitter capf-autosuggest beacon editorconfig magit-libgit kotlin-mode org-superstar paradox logview logview-mode flymake-hadolint json-mode vmd-mode flymd flymd-flyit evil-mode evil coverlay git-grep string-inflection edit-indirect hl-fill-column cargo-mode cargo-el markdown-toc dockerfile-mode docker-mode virtual-auto-fill which-key gcmh zoom yasnippet-snippets yaml-mode use-package-chords syntactic-close smartparens rustic rust-mode rainbow-delimiters origami nix-mode mykie multiple-cursors magit lsp-ui importmagic helm-lsp helm-company fold-dwim flycheck expand-region elpygen elpy elmacro doom-modeline diminish counsel company-tabnine company-quickhelp company-qml comment-dwim-2 cdlatex ccls auctex aggressive-indent))
  '(paradox-github-token t)
  '(prettify-symbols-unprettify-at-point t)
  '(revert-without-query nil)
