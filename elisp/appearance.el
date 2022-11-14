@@ -54,7 +54,7 @@
 
 (use-package beacon
   :ensure t
-  :init (beacon-mode 1))
+  :hook (after-init . beacon-mode))
 
 (use-package swiper
   :ensure t)

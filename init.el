@@ -5,23 +5,24 @@
 
 ;;; Code:
 (let ((file-name-handler-alist nil))
+
   (require 'package)
-  
+  (setq package-enable-at-startup nil)
   (add-to-list 'package-archives
-			   '("melpa" . "http://melpa.org/packages/") t)
-  (when (boundp 'package-pinned-packages)
-	(setq package-pinned-packages
-		  '((org-plus-contrib . "org"))))
+               '("melpa" . "https://melpa.org/packages/"))
+
   (package-initialize)
+
+  ;; Bootstrap `use-package'
   (unless (package-installed-p 'use-package)
-	(package-refresh-contents)
-	(package-install 'use-package))
+    (package-refresh-contents)
+    (package-install 'use-package))
 
   (eval-when-compile
-	(require 'use-package))
+    (require 'use-package))
 
   (use-package gcmh
-	:ensure t)
+    :ensure t)
 
   (gcmh-mode)
 
