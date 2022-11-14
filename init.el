@@ -6,36 +6,31 @@
 ;;; Code:
 
 (require 'package)
-  (setq package-enable-at-startup nil)
-  (add-to-list 'package-archives
-               '("melpa" . "https://melpa.org/packages/"))
+(setq package-enable-at-startup nil)
+(add-to-list 'package-archives
+             '("melpa" . "https://melpa.org/packages/"))
 
-  (package-initialize)
+(package-initialize)
 
-  ;; Bootstrap `use-package'
-  (unless (package-installed-p 'use-package)
-    (package-refresh-contents)
-    (package-install 'use-package))
+;; Bootstrap `use-package'
+(unless (package-installed-p 'use-package)
+  (package-refresh-contents)
+  (package-install 'use-package))
 
-  (eval-when-compile
-    (require 'use-package))
+(require 'use-package)
 
-(let ((file-name-handler-alist nil))
-
-  
-
-  (use-package gcmh
+(use-package gcmh
     :ensure t)
 
-  (gcmh-mode)
+(gcmh-mode)
 
-  (add-to-list 'load-path "~/.emacs.d/elisp/")
+(add-to-list 'load-path "~/.emacs.d/elisp/")
 
-  (require 'personal)
-  (require 'packages)
-  (require 'major-modes)
-  (require 'appearance)
-  (require 'keybinds))
+(require 'personal)
+(require 'packages)
+(require 'major-modes)
+(require 'appearance)
+(require 'keybinds)
 
 ;; (set-frame-font "fira code 10" nil t)
 (setq default-frame-alist '((font . "fira code 10")))
@@ -101,7 +96,8 @@
  '(rustic-list-project-buffers-function 'rustic-project-buffer-list)
  '(sp-autoinsert-pair nil)
  '(sp-autoskip-closing-pair nil)
- '(sp-wrap-entire-symbol 'globally))
+ '(sp-wrap-entire-symbol 'globally)
+ '(warning-suppress-log-types '(((tar link)))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
