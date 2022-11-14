@@ -12,10 +12,6 @@
   :ensure t
   :hook ((dired-mode) . all-the-icons-dired-mode))
 
-(use-package all-the-icons-ivy
-  :init (add-hook 'after-init-hook 'all-the-icons-ivy-setup))
-
-
 (use-package doom-modeline
   :ensure t
   :init (doom-modeline-mode 1)
