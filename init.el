@@ -4,9 +4,8 @@
 ;; Emacs Startup File --- initialization for Emacs
 
 ;;; Code:
-(let ((file-name-handler-alist nil))
 
-  (require 'package)
+(require 'package)
   (setq package-enable-at-startup nil)
   (add-to-list 'package-archives
                '("melpa" . "https://melpa.org/packages/"))
@@ -20,6 +19,10 @@
 
   (eval-when-compile
     (require 'use-package))
+
+(let ((file-name-handler-alist nil))
+
+  
 
   (use-package gcmh
     :ensure t)
