@@ -3,6 +3,8 @@
 ;;; General purpose packages.
 
 ;;; Code:
+(if first-run (alert "Installing advanced packages"))
+
 (use-package yasnippet
   :ensure t
   :hook (after-init . (lambda () (yas-global-mode 1)))
@@ -134,10 +136,10 @@
              (eq 32 (char-after (1+ mb))))
         (and (= (1+ (line-beginning-position)) me)
              (eq 32 (char-after me)))))
-  
+
   (defun sp--org-inside-LaTeX (id action context)
     (org-inside-LaTeX-fragment-p))
-  
+
   (sp-with-modes 'org-mode
     (sp-local-pair "*" "*"
                    :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
@@ -160,6 +162,11 @@
 (use-package magit
   :ensure t
   :bind ("C-x g" . magit-status))
+
+
+(use-package magit-todos
+  :ensure t
+  :hook (magit-mode . magit-todos-mode))
 
 (use-package org
   :ensure t

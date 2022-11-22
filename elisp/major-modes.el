@@ -4,6 +4,8 @@
 ;;; Major-mode specific bindings
 
 ;;; Code:
+(if first-run (alert "Installing language-specific packages"))
+
 
 (use-package lsp-mode
   :ensure t
@@ -41,6 +43,13 @@
   :ensure t
   :hook (prog-mode . projectile-mode))
 
+(use-package tide
+  :ensure t
+  :after (typescript-mode company flycheck)
+  :hook ((typescript-mode . tide-setup)
+         (typescript-mode . tide-hl-identifier-mode)
+         (before-save . tide-format-before-save)))
+
 (use-package rustic
   :ensure t
   :config
@@ -59,7 +68,8 @@
         ("C-c C-c q" . lsp-workspace-restart)
         ("C-c C-c Q" . lsp-workspace-shutdown)
         ("C-c C-c s" . lsp-rust-analyzer-status)
-        ("C-c C-c C-l" . rustic-cargo-lints))
+        ("C-c C-c C-l" . rustic-cargo-lints)
+        ("C-c C-c C-h" . lsp-rust-analyzer-inlay-hints-mode))
   :custom
   (rustic-format-on-save t)
   (rustic-lints-arguments "clippy --workspace --benches --tests --all-features")

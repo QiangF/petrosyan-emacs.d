@@ -4,13 +4,31 @@
 ;; None
 
 ;;; Code:
+(if first-run (alert "Installing appearance-enhancing packages"))
+
 (use-package all-the-icons
   :ensure t)
+
+(if first-run (all-the-icons-install-fonts t))
+
+(use-package paradox
+  :ensure t
+  :init (paradox-enable)
+  :custom
+  (paradox-github-token t))
+
 ;;  M-x all-the-icons-install-fonts
 
 (use-package all-the-icons-dired
   :ensure t
   :hook ((dired-mode) . all-the-icons-dired-mode))
+
+(use-package undo-tree
+  :ensure t)
+
+(use-package fancy-compilation
+  :ensure t
+  :hook ((prog-mode . fancy-compilation-mode)))
 
 (use-package doom-modeline
   :ensure t
@@ -41,12 +59,6 @@
   :ensure t
   :custom
   (global-tree-sitter-mode t))
-
-(use-package paradox
-  :ensure t
-  :init (paradox-enable)
-  :custom
-  (paradox-github-token t))
 
 (use-package beacon
   :ensure t
@@ -86,9 +98,15 @@
   :init
   (all-the-icons-completion-mode))
 
-
 (use-package fold-dwim
   :ensure t)
+
+(use-package diff-hl
+  :ensure t
+  :hook (prog-mode . diff-hl-mode)
+  :config
+  (add-hook 'magit-pre-refresh-hook 'diff-hl-magit-pre-refresh)
+  (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh))
 
 (defun ansi-colourise ()
   "Apply ANSI colour escape sequences.  Useful for Iroha logs."
@@ -121,9 +139,6 @@
   :config
   ;; Enable in all Eshell buffers.
   (eshell-syntax-highlighting-global-mode +1))
-
-(use-package vterm
-  :ensure t)
 
 (use-package eshell-toggle
   :ensure t

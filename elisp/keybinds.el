@@ -48,7 +48,7 @@
 (global-set-key (kbd "C-x r") 'revert-buffer)
 (global-set-key (kbd "C-x C-r") 'auto-revert-mode)
 (global-set-key (kbd "C-x C-l") 'lsp)
-
+(global-set-key (kbd "<f9>") 'local-set-key)
 
 (use-package mykie
   :ensure t)
@@ -72,6 +72,7 @@
 (defun my:interword ()                  ;TODO fix.
   "Return t if inside a word."
   (interactive "P"))
+
 
 
 (add-to-list 'mykie:normal-conditions
@@ -135,23 +136,13 @@
 
   "<f1>"
   :default imenu
-  :at-indentation counsel-bookmark
-  :bolp counsel-bookmark
-  :region hs-toggle-hiding
 
   "C-v"
   :default yank
-  :C-u yank-pop
-  :bolp yank
-  :at-indentation (progn (beginning-of-line) (yank))
-  :before-whitespace (progn (insert " ") (yank))
-  :interword (progn (forward-word 1) (insert " ") (yank))
   :region (progn (delete-active-region) (yank))
 
   "C-<tab>"
   :default other-window
-  :bobp delete-window
-  :C-u yas-insert-snippet
   ;; TODO, figure out how to tell if only one.
 
   "<f2>"
@@ -167,9 +158,6 @@
   :word-end (kill-word -1)
   :interword (progn (backward-word) (kill-word 1))
   :C-u kill-whole-line
-
-  "C-e"
-  :default end-of-visual-line
 
   "C-s"
   :default swiper

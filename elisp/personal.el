@@ -119,7 +119,8 @@
 (tool-bar-mode -1)
 (abbrev-mode 1)
 (defalias 'delete-bookmark 'bookmark-delete)
-
+(setq save-silently t)
+(alert "Installing bare necessary packages.")
 
 (use-package bind-key
   :ensure t)
