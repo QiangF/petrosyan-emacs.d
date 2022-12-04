@@ -24,7 +24,8 @@
   (("C-f" . company-complete-common))
   :custom
   (company-idle-delay 60 "Not a huge fan of it interrupting my work")
-  (company-insertion-triggers nil "Not a huge fan of it holding TAB hostage either"))
+  (company-insertion-triggers nil "Not a huge fan of it holding TAB hostage either")
+  (company-show-quick-access t nil nil "needed for company-tabnine"))
 
 (use-package smerge-mode
   :ensure t
@@ -65,7 +66,11 @@
    . (lambda ()
        (add-to-list 'company-backends #'company-tabnine)))
   :custom
-  (company-show-numbers t))
+  (company-show-numbers t)
+  (company-tabnine-context-radius 7500)
+  (company-tabnine-context-radius-after 3000)
+  (company-tabnine-max-restart-count 3)
+  (company-tabnine-no-continue nil))
 
 (use-package coverlay
   :ensure t)

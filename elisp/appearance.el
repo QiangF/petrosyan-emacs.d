@@ -24,11 +24,26 @@
   :hook ((dired-mode) . all-the-icons-dired-mode))
 
 (use-package undo-tree
-  :ensure t)
+  :ensure t
+  :custom
+  (undo-tree-save-history nil)
+  (undo-tree-visalizer-timestamps t))
 
 (use-package fancy-compilation
   :ensure t
   :hook ((prog-mode . fancy-compilation-mode)))
+
+(use-package highlight-indent-guides
+  :ensure t
+  :hook (prog-mode . highlight-indent-guides-mode)
+  :custom
+  (highlight-indent-guides-method 'bitmap)
+  (highlight-indent-guides-responsive 'top)
+  :config
+  (setq highlight-indent-guides-auto-enabled nil)
+  (set-face-background 'highlight-indent-guides-odd-face "darkred")
+  (set-face-background 'highlight-indent-guides-even-face "dimgray")
+  (set-face-foreground 'highlight-indent-guides-character-face "dimgray"))
 
 (use-package doom-modeline
   :ensure t
@@ -127,8 +142,6 @@
 (add-hook 'prog-mode-hook (lambda () (prettify-symbols-mode 1)))
 (add-hook 'org-mode-hook (lambda () (prettify-symbols-mode 1)))
 
-
-
 (use-package eshell-git-prompt
   :ensure t
   :config (eshell-git-prompt-use-theme 'multiline2))
@@ -139,16 +152,6 @@
   :config
   ;; Enable in all Eshell buffers.
   (eshell-syntax-highlighting-global-mode +1))
-
-(use-package eshell-toggle
-  :ensure t
-  :custom
-  (eshell-toggle-size-fraction 3)
-  (eshell-toggle-use-projectile-root t)
-  (eshell-toggle-run-command nil)
-  (eshell-toggle-init-function #'eshell-toggle-init-ansi-term)
-  :bind
-  ("M-`" . eshell-toggle))
 
 (use-package visual-fill-column
   :ensure t)
@@ -175,5 +178,7 @@
   (org-mode . org-superstar-mode))
 
 (add-hook 'prog-mode-hook 'hs-minor-mode)
+(add-hook 'prog-mode-hook 'display-line-numbers-mode)
+
 (provide 'appearance)
 ;;; appearance.el ends here

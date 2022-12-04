@@ -37,7 +37,9 @@
          :cwd nil)))
 
 (use-package rust-mode
-  :ensure t)
+  :ensure t
+  :custom
+  (lsp-rust-analyzer-macro-expansion-method 'rustic-analyzer-macro-expand))
 
 (use-package projectile
   :ensure t
