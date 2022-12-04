@@ -183,6 +183,12 @@
 (use-package editorconfig
   :ensure t)
 
+(use-package hydra
+  :ensure t)
+
+(use-package use-package-hydra
+  :ensure t)
+
 
 (use-package elmacro
   :ensure t
@@ -192,6 +198,33 @@
   :ensure t
   :bind
   ("<C-m>" . mc/mark-more-like-this-extended))
+
+(use-package drag-stuff
+  :ensure t
+  :hook
+  (prog-mode . drag-stuff-mode)
+  :bind ("C-t" . hydra-drag-stuff/body)
+  :hydra
+  (hydra-drag-stuff (:hint nil)
+                    "
+_s_: tranpose s-exp       _<up>_: drag stuff up
+_p_: transpose paragraph  _<down>_: drag stuff down
+_w_: transpose word       _<left>_: drag left (word)
+_c_: transpose chars      _<right>_: drag right (word)
+
+_._: correct
+_C-._: Check
+"
+                    ("<up>"  drag-stuff-up)
+                    ("<down>" drag-stuff-down)
+                    ("<right>" drag-stuff-right)
+                    ("<left>" drag-stuff-left)
+                    ("." flyspell-auto-correct-word)
+                    ("C-." ispell-word)
+                    ("s" sp-transpose-sexp)
+                    ("w" transpose-words)
+                    ("c" transpose-chars)
+                    ("p" transpose-paragraphs)))
 
 (provide 'packages)
 ;;; packages.el ends here
