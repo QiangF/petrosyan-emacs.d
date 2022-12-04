@@ -40,7 +40,8 @@
 (global-set-key (kbd "C-x M-q") 'auto-fill-mode)
 (global-set-key (kbd "C-j") 'join-line)
 (global-set-key (kbd "C-c w") 'whitespace-cleanup)
-(global-set-key (kbd "C-z") 'universal-argument)
+(global-set-key (kbd "C-z") 'undo)
+(global-set-key (kbd "C-x u") 'undo-tree-mode)
 
 (key-chord-define-global ";;" 'add-semicolon-at-end)
 (key-chord-define-global "{}" 'bsd-style-braces) ;TODO: buggy fn.
@@ -121,6 +122,10 @@
   :in-quotes er/mark-inside-python-string
   :at-indentation mark-paragraph
   :region kill-ring-save
+
+  "<insert>"
+  :default overwrite-mode
+  :region delete-selection-mode
 
   "<mouse-8>"
   :default previous-buffer
