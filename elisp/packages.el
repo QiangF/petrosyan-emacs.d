@@ -37,7 +37,7 @@
 (use-package company-try-hard
   :ensure t
   :bind
-  (("M-f" . company-try-hard)))
+  (("C-S-f" . company-try-hard)))
 
 (use-package ansi-color
   :ensure t)
