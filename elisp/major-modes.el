@@ -18,6 +18,23 @@
 
 (setq read-process-output-max (* 1024 1024))
 
+(use-package org
+  :ensure t
+  :config
+  (defun full-stop ()
+    "Produce a full stop, fill column and save file."
+    (interactive)
+    (insert ".")
+    (if (eolp)
+        (progn
+          (org-fill-paragraph)
+          (save-buffer)
+          (insert " "))
+      (progn
+        (save-excursion (capitalize-word 1))
+        (insert " ")
+        (forward-char 1)))))
+
 (use-package dap-mode
   :ensure t
   :hook (dap-stopped . (lambda (arg) (call-interactively #'dap-hydra)))
@@ -38,6 +55,15 @@
 
 (use-package rust-mode
   :ensure t
+  :config
+  (defun previous-line-is-rust-docstring ()
+    "Non-nil if previous line is a rust //! doc-string."
+    (interactive)
+    (save-excursion
+      (forward-line -1)
+      (re-search-forward "^//!" (+ 3 (line-end-position)) t)))
+
+  
   :custom
   (lsp-rust-analyzer-macro-expansion-method 'rustic-analyzer-macro-expand))
 

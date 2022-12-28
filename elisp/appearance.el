@@ -74,10 +74,12 @@
   (ivy-current-match ((t (:extend t :background "#777" :foreground "white"))))
   :bind
   (:map ivy-minibuffer-map
-        ("M-SPC" . ivy-call)
-        ("C-SPC" . ivy-immediate-done)
-        ("M-<up>" . ivy-previous-history-element)
-        ("M-<down>" . ivy-next-history-element)
+        ("C-SPC" . ivy-call)
+        ("M-SPC" . ivy-immediate-done)
+        ("C-<up>" . ivy-previous-history-element)
+        ("C-<down>" . ivy-next-history-element)
+        ("C-a" . ivy-backward-delete-char)
+        ("C-e" . ivy-alt-done)
         ("C-w" . ivy-kill-ring-save)))
 
 (use-package tree-sitter

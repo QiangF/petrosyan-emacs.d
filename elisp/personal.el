@@ -5,10 +5,10 @@
 
 ;;; Code:
 (defun add-semicolon-at-end ()
-    "Insert semicolon at the end of a line."
-    (interactive)
-    (move-end-of-line 1)
-    (insert ";"))
+  "Insert semicolon at the end of a line."
+  (interactive)
+  (move-end-of-line 1)
+  (insert ";"))
 
 (defun bsd-style-braces (beg end)
   "Insert a BSD-style brace at function body.  BEG END."
@@ -29,6 +29,37 @@
       (forward-line -1)
       (c-indent-line-or-region nil nil))))
 
+(defun delete-whole-line ()
+  "Delete the entire line without putting it in the `kill-ring`."
+  (interactive)
+  (delete-region
+   (line-beginning-position)
+   (line-end-position)))
+
+(defun delete-end-of-line ()
+  "Delete (i.e. remove without adding to kill ring) from point to end of line."
+  (interactive)
+  (delete-region (point) (line-end-position)))
+
+;; MyKie
+(defun my:before-whitespace ()
+  "Return t if the point lies before whitespace."
+  (interactive "P")
+  (string-match-p "^\\s-+" (buffer-substring-no-properties (point) (line-end-position))))
+
+(defun my:after-whitespace ()
+  "Return non-nil if we're after whitespace."
+  (interactive "P")
+  (string-match-p "\\s-+$" (buffer-substring-no-properties (line-beginning-position) (point))))
+
+(defun my:at-indentation ()
+  "Return t if at indentation."
+  (interactive "P")
+  (string-match-p "^\\s-+$" (buffer-substring-no-properties (line-beginning-position) (point))))
+
+(defun my:interword ()                  ;TODO fix.
+  "Return t if inside a word."
+  (interactive "P"))
 
 (defun switch-to-minibuffer ()
   "Switch to minibuffer window."
@@ -48,43 +79,11 @@
     (1+
      (string-to-number (match-string 0))))))
 
-(defun sudo-save ()
-  "Sudo-save the file using TRAMP."
-  (interactive)
-  (if (not buffer-file-name)
-      (write-file (concat "/sudo:root@localhost:" (ido-read-file-name "File:")))
-    (write-file (concat "/sudo:root@localhost:" buffer-file-name))))
-
-(defun sudo-before-save-hook ()
-  "Hook for sudo save for non-writeable files."
-  (unless (file-writable-p buffer-file-name)
-    (sudo-save)))
-
-(defun full-stop ()
-  "Produce a full stop, fill column and save file."
-  (interactive)
-  (insert ".")
-  (if (eolp)
-      (progn
-        (org-fill-paragraph)
-        (save-buffer)
-        (insert " "))
-    (progn
-      (save-excursion (capitalize-word 1))
-      (insert " ")
-      (forward-char 1))))
 
 (defun is-top-line ()
-   "Non-nil if at the top of the buffer."
-   (interactive)
-   (eq (line-beginning-position) 1))
-
-(defun previous-line-is-rust-docstring ()
-  "Non-nil if previous line is a rust //! doc-string."
+  "Non-nil if at the top of the buffer."
   (interactive)
-  (save-excursion
-    (forward-line -1)
-    (re-search-forward "^//!" (+ 3 (line-end-position)) t)))
+  (eq (line-beginning-position) 1))
 
 (if (eq system-type 'darwin)
     (progn
@@ -94,23 +93,66 @@
       (add-to-list 'default-frame-alist '(ns-appearance . dark))))
 
 
-(defun delete-whole-line ()
-  "Delete the entire line without putting it in the `kill-ring`."
+(defun nav-back ()
+  "Navigate back by line."
   (interactive)
-  (delete-region
-    (line-beginning-position)
-    (line-end-position)))
+  (if (my:at-indentation) (beginning-of-line)
+    (if (bolp) (left-char) (back-to-indentation))))
 
-(defun delete-end-of-line ()
-  "Delete (i.e. remove without adding to kill ring) from point to end of line."
+(defun nav-forward ()
+  "Navigate forward by line."
   (interactive)
-  (delete-region (point) (line-end-position)))
+  (if (eolp) (right-char)
+    (if (and (bolp) (my:before-whitespace)) (forward-to-indentation 0) (end-of-visual-line))))
+
+(defun kill-dwim ()
+  "Kill smartly.
+
+If at the beginning or end of line, kill the whole line.
+If in region, kill the region.
+If anything else, delete s-exp"
+  (interactive)
+  (if (use-region-p) (kill-region 0 0 t)
+    (if (or (bolp) (eolp) (my:at-indentation)) (kill-whole-line) (kill-sexp))))
 
 
-;; Less insane defaults.
-(add-hook 'before-save-hook 'sudo-before-save-hook)
+(defun delete-forward-char-dwim ()
+  "Delete forward smartly.
+
+Delete a single character normally.
+Delete a join line if at EOL.
+Delete the region (without killing)"
+  (interactive)
+  (if (use-region-p) (delete-active-region nil)
+    (if (eolp) (join-line 1)
+      (delete-char 1))))
+
+(defun my:backward-delete-char ()
+  "Fuck docstrings."
+  (if (fboundp 'ivy-delete-char)  (ivy-backward-delete-char) (delete-char -1)))
+
+(defun delete-backward-char-dwim ()
+  "Delete backward smartly.
+
+Delete a single character normally.
+Join line if at BOL.
+At indentation, `delete-indentation`.
+Delete region without killing."
+  (interactive)
+  (if (use-region-p) (delete-active-region nil)
+    (if (my:at-indentation) (delete-indentation)
+      (if (bolp) (join-line) (my:backward-delete-char)))))
+
+(defun select-and-yank-dwim ()
+  "Select and yank smartly."
+  (interactive)
+  (if (use-region-p) (kill-ring-save 0 0 t)
+    (if (my:at-indentation) (mark-paragraph)
+      (er/expand-region 1))))
+
 ;; (add-hook 'before-save-hook 'whitespace-cleanup)
 (setq make-backup-files nil)
+(delete-selection-mode)
 (defalias 'yes-or-no-p 'y-or-n-p)
 
 (setq revert-without-query '(".*"))
