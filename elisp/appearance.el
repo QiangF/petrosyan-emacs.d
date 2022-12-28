@@ -39,6 +39,10 @@
   :custom
   (highlight-indent-guides-method 'bitmap)
   (highlight-indent-guides-responsive 'top)
+  :custom-face
+  (highlight-indent-guides-character-face ((t (:foreground "light gray"))))
+  (highlight-indent-guides-stack-character-face ((t (:foreground "white"))))
+  (highlight-indent-guides-top-character-face ((t (:foreground "white"))))
   :config
   (setq highlight-indent-guides-auto-enabled nil)
   (set-face-background 'highlight-indent-guides-odd-face "darkred")
@@ -56,12 +60,18 @@
 (use-package rainbow-delimiters
   :ensure t
   :hook
-  ((prog-mode LaTeX-mode org-mode) . rainbow-delimiters-mode))
+  ((prog-mode LaTeX-mode org-mode) . rainbow-delimiters-mode)
+  :custom-face
+  (rainbow-delimiters-depth-1-face ((t (:inherit rainbow-delimiters-base-face))))
+  (rainbow-delimiters-depth-2-face ((t (:inherit rainbow-delimiters-base-face :weight bold))))
+  (rainbow-delimiters-depth-3-face ((t (:inherit rainbow-delimiters-base-face)))))
 
 (use-package ivy
   :ensure t
   :custom
   (ivy-mode t)
+  :custom-face
+  (ivy-current-match ((t (:extend t :background "#777" :foreground "white"))))
   :bind
   (:map ivy-minibuffer-map
         ("M-SPC" . ivy-call)
@@ -145,6 +155,9 @@
 (use-package eshell-git-prompt
   :ensure t
   :config (eshell-git-prompt-use-theme 'multiline2))
+
+(use-package rainbow-mode
+  :ensure t)
 
 (use-package eshell-syntax-highlighting
   :after eshell-mode

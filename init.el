@@ -5,7 +5,7 @@
 
 ;;; Code:
 
-(setq default-frame-alist '((font . "fira code 12")))
+;; (setq default-frame-alist '((font . "fira code 12")))
 
 
 (custom-set-variables
@@ -26,15 +26,10 @@
    '("47810ce141ad18f6a022f47f77e0993e17befdc40b6a46a0808b48d14e235663" default))
  '(flyspell-issue-message-flag nil)
  '(indent-tabs-mode nil)
- '(magit-section-visibility-indicator '("…" . t))
- '(org-edit-src-auto-save-idle-delay 3)
- '(org-edit-src-turn-on-auto-save t)
- '(org-export-backends '(ascii html icalendar latex man md odt org texinfo))
- '(org-export-creator-string "Aleksandr Petrosyan")
- '(org-export-in-background t)
+ '(package-selected-packages
+   '(all-the-icons-completion smartparens eshell-syntax-highlighting alert cargo-mode cargo-transient mykie tide company-try-hard gcmh elpygen counsel all-the-icons-dired yasnippet-snippets vmd-mode lsp-ui comment-dwim-2 use-package-chords zoom company-quickhelp kotlin-mode json-mode cdlatex ccls company-qml nix-mode elmacro aggressive-indent fold-dwim string-inflection org-superstar rainbow-mode fancy-compilation hl-fill-column flymake-hadolint doom-modeline expand-region coverlay multiple-cursors tree-sitter which-key diff-hl elpy magit-todos paradox editorconfig drag-stuff git-grep dockerfile-mode visual-fill-column company-tabnine rustic capf-autosuggest eshell-git-prompt yaml-mode highlight-indent-guides rainbow-delimiters undo-tree logview dap-mode diminish beacon auctex use-package-hydra))
  '(prettify-symbols-unprettify-at-point t)
  '(revert-without-query nil)
- '(smerge-command-prefix (kbd "M-m"))
  '(warning-suppress-log-types '(((tar link))))
  '(warning-suppress-types '((comp))))
 
@@ -43,18 +38,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(dired-directory ((t (:box (:line-width (2 . 2) :color "grey75" :style released-button)))))
- '(highlight-indent-guides-character-face ((t (:foreground "light gray"))))
- '(highlight-indent-guides-stack-character-face ((t (:foreground "white"))))
- '(highlight-indent-guides-top-character-face ((t (:foreground "white"))))
- '(ivy-current-match ((t (:extend t :background "#777" :foreground "white"))))
- '(magit-diff-added ((t (:extend t :foreground "#22aa22"))))
- '(magit-diff-their-highlight ((t (:inherit magit-diff-added-highlight))))
- '(rainbow-delimiters-depth-1-face ((t (:inherit rainbow-delimiters-base-face))))
- '(rainbow-delimiters-depth-2-face ((t (:inherit rainbow-delimiters-base-face :weight bold))))
- '(rainbow-delimiters-depth-3-face ((t (:inherit rainbow-delimiters-base-face)))))
-
-(setq custom--inhibit-theme-enable nil)
+ '(dired-directory ((t (:box (:line-width (2 . 2) :color "grey75" :style released-button))))))
 
 (require 'package)
 (add-to-list 'package-archives

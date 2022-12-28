@@ -7,7 +7,8 @@
 
 (use-package yasnippet
   :ensure t
-  :hook (after-init . (lambda () (yas-global-mode 1)))
+  :defer t
+  :hook (prog-mode . (lambda () (yas-global-mode 1)))
   :custom (yas-wrap-around-region t))
 
 (use-package comment-dwim-2
@@ -20,6 +21,7 @@
 
 (use-package company
   :ensure t
+  :defer t
   :bind
   (("C-f" . company-complete-common))
   :custom
@@ -29,6 +31,9 @@
 
 (use-package smerge-mode
   :ensure t
+  :defer t
+  :custom
+  (smerge-command-prefix (kbd "M-m"))
   :bind (:map smerge-mode-map
               ("M-<down>" . smerge-keep-lower)
               ("M-<up>" . smerge-keep-upper)
@@ -36,10 +41,12 @@
 
 (use-package company-try-hard
   :ensure t
+  :defer t
   :bind
   (("C-S-f" . company-try-hard)))
 
 (use-package ansi-color
+  :defer t
   :ensure t)
 
 (use-package aggressive-indent
@@ -52,15 +59,18 @@
 
 (use-package git-grep
   :ensure t
+  :defer t
   :commands (git-grep git-grep-repo)
   :bind (("C-c g g" . git-grep)
          ("C-c g r" . git-grep-repo)))
 
 (use-package vmd-mode
+  :defer t
   :ensure t)
 
 (use-package company-tabnine
   :ensure t
+  :defer t
   :hook
   (org-mode
    . (lambda ()
@@ -73,15 +83,18 @@
   (company-tabnine-no-continue nil))
 
 (use-package coverlay
-  :ensure t)
+  :ensure t
+  :defer t)
 
 
 (use-package flycheck
   :ensure t
+  :defer t
   :hook (after-init . global-flycheck-mode))
 
 (use-package flyspell
   :ensure t
+  :defer t
   :hook ((markdown-mode text-mode LaTeX-mode) . (lambda () (flyspell-mode 1)))
   :init
   (progn
@@ -109,7 +122,6 @@
 (use-package company-quickhelp
   :ensure t
   :defer t
-  :custom (company-quickhelp-mode 1)
   :hook global-company-mode)
 
 (use-package tramp
@@ -117,6 +129,7 @@
 
 (use-package smartparens
   :ensure t
+  :defer t
   :diminish smartparens-mode
   :init (smartparens-global-mode)
   :bind
@@ -162,21 +175,34 @@
 
 (use-package company-quickhelp
   :ensure t
+  :defer t
   :hook global-company-mode)
 
 (use-package magit
   :ensure t
-  :bind ("C-x g" . magit-status))
-
+  :defer t
+  :bind ("C-x g" . magit-status)
+  :custom
+  (magit-section-visibility-indicator '("…" . t))
+  :custom-face
+  (magit-diff-added ((t (:extend t :foreground "#22aa22"))))
+  (magit-diff-their-highlight ((t (:inherit magit-diff-added-highlight)))))
 
 (use-package magit-todos
   :ensure t
+  :defer t
   :hook (magit-mode . magit-todos-mode))
 
 (use-package org
   :ensure t
   :hook (org-mode . toggle-text-mode-auto-fill)
-  :chords ((".." . 'full-stop)))
+  :chords ((".." . 'full-stop))
+  :custom
+  (org-edit-src-auto-save-idle-delay 3)
+  (org-edit-src-turn-on-auto-save t)
+  (org-export-backends '(ascii html icalendar latex man md odt org texinfo))
+  (org-export-creator-string "Aleksandr Petrosyan")
+  (org-export-in-background t))
 
 
 
@@ -196,6 +222,7 @@
 
 (use-package multiple-cursors
   :ensure t
+  :defer t
   :bind
   ("<C-m>" . mc/mark-more-like-this-extended))
 

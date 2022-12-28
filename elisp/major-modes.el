@@ -64,6 +64,7 @@
   (:map rustic-mode-map
         ("M-j" . lsp-ui-imenu)
         ("M-?" . lsp-find-references)
+        ("M-q" . fill-paragraph)
         ("C-c C-c l" . flycheck-list-errors)
         ("C-r" . lsp-execute-code-action)
         ("C-c C-c r" . lsp-rename)
@@ -73,7 +74,7 @@
         ("C-c C-c C-l" . rustic-cargo-lints)
         ("C-c C-c C-h" . lsp-rust-analyzer-inlay-hints-mode))
   :custom
-  (rustic-format-on-save t)
+  (rustic-format-on-save nil)
   (rustic-lints-arguments "clippy --workspace --benches --tests --all-features")
   (rustic-default-test-arguments "--workspace")
   (rustic-cargo-check-arguments "--workspace --benches --tests --examples")
