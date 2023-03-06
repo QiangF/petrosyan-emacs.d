@@ -4,8 +4,15 @@
 ;;; Major-mode specific bindings
 
 ;;; Code:
-(if first-run (alert "Installing language-specific packages"))
+(when first-run (alert "Installing language-specific packages"))
 
+(use-package eldoc
+  :ensure t
+  :custom
+  (eldoc-documentation-strategy 'eldoc-documentation-compose-eagerly)
+  (eldoc-echo-area-prefer-doc-buffer t)
+  (eldoc-idle-delay 0.2)
+  (eldoc-minor-mode-string nil))
 
 (use-package lsp-mode
   :ensure t
@@ -15,8 +22,6 @@
 (use-package lsp-ui
   :ensure t
   :hook (lsp . lsp-ui-mode))
-
-(setq read-process-output-max (* 1024 1024))
 
 (use-package org
   :ensure t
@@ -120,11 +125,11 @@
 ;;   :hook ((rustic-mode . tree-sitter-hl-mode)))
 
 
-(defun my-query-when-save ()
-  "Set `buffer-save-without-query' to nil for this buffer."
-  (setq buffer-save-without-query nil))
+;; (defun my-query-when-save ()
+;;   "Set `buffer-save-without-query' to nil for this buffer."
+;;   (setq buffer-save-without-query nil))
 
-(add-hook 'rustic-mode-hook #'my-query-when-save)
+;; (add-hook 'rustic-mode-hook #'my-query-when-save)
 
 (use-package cargo-mode                 ;TODO sane bindings
   :ensure t

@@ -68,8 +68,7 @@
 
 (use-package ivy
   :ensure t
-  :custom
-  (ivy-mode t)
+  :custom (ivy-mode t)
   :custom-face
   (ivy-current-match ((t (:extend t :background "#777" :foreground "white"))))
   :bind
@@ -172,8 +171,7 @@
      (if (eql (cond ((numberp alpha) alpha)
                     ((numberp (cdr alpha)) (cdr alpha))
                     ;; Also handle undocumented (<active> <inactive>) form.
-                    ((numberp (cadr alpha)) (cadr alpha)))
-              100)
+                    ((numberp (cadr alpha)) (cadr alpha))) 100)
          '(85 . 50)
        '(100 . 100)))))
 

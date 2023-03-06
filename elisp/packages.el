@@ -96,6 +96,8 @@
   :ensure t
   :defer t
   :hook ((markdown-mode text-mode LaTeX-mode) . flyspell-mode)
+  :custom
+  (flyspell-issue-message-flag nil)
   :init
   (setq-default ispell-program-name "aspell")
   (setq-default ispell-dictionary "english")
@@ -192,16 +194,21 @@
   :defer t
   :hook (magit-mode . magit-todos-mode))
 
-(use-package org
+(use-package abridge-diff
   :ensure t
-  :hook (org-mode . toggle-text-mode-auto-fill)
-  :chords ((".." . 'full-stop))
-  :custom
-  (org-edit-src-auto-save-idle-delay 3)
-  (org-edit-src-turn-on-auto-save t)
-  (org-export-backends '(ascii html icalendar latex man md odt org texinfo))
-  (org-export-creator-string "Aleksandr Petrosyan")
-  (org-export-in-background t))
+  :hook
+  (magit-mode . abridge-diff-mode))
+
+  (use-package org
+    :ensure t
+    :hook (org-mode . toggle-text-mode-auto-fill)
+    :chords ((".." . 'full-stop))
+    :custom
+    (org-edit-src-auto-save-idle-delay 3)
+    (org-edit-src-turn-on-auto-save t)
+    (org-export-backends '(ascii html icalendar latex man md odt org texinfo))
+    (org-export-creator-string "Aleksandr Petrosyan")
+    (org-export-in-background t))
 
 
 
