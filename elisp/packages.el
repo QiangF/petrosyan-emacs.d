@@ -3,12 +3,12 @@
 ;;; General purpose packages.
 
 ;;; Code:
-(if first-run (alert "Installing advanced packages"))
+(when first-run (alert "Installing advanced packages"))
 
 (use-package yasnippet
   :ensure t
   :defer t
-  :hook (prog-mode . (lambda () (yas-global-mode 1)))
+  :hook (prog-mode . yas-global-mode)
   :custom (yas-wrap-around-region t))
 
 (use-package comment-dwim-2
@@ -95,12 +95,11 @@
 (use-package flyspell
   :ensure t
   :defer t
-  :hook ((markdown-mode text-mode LaTeX-mode) . (lambda () (flyspell-mode 1)))
+  :hook ((markdown-mode text-mode LaTeX-mode) . flyspell-mode)
   :init
-  (progn
-    (setq-default ispell-program-name "aspell")
-    (setq-default ispell-dictionary "english")
-    (setq-default flyspell-issue-message-flag nil)))
+  (setq-default ispell-program-name "aspell")
+  (setq-default ispell-dictionary "english")
+  (setq-default flyspell-issue-message-flag nil))
 
 (add-hook 'prog-mode-hook 'flyspell-prog-mode)
 

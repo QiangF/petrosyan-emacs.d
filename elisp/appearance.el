@@ -4,12 +4,12 @@
 ;; None
 
 ;;; Code:
-(if first-run (alert "Installing appearance-enhancing packages"))
+(when first-run (alert "Installing appearance-enhancing packages"))
 
 (use-package all-the-icons
   :ensure t)
 
-(if first-run (all-the-icons-install-fonts t))
+(when first-run (all-the-icons-install-fonts t))
 
 (use-package paradox
   :ensure t
@@ -38,7 +38,7 @@
   :hook (prog-mode . highlight-indent-guides-mode)
   :custom
   (highlight-indent-guides-method 'bitmap)
-  (highlight-indent-guides-responsive 'top)
+  (highlight-indent-guides-responsive 'stack)
   :custom-face
   (highlight-indent-guides-character-face ((t (:foreground "light gray"))))
   (highlight-indent-guides-stack-character-face ((t (:foreground "white"))))
@@ -87,9 +87,8 @@
   :custom
   (global-tree-sitter-mode t))
 
-(use-package beacon
-  :ensure t
-  :hook (after-init . beacon-mode))
+(use-package tree-sitter-langs
+  :ensure t)
 
 (use-package swiper
   :ensure t)
@@ -97,11 +96,6 @@
 (use-package counsel
   :ensure t
   :bind ("C-x C-f" . counsel-find-file))
-
-(use-package hideshow
-  :ensure t
-  :bind (("M-S-<f1>" . hs-hide-all)
-         ("S-<f1>" . hs-show-all)))
 
 (use-package zoom
   :ensure t
@@ -138,7 +132,8 @@
 (defun ansi-colourise ()
   "Apply ANSI colour escape sequences.  Useful for Iroha logs."
   (interactive)
-  (ansi-color-apply-on-region (point-min) (point-max)))
+  (when (fboundp 'ansi-color-apply-on-region)
+    (ansi-color-apply-on-region (point-min) (point-max))))
 
 (setq prettify-symbols-alist
       '(("lambda" . ?λ)
@@ -151,8 +146,8 @@
         ("<=" . ?≤)
         (">=" . ?≥)))
 
-(add-hook 'prog-mode-hook (lambda () (prettify-symbols-mode 1)))
-(add-hook 'org-mode-hook (lambda () (prettify-symbols-mode 1)))
+(add-hook 'prog-mode-hook 'prettify-symbols-mode)
+(add-hook 'org-mode-hook 'prettify-symbols-mode)
 
 (use-package eshell-git-prompt
   :ensure t
@@ -168,9 +163,6 @@
   ;; Enable in all Eshell buffers.
   (eshell-syntax-highlighting-global-mode +1))
 
-(use-package visual-fill-column
-  :ensure t)
-
 (defun toggle-transparency ()
   "Toggle transparency on main Emacs frame."
   (interactive)
@@ -182,10 +174,9 @@
                     ;; Also handle undocumented (<active> <inactive>) form.
                     ((numberp (cadr alpha)) (cadr alpha)))
               100)
-         '(85 . 50) '(100 . 100)))))
+         '(85 . 50)
+       '(100 . 100)))))
 
-(global-set-key (kbd "C-c t") 'toggle-transparency)
-(toggle-transparency)
 
 (use-package org-superstar
   :ensure t

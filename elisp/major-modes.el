@@ -37,7 +37,7 @@
 
 (use-package dap-mode
   :ensure t
-  :hook (dap-stopped . (lambda (arg) (call-interactively #'dap-hydra)))
+  ;; :hook (dap-stopped . (lambda (arg) (call-interactively #'dap-hydra)))
   :config
   (dap-ui-mode)
   (dap-ui-controls-mode)
@@ -62,10 +62,19 @@
     (save-excursion
       (forward-line -1)
       (re-search-forward "^//!" (+ 3 (line-end-position)) t)))
-
-  
+  (key-chord-define rust-mode-map ".i" (lambda () (interactive) (insert ".into()")))
+  (key-chord-define rust-mode-map ".c" (lambda () (interactive) (insert ".clone()")))
+  (key-chord-define rust-mode-map ".t" (lambda () (interactive) (insert ".to_owned()")))
+  (key-chord-define rust-mode-map ".m" (lambda () (interactive) (insert ".map()")))
+  (key-chord-define rust-mode-map ".e" (lambda () (interactive) (insert ".expect(\"Valid\")")))
   :custom
-  (lsp-rust-analyzer-macro-expansion-method 'rustic-analyzer-macro-expand))
+  (lsp-rust-analyzer-macro-expansion-method 'rustic-analyzer-macro-expand)
+  :hook
+  (rust-mode . eglot-ensure)
+  :bind (:map rust-mode-map
+              ("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
+              ("C-c C-c r" . eglot-rename)
+              ("C-r" . eglot-code-actions)))
 
 (use-package projectile
   :ensure t
@@ -78,36 +87,37 @@
          (typescript-mode . tide-hl-identifier-mode)
          (before-save . tide-format-before-save)))
 
-(use-package rustic
-  :ensure t
-  :config
-  (key-chord-define rustic-mode-map ".i" (lambda () (interactive) (insert ".into()")))
-  (key-chord-define rustic-mode-map ".c" (lambda () (interactive) (insert ".clone()")))
-  (key-chord-define rustic-mode-map ".t" (lambda () (interactive) (insert ".to_owned()")))
-  (key-chord-define rustic-mode-map ".m" (lambda () (interactive) (insert ".map()")))
-  (key-chord-define rustic-mode-map ".e" (lambda () (interactive) (insert ".expect(\"Valid\")")))
-  :bind
-  (:map rustic-mode-map
-        ("M-j" . lsp-ui-imenu)
-        ("M-?" . lsp-find-references)
-        ("M-q" . fill-paragraph)
-        ("C-c C-c l" . flycheck-list-errors)
-        ("C-r" . lsp-execute-code-action)
-        ("C-c C-c r" . lsp-rename)
-        ("C-c C-c q" . lsp-workspace-restart)
-        ("C-c C-c Q" . lsp-workspace-shutdown)
-        ("C-c C-c s" . lsp-rust-analyzer-status)
-        ("C-c C-c C-l" . rustic-cargo-lints)
-        ("C-c C-c C-h" . lsp-rust-analyzer-inlay-hints-mode))
-  :custom
-  (rustic-format-on-save nil)
-  (rustic-lints-arguments "clippy --workspace --benches --tests --all-features")
-  (rustic-default-test-arguments "--workspace")
-  (rustic-cargo-check-arguments "--workspace --benches --tests --examples")
-  (rustic-list-project-buffers-function 'rustic-project-buffer-list)
-  (rustic-ansi-faces
-   ["black" "red3" "red3" "yellow3" "blue2" "magenta3" "cyan3" "white"])
-  :hook ((rustic-mode . tree-sitter-hl-mode)))
+
+;; (use-package rustic
+;;   :ensure t
+;;   :config
+;;   (key-chord-define rustic-mode-map ".i" (lambda () (interactive) (insert ".into()")))
+;;   (key-chord-define rustic-mode-map ".c" (lambda () (interactive) (insert ".clone()")))
+;;   (key-chord-define rustic-mode-map ".t" (lambda () (interactive) (insert ".to_owned()")))
+;;   (key-chord-define rustic-mode-map ".m" (lambda () (interactive) (insert ".map()")))
+;;   (key-chord-define rustic-mode-map ".e" (lambda () (interactive) (insert ".expect(\"Valid\")")))
+;;   :bind
+;;   (:map rustic-mode-map
+;;         ("M-j" . lsp-ui-imenu)
+;;         ("M-?" . lsp-find-references)
+;;         ("M-q" . fill-paragraph)
+;;         ("C-c C-c l" . flycheck-list-errors)
+;;         ("C-r" . lsp-execute-code-action)
+;;         ("C-c C-c r" . lsp-rename)
+;;         ("C-c C-c q" . lsp-workspace-restart)
+;;         ("C-c C-c Q" . lsp-workspace-shutdown)
+;;         ("C-c C-c s" . lsp-rust-analyzer-status)
+;;         ("C-c C-c C-l" . rustic-cargo-lints)
+;;         ("C-c C-c C-h" . lsp-rust-analyzer-inlay-hints-mode))
+;;   :custom
+;;   (rustic-format-on-save nil)
+;;   (rustic-lints-arguments "clippy --workspace --benches --tests --all-features")
+;;   (rustic-default-test-arguments "--workspace")
+;;   (rustic-cargo-check-arguments "--workspace --benches --tests --examples")
+;;   (rustic-list-project-buffers-function 'rustic-project-buffer-list)
+;;   (rustic-ansi-faces
+;;    ["black" "red3" "red3" "yellow3" "blue2" "magenta3" "cyan3" "white"])
+;;   :hook ((rustic-mode . tree-sitter-hl-mode)))
 
 
 (defun my-query-when-save ()

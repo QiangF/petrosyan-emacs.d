@@ -10,25 +10,6 @@
   (move-end-of-line 1)
   (insert ";"))
 
-(defun bsd-style-braces (beg end)
-  "Insert a BSD-style brace at function body.  BEG END."
-  (interactive "r")
-  (let ((x nil))
-    (when mark-active
-      (progn
-        (kill-region beg end)
-        (setq x 1)))
-    (progn
-      (move-end-of-line 1)
-      (c-indent-line-or-region nil nil)
-      (insert "{")
-      (newline nil 1)
-      (newline nil 1)
-      (insert "}")
-      (c-indent-line-or-region nil nil)
-      (forward-line -1)
-      (c-indent-line-or-region nil nil))))
-
 (defun delete-whole-line ()
   "Delete the entire line without putting it in the `kill-ring`."
   (interactive)
@@ -85,12 +66,12 @@
   (interactive)
   (eq (line-beginning-position) 1))
 
-(if (eq system-type 'darwin)
-    (progn
-      (customize-set-value 'mac-command-modifier 'super)
-      (customize-set-value 'mac-option-modifier 'meta)
-      (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
-      (add-to-list 'default-frame-alist '(ns-appearance . dark))))
+(when (eq system-type 'darwin)
+  (progn
+    (customize-set-value 'mac-command-modifier 'super)
+    (customize-set-value 'mac-option-modifier 'meta)
+    (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
+    (add-to-list 'default-frame-alist '(ns-appearance . dark))))
 
 
 (defun nav-back ()
