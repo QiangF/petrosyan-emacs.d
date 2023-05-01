@@ -33,6 +33,19 @@
   :ensure t
   :hook ((prog-mode . fancy-compilation-mode)))
 
+(use-package olivetti
+  :ensure t)
+
+(use-package scopeline
+  :ensure t
+  :after tree-sitter
+  :config (add-hook 'tree-sitter-mode-hook #'scopeline-mode))
+
+(use-package org-modern
+  :ensure t
+  :hook
+  (org-mode . org-modern-mode))
+
 (use-package highlight-indent-guides
   :ensure t
   :hook (prog-mode . highlight-indent-guides-mode)
@@ -68,6 +81,8 @@
 
 (use-package ivy
   :ensure t
+  :config
+  (setq ivy-initial-inputs-alist nil)
   :custom (ivy-mode t)
   :custom-face
   (ivy-current-match ((t (:extend t :background "#777" :foreground "white"))))
@@ -83,10 +98,15 @@
 
 (use-package tree-sitter
   :ensure t
+  :hook
+  (tree-sitter-after-on . tree-sitter-hl-mode)
   :custom
   (global-tree-sitter-mode t))
 
 (use-package tree-sitter-langs
+  :ensure t)
+
+(use-package tree-sitter-ispell
   :ensure t)
 
 (use-package swiper
