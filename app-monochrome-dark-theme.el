@@ -55,7 +55,6 @@
  '(ivy-prompt-match ((t (:inherit (ivy-current-match)))))
  '(minibuffer-prompt ((t (:foreground "#4c9c9c" :weight bold))))
  '(ivy-grep-line-number ((t (:inherit (compilation-line-number)))))
- '(hl-fill-column-face ((t (:background "black"))))
  '(sp-show-pair-match-content-face ((t nil)))
  '(show-paren-match ((t (:background "red4"))))
  '(show-paren-mismatch ((t (:inherit show-paren-match :inverse-video t))))
