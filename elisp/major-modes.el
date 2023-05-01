@@ -14,14 +14,6 @@
   (eldoc-idle-delay 0.2)
   (eldoc-minor-mode-string nil))
 
-(use-package lsp-mode
-  :ensure t
-  :custom
-  (lsp-keymap-prefix "C-c C-l"))
-
-(use-package lsp-ui
-  :ensure t
-  :hook (lsp . lsp-ui-mode))
 
 (use-package org
   :ensure t
@@ -89,7 +81,7 @@
         ("C-<return>" . eglot-code-actions)
         ("M-<return>" . my:rust:doc)
         ("C-c i f" . my:rust:fn)
-        ("C-c p" . my:rust:pub)
+        ("C-c p" . my:rust:pub))
   )
 
 (use-package rust-ts-mode
@@ -116,38 +108,6 @@
   :hook ((typescript-mode . tide-setup)
          (typescript-mode . tide-hl-identifier-mode)
          (before-save . tide-format-before-save)))
-
-
-;; (use-package rustic
-;;   :ensure t
-;;   :config
-;;   (key-chord-define rustic-mode-map ".i" (lambda () (interactive) (insert ".into()")))
-;;   (key-chord-define rustic-mode-map ".c" (lambda () (interactive) (insert ".clone()")))
-;;   (key-chord-define rustic-mode-map ".t" (lambda () (interactive) (insert ".to_owned()")))
-;;   (key-chord-define rustic-mode-map ".m" (lambda () (interactive) (insert ".map()")))
-;;   (key-chord-define rustic-mode-map ".e" (lambda () (interactive) (insert ".expect(\"Valid\")")))
-;;   :bind
-;;   (:map rustic-mode-map
-;;         ("M-j" . lsp-ui-imenu)
-;;         ("M-?" . lsp-find-references)
-;;         ("M-q" . fill-paragraph)
-;;         ("C-c C-c l" . flycheck-list-errors)
-;;         ("C-r" . lsp-execute-code-action)
-;;         ("C-c C-c r" . lsp-rename)
-;;         ("C-c C-c q" . lsp-workspace-restart)
-;;         ("C-c C-c Q" . lsp-workspace-shutdown)
-;;         ("C-c C-c s" . lsp-rust-analyzer-status)
-;;         ("C-c C-c C-l" . rustic-cargo-lints)
-;;         ("C-c C-c C-h" . lsp-rust-analyzer-inlay-hints-mode))
-;;   :custom
-;;   (rustic-format-on-save nil)
-;;   (rustic-lints-arguments "clippy --workspace --benches --tests --all-features")
-;;   (rustic-default-test-arguments "--workspace")
-;;   (rustic-cargo-check-arguments "--workspace --benches --tests --examples")
-;;   (rustic-list-project-buffers-function 'rustic-project-buffer-list)
-;;   (rustic-ansi-faces
-;;    ["black" "red3" "red3" "yellow3" "blue2" "magenta3" "cyan3" "white"])
-;;   :hook ((rustic-mode . tree-sitter-hl-mode)))
 
 
 ;; (defun my-query-when-save ()
@@ -277,17 +237,6 @@
 
 (use-package nix-mode
   :ensure t)
-
-
-(use-package lsp-ui
-  :ensure t
-  :hook (lsp . lsp-ui-mode)
-  :custom
-  (lsp-ui-doc-show-with-cursor nil))
-
-;; (use-package helm-lsp
-  ;; :ensure t
-  ;; :commands helm-lsp-workspace-symbol)
 
 (provide 'language-servers)
 
