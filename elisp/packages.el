@@ -29,6 +29,9 @@
               ("M-<up>" . smerge-keep-upper)
               ("C-c C-c" . smerge-keep-current)))
 
+(use-package apheleia
+  :ensure t)
+
 (use-package company-try-hard
   :ensure t
   :defer t
