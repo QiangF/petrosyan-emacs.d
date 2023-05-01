@@ -124,6 +124,72 @@ Delete region without killing."
     (if (my:at-indentation) (delete-indentation)
       (if (bolp) (join-line) (my:backward-delete-char)))))
 
+(defun my:rust:impl ()
+  "Add impl block in Rust code."
+  (interactive)
+  (let
+      ((name-of-struct (treesit-node-text
+                        (treesit-node-child-by-field-name
+                         (treesit-node-inside-p (treesit-node-at (point)) "struct_item") "name") t)))
+    (cond
+     (name-of-struct
+      (treesit-end-of-defun 1)
+      (newline)
+      (insert "impl ")
+      (insert name-of-struct))
+     ((and (or (bolp) (my:at-indentation))
+           (not (treesit-node-inside-p (treesit-node-at (point)) "function_item")))
+      (insert "impl ") (company-complete))
+     (t (self-insert-command 1)))))
+
+(defun my:rust:previous-line-docstring-p ()
+  "Non-nil if previous line is a rust //! doc-string."
+  (interactive)
+  (save-excursion
+    (forward-line -1)
+    (re-search-forward "^//!" (+ 3 (line-end-position)) t)))
+
+;; TODO: replace self-insert-command with this-command-keys
+
+(defun treesit-node-inside-p (node type)
+  "Recurse up the tree of nodes to quickly check if a NODE is of TYPE."
+  (cond ((null node) nil)
+        ((string= type (treesit-node-type node)) node)
+        (node (treesit-node-inside-p (treesit-node-parent node) type))))
+
+
+(defun my:rust:doc ()
+  "Add a doc-comment."
+  (interactive)
+  (progn
+    (insert "\n//")
+    (insert (if (or (my:rust:previous-line-docstring-p) (is-top-line)) "! " "/ "))))
+
+(defun my:rust:fn ()
+  "Add fn item."
+  (interactive)
+  (when (or (bolp) (my:at-indentation))
+    (insert "fn ")
+    (save-excursion
+      (insert "function() {\ntodo!()\n}"))))
+
+(defun my:rust:mod ()
+  "Add `mod` item."
+  (interactive)
+  (if (or (bolp) (my:at-indentation)) (insert "mod ") (self-insert-command 1)))
+
+(defun my:rust:pub ()
+  "Cycle through visibility modifiers for Rust items."
+  (interactive)
+  (save-excursion
+    (back-to-indentation)
+    (if (looking-at "pub(crate) ")
+        (progn (replace-match "") (indent-for-tab-command))
+      (if (looking-at "pub")
+          (progn (forward-word) (insert "(crate)"))
+        (insert "pub ")))))
+
+
 (defun select-and-yank-dwim ()
   "Select and yank smartly."
   (interactive)
