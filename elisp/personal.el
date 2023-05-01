@@ -230,9 +230,5 @@ Delete region without killing."
 (use-package eldoc
   :ensure t)
 
-(use-package hl-fill-column
-  :ensure t
-  :hook (prog-mode . hl-fill-column-mode))
-
 (provide 'personal)
 ;;; personal.el ends here
