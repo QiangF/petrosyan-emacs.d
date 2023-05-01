@@ -172,6 +172,10 @@
   :defer t
   :hook global-company-mode)
 
+(use-package magit-popup
+  :ensure t
+  :demand t)
+
 (use-package magit
   :ensure t
   :defer t
