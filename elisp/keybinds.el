@@ -53,7 +53,7 @@
 (global-set-key (kbd "C-x r") 'revert-buffer)
 (global-set-key (kbd "C-x C-r") 'auto-revert-mode)
 (global-set-key (kbd "C-x C-l") 'lsp)
-
+(global-set-key (kbd "<f5>") 'compile)
 (global-set-key (kbd "C-a") 'nav-back)
 (global-set-key (kbd "C-e") 'nav-forward)
 (global-set-key (kbd "<f2>") 'counsel-M-x)
