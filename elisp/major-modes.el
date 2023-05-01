@@ -58,28 +58,53 @@
          :target nil
          :cwd nil)))
 
+(use-package eglot
+  :ensure t)
+
+;; (use-package eglot-x
+;;   :ensure t
+;;   :config
+;;   (with-eval-after-load 'eglot (require 'eglot-x)))
+
+(use-package flycheck-eglot
+  :ensure t
+  :after (flycheck eglot)
+  :config
+  (global-flycheck-eglot-mode 1))
+
 (use-package rust-mode
   :ensure t
-  :config
-  (defun previous-line-is-rust-docstring ()
-    "Non-nil if previous line is a rust //! doc-string."
-    (interactive)
-    (save-excursion
-      (forward-line -1)
-      (re-search-forward "^//!" (+ 3 (line-end-position)) t)))
-  (key-chord-define rust-mode-map ".i" (lambda () (interactive) (insert ".into()")))
-  (key-chord-define rust-mode-map ".c" (lambda () (interactive) (insert ".clone()")))
-  (key-chord-define rust-mode-map ".t" (lambda () (interactive) (insert ".to_owned()")))
-  (key-chord-define rust-mode-map ".m" (lambda () (interactive) (insert ".map()")))
-  (key-chord-define rust-mode-map ".e" (lambda () (interactive) (insert ".expect(\"Valid\")")))
+  :chords
+  (:map rust-mode-map
+        ("TT" . (lambda () (interactive) (insert "todo!()")))
+        ("#d" . (lambda () (interactive) (insert "#[derive("))))
   :custom
   (lsp-rust-analyzer-macro-expansion-method 'rustic-analyzer-macro-expand)
   :hook
   (rust-mode . eglot-ensure)
-  :bind (:map rust-mode-map
-              ("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
-              ("C-c C-c r" . eglot-rename)
-              ("C-r" . eglot-code-actions)))
+  :bind
+  (:map rust-mode-map
+        ("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
+        ("C-c C-c r" . eglot-rename)
+        ("C-<return>" . eglot-code-actions)
+        ("M-<return>" . my:rust:doc)
+        ("C-c i f" . my:rust:fn)
+        ("C-c p" . my:rust:pub)
+  )
+
+(use-package rust-ts-mode
+  :chords
+  :bind
+  (:map rust-ts-mode-map
+        ("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
+        ("C-S-<down-mouse-1>" . xref-find-definitions-other-window)
+        ("M-<down-mouse-1>" . xref-find-references)
+        ("C-c C-c r" . eglot-rename)
+        ("C-<return>" . eglot-code-actions))
+  :hook
+  (rust-ts-mode . eglot-ensure))
+
+
 
 (use-package projectile
   :ensure t
