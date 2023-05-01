@@ -5,19 +5,9 @@
 ;;; Code:
 (when first-run (alert "Installing advanced packages"))
 
-(use-package yasnippet
-  :ensure t
-  :defer t
-  :hook (prog-mode . yas-global-mode)
-  :custom (yas-wrap-around-region t))
-
 (use-package comment-dwim-2
   :ensure t
   :chords (("//" . comment-dwim-2)))
-
-(use-package yasnippet-snippets
-  :defer t
-  :ensure t)
 
 (use-package company
   :ensure t
