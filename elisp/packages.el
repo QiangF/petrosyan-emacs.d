@@ -5,10 +5,6 @@
 ;;; Code:
 (when first-run (alert "Installing advanced packages"))
 
-(use-package comment-dwim-2
-  :ensure t
-  :chords (("//" . comment-dwim-2)))
-
 (use-package company
   :ensure t
   :defer t
