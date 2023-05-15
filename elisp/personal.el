@@ -163,20 +163,28 @@ Delete region without killing."
   (interactive)
   (progn
     (insert "\n//")
-    (insert (if (or (my:rust:previous-line-docstring-p) (is-top-line)) "! " "/ "))))
+    (insert (if (or (my:rust:previous-line-docstring-p) (is-top-line)) "! " "/ "))
+    (indent-for-tab-command)))
 
 (defun my:rust:fn ()
   "Add fn item."
   (interactive)
   (when (or (bolp) (my:at-indentation))
     (insert "fn ")
+    (indent-for-tab-command)
+    (insert "function() {\n")
+    (indent-for-tab-command)
     (save-excursion
-      (insert "function() {\ntodo!()\n}"))))
+      (insert "todo!()\n")
+      (indent-for-tab-command)
+      (insert "}")
+      (indent-for-tab-command))))
 
-(defun my:rust:mod ()
-  "Add `mod` item."
+(defun my:rust:ok ()
+  "Add Ok at the end of the function call."
   (interactive)
-  (if (or (bolp) (my:at-indentation)) (insert "mod ") (self-insert-command 1)))
+  (back-to-indentation)
+  (unless (looking-at "Ok") (insert "Ok((") (save-excursion (insert "))"))))
 
 (defun my:rust:pub ()
   "Cycle through visibility modifiers for Rust items."

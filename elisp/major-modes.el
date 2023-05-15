@@ -69,7 +69,8 @@
   :chords
   (:map rust-mode-map
         ("TT" . (lambda () (interactive) (insert "todo!()")))
-        ("#d" . (lambda () (interactive) (insert "#[derive("))))
+        ("#d" . (lambda () (interactive) (insert "#[derive(")))
+        ("ok" . my:rust:ok))
   :custom
   (lsp-rust-analyzer-macro-expansion-method 'rustic-analyzer-macro-expand)
   :hook
@@ -81,8 +82,7 @@
         ("C-<return>" . eglot-code-actions)
         ("M-<return>" . my:rust:doc)
         ("C-c i f" . my:rust:fn)
-        ("C-c p" . my:rust:pub))
-  )
+        ("C-c p" . my:rust:pub)))
 
 (use-package rust-ts-mode
   :chords

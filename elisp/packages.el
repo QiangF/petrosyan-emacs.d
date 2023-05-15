@@ -14,6 +14,8 @@
   :defer t
   :bind
   (("C-f" . company-complete-common))
+  :hook
+  (prog-mode . company-mode)
   :custom
   (company-idle-delay 60 "Not a huge fan of it interrupting my work")
   (company-insertion-triggers nil "Not a huge fan of it holding TAB hostage either")
@@ -24,13 +26,16 @@
   :defer t
   :custom
   (smerge-command-prefix (kbd "M-m"))
-  :bind (:map smerge-mode-map
-              ("M-<down>" . smerge-keep-lower)
-              ("M-<up>" . smerge-keep-upper)
-              ("C-c C-c" . smerge-keep-current)))
+  :bind
+  (:map smerge-mode-map
+        ("M-<down>" . smerge-keep-lower)
+        ("M-<up>" . smerge-keep-upper)
+        ("C-c C-c" . smerge-keep-current)))
 
 (use-package apheleia
-  :ensure t)
+  :ensure t
+  :hook
+  (prog-mode . apheleia-mode))
 
 (use-package company-try-hard
   :ensure t
