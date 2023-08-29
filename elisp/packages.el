@@ -9,7 +9,7 @@
   :ensure t
   :defer t
   :bind
-  (("C-f" . company-complete-common))
+  (("C-f" . consult-company))
   :hook
   (prog-mode . company-mode)
   :custom
@@ -32,6 +32,23 @@
   :ensure t
   :hook
   (prog-mode . apheleia-mode))
+
+(use-package crdt
+  :ensure t
+  :config
+  (setq crdt-use-tuntox 'confirm))
+
+(use-package org-tree-slide
+  :ensure t
+  :config
+  (defun org-toggle-emphasis ()
+    "Toggle hiding/showing of org emphasize markers."
+    (interactive)
+    (if org-hide-emphasis-markers
+        (set-variable 'org-hide-emphasis-markers nil)
+      (set-variable 'org-hide-emphasis-markers t)))
+  (define-key org-mode-map (kbd "C-c e") 'org-toggle-emphasis)
+  )
 
 (use-package company-try-hard
   :ensure t
@@ -109,10 +126,8 @@
   :ensure t
   :bind (("M-SPC" . dabbrev-expand)))
 
-(use-package expand-region
-  :ensure t
-  :custom
-  (expand-region-smart-cursor t))
+(use-package expreg
+  :ensure t)
 
 (use-package company-quickhelp
   :ensure t
@@ -219,7 +234,6 @@
 (use-package use-package-hydra
   :ensure t)
 
-
 (use-package elmacro
   :ensure t
   :init (elmacro-mode))
@@ -228,7 +242,14 @@
   :ensure t
   :defer t
   :bind
-  ("<C-m>" . mc/mark-more-like-this-extended))
+  ("<C-m>" . multicursor/body)
+  :hydra
+  (multicursor (:hint nil)
+               "
+_m_: mark-more-like-this-extended (use arrow keys)
+_a_: mark-all"
+               ("m" mc/mark-more-like-this-extended)
+               ("a" mc/mark-all-dwim)))
 
 (use-package drag-stuff
   :ensure t

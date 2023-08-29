@@ -32,6 +32,8 @@
         (insert " ")
         (forward-char 1)))))
 
+
+
 (use-package dap-mode
   :ensure t
   ;; :hook (dap-stopped . (lambda (arg) (call-interactively #'dap-hydra)))
@@ -70,6 +72,8 @@
   (:map rust-mode-map
         ("TT" . (lambda () (interactive) (insert "todo!()")))
         ("#d" . (lambda () (interactive) (insert "#[derive(")))
+        ("#m" . (lambda () (interactive) (insert "#[must_use]")))
+        ("#i" . (lambda () (interactive) (insert "#[inline]")))
         ("ok" . my:rust:ok))
   :custom
   (lsp-rust-analyzer-macro-expansion-method 'rustic-analyzer-macro-expand)
@@ -152,6 +156,13 @@
 (use-package dockerfile-mode
   :ensure t)
 
+(defun insert-math-env ()
+  "Insert the new and fancy \(\) pair."
+  (interactive)
+  (insert "\\(")
+  (save-excursion
+    (insert "\\)")))
+
 (use-package tex
   :ensure auctex
   :defer 10
@@ -174,11 +185,13 @@
                               (backward-delete-char 1)
                               (insert "\\)")))
       (progn (search-forward "$")
-       (backward-delete-char 1)
-       (insert "\\(")
-       (search-forward "$")
-       (backward-delete-char 1)
-       (insert "\\)"))))
+             (backward-delete-char 1)
+             (insert "\\(")
+             (search-forward "$")
+             (backward-delete-char 1)
+             (insert "\\)"))))
+
+  
 
   (setcar (cdr (assoc 'output-pdf TeX-view-program-selection)) "Okular")
   :hook (LaTeX-mode
@@ -188,7 +201,9 @@
                (setq TeX-electric-math t)
                (turn-on-reftex)))
          )
-  :bind ("s-u" . undollar)
+  :bind
+  ("s-u" . undollar)
+  ("$" . insert-math-env)
   :custom
   (TeX-source-correlate-mode t)
   (TeX-source-correlate-start-server t))
@@ -206,6 +221,7 @@
         ("(" . LaTeX-insert-left-brace)
         ("[" . LaTeX-insert-left-brace)
         ("{" . LaTeX-insert-left-brace)
+        ("$" . insert-math-env)
         ;; ("s-]" . org-ref-helm-insert-ref-link)
         ;; ("s-[" . org-ref-helm-insert-label-link)
         )

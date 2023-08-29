@@ -34,7 +34,9 @@
   :hook ((prog-mode . fancy-compilation-mode)))
 
 (use-package olivetti
-  :ensure t)
+  :ensure t
+  :bind
+  ("C-<f11>" . olivetti-mode))
 
 (use-package scopeline
   :ensure t
@@ -79,22 +81,42 @@
   (rainbow-delimiters-depth-2-face ((t (:inherit rainbow-delimiters-base-face :weight bold))))
   (rainbow-delimiters-depth-3-face ((t (:inherit rainbow-delimiters-base-face)))))
 
-(use-package ivy
+;; (use-package helm
+;;   :ensure t
+;;   :bind
+;;   ("C-x C-f" . helm-find-files)
+;;   ("<f2>" . helm-M-x)
+;;   ("M-x" . helm-M-x)
+;;   ("C-s" . helm-occur)
+;;   ("C-x b" . helm-buffers-list))
+
+(use-package consult
   :ensure t
-  :config
-  (setq ivy-initial-inputs-alist nil)
-  :custom (ivy-mode t)
-  :custom-face
-  (ivy-current-match ((t (:extend t :background "#777" :foreground "white"))))
   :bind
-  (:map ivy-minibuffer-map
-        ("C-SPC" . ivy-call)
-        ("M-SPC" . ivy-immediate-done)
-        ("C-<up>" . ivy-previous-history-element)
-        ("C-<down>" . ivy-next-history-element)
-        ("C-a" . ivy-backward-delete-char)
-        ("C-e" . ivy-alt-done)
-        ("C-w" . ivy-kill-ring-save)))
+  ("C-s" . consult-line)
+  ("<f1>" . consult-imenu))
+
+(use-package consult-company
+  :ensure t)
+
+(use-package vertico
+  :ensure t
+  :init (vertico-mode 1))
+
+(use-package marginalia
+  :ensure t
+  :bind (:map minibuffer-local-map
+              ("M-A" . marginalia-cycle))
+  :config
+  (marginalia-mode))
+
+
+(use-package vertico-posframe
+  :ensure t
+  :init (vertico-posframe-mode 1))
+
+(use-package all-the-icons-completion
+  :ensure t)
 
 (use-package tree-sitter
   :ensure t
@@ -109,12 +131,17 @@
 (use-package tree-sitter-ispell
   :ensure t)
 
-(use-package swiper
-  :ensure t)
-
-(use-package counsel
+(use-package orderless
   :ensure t
-  :bind ("C-x C-f" . counsel-find-file))
+  :custom
+  (completion-styles '(orderless basic))
+  (completion-category-overrides '((file (styles basic partial-completion))))
+  (orderless-matching-styles '(orderless-initialism orderless-literal)))
+
+(use-package flycheck-posframe
+  :ensure t
+  :after flycheck
+  :config (add-hook 'flycheck-mode-hook #'flycheck-posframe-mode))
 
 (use-package zoom
   :ensure t

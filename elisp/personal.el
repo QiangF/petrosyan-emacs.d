@@ -61,6 +61,19 @@
      (string-to-number (match-string 0))))))
 
 
+(defun insert-use-package ()
+  "Insert a basic use-package declaration."
+  (interactive)
+  (progn
+    (insert "(use-package ")
+    (save-excursion
+      (insert "\n  :ensure t)"))))
+
+(defun insert-gsk-kbd ()
+  "Insert a basic global set key declaration."
+  (interactive)
+  (insert "(global-set-key (kbd ) ')"))
+
 (defun is-top-line ()
   "Non-nil if at the top of the buffer."
   (interactive)
@@ -186,6 +199,12 @@ Delete region without killing."
   (back-to-indentation)
   (unless (looking-at "Ok") (insert "Ok((") (save-excursion (insert "))"))))
 
+(defun my:org-rust-src ()
+  "Add Rust source block."
+  (interactive)
+  (insert "#+BEGIN_SRC rust\n")
+  (save-excursion (insert "\n#+END_SRC")))
+
 (defun my:rust:pub ()
   "Cycle through visibility modifiers for Rust items."
   (interactive)
@@ -203,7 +222,7 @@ Delete region without killing."
   (interactive)
   (if (use-region-p) (kill-ring-save 0 0 t)
     (if (my:at-indentation) (mark-paragraph)
-      (er/expand-region 1))))
+      (expreg-expand))))
 
 ;; (add-hook 'before-save-hook 'whitespace-cleanup)
 (setq make-backup-files nil)

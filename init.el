@@ -31,7 +31,7 @@
    '(((:application eshell)
       eshell-connection-default-profile)
      ((:application tramp)
-      tramp-connection-local-default-system-profile tramp-connection-local-default-shell-profile)) t)
+      tramp-connection-local-default-system-profile tramp-connection-local-default-shell-profile)))
  '(connection-local-profile-alist
    '((eshell-connection-default-profile
       (eshell-path-env-list))
@@ -106,16 +106,18 @@
       (shell-command-switch . "-c"))
      (tramp-connection-local-default-system-profile
       (path-separator . ":")
-      (null-device . "/dev/null"))) t)
+      (null-device . "/dev/null"))))
  '(cursor-type 'bar)
  '(custom-enabled-themes '(app-monochrome-dark))
  '(custom-safe-themes
    '("b1b62d26c901a98472972a3710545cf56d5bad605616d18a9ca3910a84ea586e" "47810ce141ad18f6a022f47f77e0993e17befdc40b6a46a0808b48d14e235663" default))
  '(indent-tabs-mode nil)
+ '(magit-todos-insert-after '(bottom) nil nil "Changed by setter of obsolete option `magit-todos-insert-at'")
  '(package-selected-packages
-   '(corfu swiper tree-sitter all-the-icons qml-mode lsp-mode hydra magit flycheck async company yasnippet bind-chord key-chord ivy olivetti org-modern flycheck-eglot eglot-x eglot zoom yasnippet-snippets yaml-mode which-key vmd-mode use-package-hydra use-package-chords undo-tree tree-sitter-langs tree-sitter-ispell tide string-inflection smartparens scopeline rust-mode rainbow-mode rainbow-delimiters paradox org-superstar nix-mode multiple-cursors magit-todos magit-popup lsp-ui logview kotlin-mode json-mode highlight-indent-guides git-grep gcmh fold-dwim flymake-hadolint fancy-compilation expand-region eshell-syntax-highlighting eshell-git-prompt elpygen elpy elmacro editorconfig drag-stuff doom-modeline dockerfile-mode diminish diff-hl dap-mode coverlay counsel company-try-hard company-tabnine company-quickhelp company-qml comment-dwim-2 cdlatex ccls cargo-transient cargo-mode capf-autosuggest auctex apheleia all-the-icons-dired all-the-icons-completion alert aggressive-indent abridge-diff))
+   '(flycheck-posframe consult-company company-posframe vertico-posframe emacs-lisp marginalia vertico-indexed vertico-mouse orderless vertico consult helm expreg org-tree-slide edit-indirect crdt yeetube tabnine ox-reveal epresent corfu swiper tree-sitter all-the-icons qml-mode lsp-mode hydra magit flycheck async company yasnippet bind-chord key-chord ivy olivetti org-modern flycheck-eglot eglot-x eglot zoom yasnippet-snippets yaml-mode which-key vmd-mode use-package-hydra use-package-chords undo-tree tree-sitter-langs tree-sitter-ispell tide string-inflection smartparens scopeline rust-mode rainbow-mode rainbow-delimiters paradox org-superstar nix-mode multiple-cursors magit-todos magit-popup lsp-ui logview kotlin-mode json-mode highlight-indent-guides git-grep gcmh fold-dwim flymake-hadolint fancy-compilation expand-region eshell-syntax-highlighting eshell-git-prompt elpygen elpy elmacro editorconfig drag-stuff doom-modeline dockerfile-mode diminish diff-hl dap-mode coverlay counsel company-try-hard company-tabnine company-quickhelp company-qml comment-dwim-2 cdlatex ccls cargo-transient cargo-mode capf-autosuggest auctex apheleia all-the-icons-dired all-the-icons-completion alert aggressive-indent abridge-diff))
  '(prettify-symbols-unprettify-at-point t)
  '(revert-without-query nil)
+ '(tool-bar-mode nil)
  '(warning-suppress-log-types '(((tar link))))
  '(warning-suppress-types '((comp))))
 
