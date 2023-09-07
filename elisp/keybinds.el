@@ -26,10 +26,8 @@
 (global-set-key (kbd "<f3> <f3>") 'kmacro-start-macro-or-insert-counter)
 (global-set-key (kbd "<f3> <f4>") 'kmacro-end-or-call-macro)
 (global-set-key (kbd "<f3> b") 'kmacro-bind-to-key)
-(global-set-key (kbd "<f3> e") 'yas-insert-snippet)
 (global-set-key (kbd "<f3> d") 'elmacro-show-last-macro)
-(global-set-key (kbd "<f3> v") 'yas-visit-snippet-file)
-(global-set-key (kbd "<f3> n") 'yas-new-snippet)
+(global-set-key (kbd "C-x C-x") nil)
 
 ;; Text scale
 (global-set-key (kbd "C-=") 'text-scale-increase)
@@ -48,7 +46,6 @@
 (global-set-key (kbd "C-z") 'undo)
 (global-set-key (kbd "C-x u") 'undo-tree-mode)
 
-(key-chord-define-global ";;" 'add-semicolon-at-end)
 (key-chord-define-global "{}" 'bsd-style-braces) ;TODO: buggy fn.
 
 (global-set-key (kbd "C-x r") 'revert-buffer)
@@ -57,13 +54,11 @@
 (global-set-key (kbd "<f5>") 'compile)
 (global-set-key (kbd "C-a") 'nav-back)
 (global-set-key (kbd "C-e") 'nav-forward)
-(global-set-key (kbd "<f1>") 'imenu)
 (global-set-key (kbd "C-TAB") 'other-window)
 (global-set-key (kbd "<delete>") 'delete-forward-char-dwim)
 (global-set-key (kbd "<backspace>") 'delete-backward-char-dwim)
 (global-set-key (kbd "C-w") 'select-and-yank-dwim)
 (global-set-key (kbd "C-d") 'kill-dwim)
-(global-set-key (kbd "C-S-s") 'consult-git-grep)
 (global-set-key (kbd "C-v") 'yank)
 
 (provide 'keybinds)

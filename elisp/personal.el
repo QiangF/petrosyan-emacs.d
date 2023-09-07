@@ -4,6 +4,19 @@
 ;; personal function file
 
 ;;; Code:
+(notify-send "Installing personal packages")
+
+(use-package diminish
+  :ensure t)
+
+(use-package eldoc
+  :ensure t
+  :custom
+  (eldoc-documentation-strategy 'eldoc-documentation-compose-eagerly)
+  (eldoc-echo-area-prefer-doc-buffer t)
+  (eldoc-idle-delay 0.2)
+  (eldoc-minor-mode-string nil))
+
 (defun add-semicolon-at-end ()
   "Insert semicolon at the end of a line."
   (interactive)
@@ -22,9 +35,8 @@
   (interactive)
   (delete-region (point) (line-end-position)))
 
-;; MyKie
 (defun my:before-whitespace ()
-  "Return t if the point lies before whitespace."
+  "Return t if the point lies before white-space."
   (interactive "P")
   (string-match-p "^\\s-+" (buffer-substring-no-properties (point) (line-end-position))))
 
@@ -42,12 +54,12 @@
   "Return t if inside a word."
   (interactive "P"))
 
-(defun switch-to-minibuffer ()
-  "Switch to minibuffer window."
+(defun switch-to-minibuffer-or-consult-mode-command ()
+  "Switch to mini-buffer window."
   (interactive)
   (if (active-minibuffer-window)
       (select-window (active-minibuffer-window))
-    (error "Minibuffer is not active")))
+    (consult-mode-command)))
 
 (defun increment-number-at-point ()     ;TODO add numerical argument.
   "Increment the number at point."
@@ -61,18 +73,31 @@
      (string-to-number (match-string 0))))))
 
 
-(defun insert-use-package ()
-  "Insert a basic use-package declaration."
+(defun my:LaTeX-insert-frac ()
+  "Insert a fraction based on the compose key."
   (interactive)
-  (progn
-    (insert "(use-package ")
-    (save-excursion
-      (insert "\n  :ensure t)"))))
-
-(defun insert-gsk-kbd ()
-  "Insert a basic global set key declaration."
-  (interactive)
-  (insert "(global-set-key (kbd ) ')"))
+  (let ((key last-input-event))
+    ;; TODO: ensure that all of these work
+    ;; TODO: find a way to ensure that these are mapped
+    (message "%s" key)
+    (cond
+     ((equal key 189) (insert "\\frac{1}{2}"))
+     ((equal key 8531) (insert "\\frac{1}{3}"))
+     ((equal key 188) (insert "\\frac{1}{4}"))
+     ((equal key 8533) (insert "\\frac{1}{5}"))
+     ((equal key 8534) (insert "\\frac{2}{5}"))
+     ((equal key 184) (insert "\\frac{3}{5}"))
+     ((equal key 183) (insert "\\frac{4}{5}"))
+     ((equal key 8537) (insert "\\frac{1}{6}"))
+     ((equal key 181) (insert "\\frac{1}{7}"))
+     ((equal key 175) (insert "\\frac{1}{8}"))
+     ((equal key 8532) (insert "\\frac{2}{3}"))
+     ((equal key 173) (insert "\\frac{3}{4}"))
+     ((equal key 172) (insert "\\frac{5}{4}"))
+     ((equal key 171) (insert "\\frac{6}{4}"))
+     ((equal key 170) (insert "\\frac{5}{6}"))
+     ((equal key 169) (insert "\\frac{7}{8}"))
+     (t (insert "")))))
 
 (defun is-top-line ()
   "Non-nil if at the top of the buffer."
@@ -236,26 +261,10 @@ Delete region without killing."
 (abbrev-mode 1)
 (defalias 'delete-bookmark 'bookmark-delete)
 (setq save-silently t)
-(alert "Installing bare necessary packages.")
-
-(use-package bind-key
-  :ensure t)
-
-(use-package key-chord
-  :ensure t)
-
-(use-package bind-chord
-  :ensure t)
-
-(use-package use-package-chords
-  :ensure t
-  :config (key-chord-mode 1))
-
-(use-package diminish
-  :ensure t)
-
-(use-package eldoc
-  :ensure t)
 
 (provide 'personal)
 ;;; personal.el ends here
+
+;; Local Variables:
+;; jinx-local-words: "Recurse"
+;; End:

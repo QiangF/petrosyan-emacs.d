@@ -3,7 +3,8 @@
 ;;; General purpose packages.
 
 ;;; Code:
-(when first-run (alert "Installing advanced packages"))
+(notify-send "Installing regular packages")
+
 
 (use-package company
   :ensure t
@@ -14,11 +15,13 @@
   (prog-mode . company-mode)
   :custom
   (company-idle-delay 60 "Not a huge fan of it interrupting my work")
-  (company-insertion-triggers nil "Not a huge fan of it holding TAB hostage either")
-  (company-show-quick-access t nil nil "needed for company-tabnine"))
+  (company-insertion-triggers nil "Not a huge fan of it holding TAB hostage either"))
 
+;; THE SHITTY MERGE MODE
+;; FUCK YOU FUCK YOU FUCK YOU FUCK YOU!!!
 (use-package smerge-mode
-  :ensure t
+  :ensure nil
+  :elpaca nil
   :defer t
   :custom
   (smerge-command-prefix (kbd "M-m"))
@@ -33,22 +36,57 @@
   :hook
   (prog-mode . apheleia-mode))
 
+
+
+(use-package rmsbolt
+  :ensure t)
+
+(use-package jinx
+  :hook (emacs-startup . global-jinx-mode)
+  :hook (emacs-startup . (lambda () (flyspell-mode -1)))
+  :bind (("M-$" . jinx-correct)
+         ("C-M-$" . jinx-languages)))
+
 (use-package crdt
   :ensure t
   :config
   (setq crdt-use-tuntox 'confirm))
 
+(use-package color-identifiers-mode
+  :ensure t
+  :hook (emacs-lisp-mode . color-identifiers-mode)
+  :hook (python-mode . color-identifiers-mode)
+  :hook (rust-ts-mode . color-identifiers-mode))
+
+(use-package helpful
+  :ensure t
+  :bind
+  ("C-h" . helpful-hydra/body)
+  :hydra
+  (helpful-hydra
+   (:hint "Help, press one of the following highlighted keys to get a kind of help that you think you need")
+   ("f" helpful-command "Function or Command")
+   ("s" helpful-symbol "Symbol, anything that is bound to a name")
+   ("m" helpful-macro "Macro (for elisp devs)")
+   ("v" helpful-variable "Variable")
+   ("k" helpful-key "Function bound to key")
+   ("p" helpful-at-point "Elisp symbol at point")))
+
+(use-package electric-operator
+  :ensure t
+  :hook (rust-mode . electric-operator-mode)
+  :hook (python-mode . electric-operator-mode))
+
 (use-package org-tree-slide
   :ensure t
   :config
   (defun org-toggle-emphasis ()
-    "Toggle hiding/showing of org emphasize markers."
+    "Toggle hiding/showing of org emphasis markers."
     (interactive)
     (if org-hide-emphasis-markers
         (set-variable 'org-hide-emphasis-markers nil)
       (set-variable 'org-hide-emphasis-markers t)))
-  (define-key org-mode-map (kbd "C-c e") 'org-toggle-emphasis)
-  )
+  (define-key org-mode-map (kbd "C-c e") 'org-toggle-emphasis))
 
 (use-package company-try-hard
   :ensure t
@@ -58,12 +96,14 @@
 
 (use-package ansi-color
   :defer t
-  :ensure t)
+  ;; Built-in
+  :ensure nil
+  :elpaca nil)
 
 (use-package aggressive-indent
   :ensure t
   :bind (("C-x <C-tab>" . aggressive-indent-mode))
-  :hook ((emacs-lisp-mode rust-mode) . aggressive-indent-mode))
+  :hook ((emacs-lisp-mode rust-mode LaTeX-mode) . aggressive-indent-mode))
 
 (use-package async
   :ensure t)
@@ -73,25 +113,12 @@
   :defer t
   :commands (git-grep git-grep-repo)
   :bind (("C-c g g" . git-grep)
-         ("C-c g r" . git-grep-repo)))
+         ("C-c g r" . git-grep-repo)
+         ("C-c g s" . consult-git-grep)))
 
 (use-package vmd-mode
   :defer t
   :ensure t)
-
-(use-package company-tabnine
-  :ensure t
-  :defer t
-  :hook
-  (org-mode
-   . (lambda ()
-       (add-to-list 'company-backends #'company-tabnine)))
-  :custom
-  (company-show-numbers t)
-  (company-tabnine-context-radius 7500)
-  (company-tabnine-context-radius-after 3000)
-  (company-tabnine-max-restart-count 3)
-  (company-tabnine-no-continue nil))
 
 (use-package coverlay
   :ensure t
@@ -101,20 +128,27 @@
 (use-package flycheck
   :ensure t
   :defer t
-  :hook (after-init . global-flycheck-mode))
+  :hook (after-init . global-flycheck-mode)
+  :bind
+  ("C-c C-x C-c" . flycheck-hydra/body)
+  :hydra
+  (flycheck-hydra (:hint nil)
+                  "
+_c_: Check buffer     _X_: Disable checker
+_n_: Next Error       _S_: Select checker
+_p_: Previous error   _C-c_: Consult flycheck
+_e_: Explain error
+"
+                  ("c" flycheck-buffer)
+                  ("S" flycheck-select-checker)
+                  ("n" flycheck-next-error)
+                  ("p" flycheck-previous-error)
+                  ("e" flycheck-explain-error-at-point)
+                  ("X" flycheck-disable-checker)
+                  ("C-c" consult-flycheck)))
 
-(use-package flyspell
-  :ensure t
-  :defer t
-  :hook ((markdown-mode text-mode LaTeX-mode) . flyspell-mode)
-  :custom
-  (flyspell-issue-message-flag nil)
-  :init
-  (setq-default ispell-program-name "aspell")
-  (setq-default ispell-dictionary "english")
-  (setq-default flyspell-issue-message-flag nil))
-
-(add-hook 'prog-mode-hook 'flyspell-prog-mode)
+(use-package consult-flycheck
+  :ensure t)
 
 (use-package string-inflection
   :ensure t
@@ -123,7 +157,8 @@
          ("C-M-c" . string-inflection-all-cycle)))
 
 (use-package dabbrev
-  :ensure t
+  :ensure nil
+  :elpaca nil
   :bind (("M-SPC" . dabbrev-expand)))
 
 (use-package expreg
@@ -135,7 +170,8 @@
   :hook global-company-mode)
 
 (use-package tramp
-  :ensure t)
+  :ensure nil
+  :elpaca nil)
 
 (use-package smartparens
   :ensure t
@@ -152,11 +188,11 @@
   ("M-[ M-p" . sp-rewrap-sexp)
   :custom
   (sp-autoinsert-pair nil "Don't like it")
-  (sp-autoskip-closing-pair "Even worse than autoinsert")
+  (sp-autoskip-closing-pair "Even worse than auto-insert")
   (sp-wrap-entire-symbol 'globally)
   :config
   (require 'smartparens-config)
-  ;; haskell
+  ;;; Haskell
   (add-to-list 'sp-no-reindent-after-kill-modes 'haskell-mode)
    ;;; org-mode
   (defun sp--org-skip-asterisk (ms mb me)
@@ -185,12 +221,12 @@
 
 (use-package company-quickhelp
   :ensure t
+  :after company
   :defer t
   :hook global-company-mode)
 
-(use-package magit-popup
-  :ensure t
-  :demand t)
+(use-package magit-section
+  :ensure t)
 
 (use-package magit
   :ensure t
@@ -202,9 +238,23 @@
   (magit-diff-added ((t (:extend t :foreground "#22aa22"))))
   (magit-diff-their-highlight ((t (:inherit magit-diff-added-highlight)))))
 
+(use-package difftastic
+  :ensure t
+  :config
+  (eval-after-load 'magit-diff
+    '(transient-append-suffix 'magit-diff '(-1 -1)
+       [("D" "Difftastic diff (dwim)" difftastic-magit-diff)
+        ("S" "Difftastic show" difftastic-magit-show)])))
+
+(use-package magit-popup
+  :ensure t
+  :after magit
+  :demand t)
+
 (use-package magit-todos
   :ensure t
   :defer t
+  :after magit
   :hook (magit-mode . magit-todos-mode))
 
 (use-package abridge-diff
@@ -212,27 +262,23 @@
   :hook
   (magit-mode . abridge-diff-mode))
 
-  (use-package org
-    :ensure t
-    :hook (org-mode . toggle-text-mode-auto-fill)
-    :chords ((".." . 'full-stop))
-    :custom
-    (org-edit-src-auto-save-idle-delay 3)
-    (org-edit-src-turn-on-auto-save t)
-    (org-export-backends '(ascii html icalendar latex man md odt org texinfo))
-    (org-export-creator-string "Aleksandr Petrosyan")
-    (org-export-in-background t))
+(use-package org
+  :ensure nil
+  :elpaca nil
+  :hook (org-mode . toggle-text-mode-auto-fill)
+  :chords ((".." . 'full-stop))
+  :custom
+  (org-edit-src-auto-save-idle-delay 3)
+  (org-edit-src-turn-on-auto-save t)
+  (org-export-backends '(ascii html icalendar latex man md odt org texinfo))
+  (org-export-creator-string "Aleksandr Petrosyan")
+  (org-export-in-background t))
 
 
 
 (use-package editorconfig
   :ensure t)
 
-(use-package hydra
-  :ensure t)
-
-(use-package use-package-hydra
-  :ensure t)
 
 (use-package elmacro
   :ensure t
@@ -241,6 +287,8 @@
 (use-package multiple-cursors
   :ensure t
   :defer t
+  :init
+  (define-key input-decode-map [?\C-m] (kbd "<C-m>"))
   :bind
   ("<C-m>" . multicursor/body)
   :hydra
@@ -264,14 +312,12 @@ _p_: transpose paragraph  _<down>_: drag stuff down
 _w_: transpose word       _<left>_: drag left (word)
 _c_: transpose chars      _<right>_: drag right (word)
 
-_._: correct
 _C-._: Check
 "
                     ("<up>"  drag-stuff-up)
                     ("<down>" drag-stuff-down)
                     ("<right>" drag-stuff-right)
                     ("<left>" drag-stuff-left)
-                    ("." flyspell-auto-correct-word)
                     ("C-." ispell-word)
                     ("s" sp-transpose-sexp)
                     ("w" transpose-words)

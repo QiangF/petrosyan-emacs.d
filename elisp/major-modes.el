@@ -4,19 +4,11 @@
 ;;; Major-mode specific bindings
 
 ;;; Code:
-(when first-run (alert "Installing language-specific packages"))
-
-(use-package eldoc
-  :ensure t
-  :custom
-  (eldoc-documentation-strategy 'eldoc-documentation-compose-eagerly)
-  (eldoc-echo-area-prefer-doc-buffer t)
-  (eldoc-idle-delay 0.2)
-  (eldoc-minor-mode-string nil))
-
+(notify-send "Installing language-specific packages\na.k.a. major modes")
 
 (use-package org
   :ensure t
+  :elpaca nil
   :config
   (defun full-stop ()
     "Produce a full stop, fill column and save file."
@@ -35,7 +27,8 @@
 
 
 (use-package dap-mode
-  :ensure t
+  :ensure nil
+  :elpaca nil
   ;; :hook (dap-stopped . (lambda (arg) (call-interactively #'dap-hydra)))
   :config
   (dap-ui-mode)
@@ -89,6 +82,8 @@
         ("C-c p" . my:rust:pub)))
 
 (use-package rust-ts-mode
+  :ensure nil
+  :elpaca nil
   :chords
   :bind
   (:map rust-ts-mode-map
@@ -150,9 +145,6 @@
   :ensure t
   :hook (dockerfile-mode . flymake-hadolint-setup))
 
-(use-package ccls
-  :ensure t)
-
 (use-package dockerfile-mode
   :ensure t)
 
@@ -164,15 +156,16 @@
     (insert "\\)")))
 
 (use-package tex
+  :elpaca nil
   :ensure auctex
   :defer 10
+  :hook (tex-mode . (lambda () (setq ispell-parser 'tex)))
   :config
   (defvar reftex-label-alist)
   (defvar reftex-plug-into-AUCTeX)
   (defvar ispell-parser)
   (setq reftex-label-alist '((nil ?e nil "~\\eqref{%s}" nil nil)))
   (setq reftex-plug-into-AUCTeX t)
-  (add-hook 'tex-mode-hook (function (lambda () (setq ispell-parser 'tex))))
 
   (defun undollar ()
     "Remove the obsolete LaTeX $ math mode delineation."
@@ -191,9 +184,7 @@
              (backward-delete-char 1)
              (insert "\\)"))))
 
-  
-
-  (setcar (cdr (assoc 'output-pdf TeX-view-program-selection)) "Okular")
+  ;; (setcar (cdr (assoc 'output-pdf TeX-view-program-selection)) "Okular")
   :hook (LaTeX-mode
          . (lambda ()
              (progn
@@ -201,18 +192,13 @@
                (setq TeX-electric-math t)
                (turn-on-reftex)))
          )
+  ;; :hook (LaTeX-mode . toggle-text-mode-auto-fill)
   :bind
   ("s-u" . undollar)
   ("$" . insert-math-env)
   :custom
   (TeX-source-correlate-mode t)
   (TeX-source-correlate-start-server t))
-
-(add-hook 'LaTeX-mode-hook 'toggle-text-mode-auto-fill)
-(add-hook 'LaTeX-mode-hook 'aggressive-indent-mode)
-
-(add-hook 'emacs-lisp-mode-hook 'company-mode)
-
 
 (use-package cdlatex
   :ensure t
@@ -221,6 +207,17 @@
         ("(" . LaTeX-insert-left-brace)
         ("[" . LaTeX-insert-left-brace)
         ("{" . LaTeX-insert-left-brace)
+        ("½" . my:LaTeX-insert-frac)
+        ("⅓" . my:LaTeX-insert-frac)
+        ("¼" . my:LaTeX-insert-frac)
+        ("⅕" . my:LaTeX-insert-frac)
+        ("⅖" . my:LaTeX-insert-frac)
+        ("⅗" . my:LaTeX-insert-frac)
+        ("⅘" . my:LaTeX-insert-frac)
+        ("⅙" . my:LaTeX-insert-frac)
+        ("⅐" . my:LaTeX-insert-frac)
+        ("⅛" . my:LaTeX-insert-frac)
+        ("⅔" . my:LaTeX-insert-frac)
         ("$" . insert-math-env)
         ;; ("s-]" . org-ref-helm-insert-ref-link)
         ;; ("s-[" . org-ref-helm-insert-label-link)
@@ -228,6 +225,8 @@
   :custom
   (cdlatex-paired-parens "")
   (cdlatex-use-dollar-to-ensure-math nil))
+
+
 
 (use-package elpy
   :ensure t
@@ -239,22 +238,11 @@
   :bind (:map elpy-mode-map ("M-q" . elpy-format-code)))
 
 (use-package elpygen
+  :after elpy
   :ensure t)
 
 (use-package nix-mode
   :ensure t)
-
-(use-package qml-mode
-  :ensure t
-  :hook (qml-mode . (yas-activate-extra-mode 'qml-mode)))
-
-(use-package company-qml
-  :ensure t)
-
-(use-package nix-mode
-  :ensure t)
-
-(provide 'language-servers)
 
 (provide 'major-modes)
 ;;; major-modes.el ends here

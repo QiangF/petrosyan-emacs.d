@@ -4,16 +4,13 @@
 ;; None
 
 ;;; Code:
-(when first-run (alert "Installing appearance-enhancing packages"))
-
+(notify-send "Tweaking appearance")
 (use-package all-the-icons
   :ensure t)
 
-(when first-run (all-the-icons-install-fonts t))
-
 (use-package paradox
   :ensure t
-  :init (paradox-enable)
+  :config (paradox-enable)
   :custom
   (paradox-github-token t))
 
@@ -45,6 +42,7 @@
 
 (use-package org-modern
   :ensure t
+  :after org-mode
   :hook
   (org-mode . org-modern-mode))
 
@@ -64,14 +62,6 @@
   (set-face-background 'highlight-indent-guides-even-face "dimgray")
   (set-face-foreground 'highlight-indent-guides-character-face "dimgray"))
 
-(use-package doom-modeline
-  :ensure t
-  :init (doom-modeline-mode 1)
-  :config
-  (setq doom-modeline-continuous-word-count-modes '(markdown-mode org-mode))
-  (setq doom-modeline-indent-info t)
-  (setq doom-modeline-lsp t))
-
 (use-package rainbow-delimiters
   :ensure t
   :hook
@@ -81,27 +71,20 @@
   (rainbow-delimiters-depth-2-face ((t (:inherit rainbow-delimiters-base-face :weight bold))))
   (rainbow-delimiters-depth-3-face ((t (:inherit rainbow-delimiters-base-face)))))
 
-;; (use-package helm
-;;   :ensure t
-;;   :bind
-;;   ("C-x C-f" . helm-find-files)
-;;   ("<f2>" . helm-M-x)
-;;   ("M-x" . helm-M-x)
-;;   ("C-s" . helm-occur)
-;;   ("C-x b" . helm-buffers-list))
-
 (use-package consult
   :ensure t
   :bind
   ("C-s" . consult-line)
-  ("<f1>" . consult-imenu))
+  ("<f2>" . switch-to-minibuffer-or-consult-mode-command)
+  ("C-S-s" . consult-line-multi))
 
 (use-package consult-company
+  :after consult
   :ensure t)
 
 (use-package vertico
   :ensure t
-  :init (vertico-mode 1))
+  :config (vertico-mode 1))
 
 (use-package marginalia
   :ensure t
@@ -110,13 +93,28 @@
   :config
   (marginalia-mode))
 
+(use-package consult-eglot
+  :ensure t
+  :after consult
+  :bind
+  ("C-M-s" . consult-eglot-symbols))
 
 (use-package vertico-posframe
   :ensure t
-  :init (vertico-posframe-mode 1))
+  :after vertico
+  :config (vertico-posframe-mode 1))
+
+(use-package embark
+  :ensure t
+  :bind
+  ("<f1>" . embark-act))
+
+(use-package embark-consult
+  :ensure t)
 
 (use-package all-the-icons-completion
-  :ensure t)
+  :ensure t
+  :hook (marginalia-mode . all-the-icons-completion-marginalia-setup))
 
 (use-package tree-sitter
   :ensure t
@@ -126,9 +124,6 @@
   (global-tree-sitter-mode t))
 
 (use-package tree-sitter-langs
-  :ensure t)
-
-(use-package tree-sitter-ispell
   :ensure t)
 
 (use-package orderless
@@ -152,13 +147,9 @@
   :init (which-key-mode))
 
 (use-package capf-autosuggest
-  :ensure t
+  :ensure nil
+  :after company
   :hook ((eshell-mode . capf-autosuggest-mode)))
-
-(use-package alert
-  :ensure t
-  :custom
-  (alert-default-style 'libnotify))
 
 (use-package all-the-icons-completion
   :ensure t
@@ -168,8 +159,12 @@
 (use-package fold-dwim
   :ensure t)
 
+(use-package solaire-mode
+  :ensure t)
+
 (use-package diff-hl
   :ensure t
+  :after magit
   :hook (prog-mode . diff-hl-mode)
   :config
   (add-hook 'magit-pre-refresh-hook 'diff-hl-magit-pre-refresh)
@@ -197,6 +192,7 @@
 
 (use-package eshell-git-prompt
   :ensure t
+  :after eshell-mode
   :config (eshell-git-prompt-use-theme 'multiline2))
 
 (use-package rainbow-mode
@@ -223,12 +219,6 @@
        '(100 . 100)))))
 
 
-(use-package org-superstar
-  :ensure t
-  :hook
-  (org-mode . org-superstar-mode))
-
-(add-hook 'prog-mode-hook 'hs-minor-mode)
 (add-hook 'prog-mode-hook 'display-line-numbers-mode)
 
 (provide 'appearance)
