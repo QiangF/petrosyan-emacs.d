@@ -1,20 +1,11 @@
 ;;; init --- Initialisation file for Emacs
 
 ;;; Commentary:
-;; Emacs Startup File --- initialization for Emacs
+;; Emacs Startup File --- initialisation for Emacs
 
 ;;; Code:
 
-;; (setq default-frame-alist '((font . "fira code 12")))
-
-;; FIXME: using lambdas in hooks isn't a good idea
-
-;; nested ifs are mostly replaceable with cond
-
-;; why use setq, global-set-key, add-hook, customize-set-value etc
-;; when there are already use-package keywords for these?
 (setq read-process-output-max (* 1024 1024))
-
 
 (defvar first-run nil)
 (defun notify-send (message)
@@ -72,9 +63,7 @@
 
 ;; Install use-package support
 (elpaca elpaca-use-package
-  ;; Enable :elpaca use-package keyword.
   (elpaca-use-package-mode)
-  ;; Assume :elpaca t unless otherwise specified.
   (setq elpaca-use-package-by-default t))
 
 (elpaca-wait)
@@ -94,9 +83,6 @@
   (gcmh-mode)
   :custom
   (gcmh-idle-delay 1))
-
-(use-package bind-key
-  :ensure t)
 
 (use-package key-chord
   :ensure t)
@@ -121,11 +107,17 @@
 
 (provide 'init)
 ;;; init.el ends here
+
+
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
+ '(custom-enabled-themes '(app-monochrome-dark))
+ '(custom-safe-themes
+   '("605095edb57e59a076c9bd52974e9c718bcd85c8d1bf6735c4a8c62930353f82" "ac9d98659f27f8bea879e852a0697c558fd6a291baad99397de906ed7dc4bdee" "e5e6c753dead113e3ce5675d191c5df50572ae63d326ed0038befc9ef432732e" "d8b60377219179e3d5d6aee3527747796eb4a2312a374f453045d3fb926e085a" "3be722f66b3651a1fec761a25ed4579e6dde080b90e808f6b98c6248328bed7b" "38058505af850c59772b6adce67080a54660eb8b69a40c8fb1d2f5b6803b44da" "4e00a4a0b5ef14e0be5ee5659e1a31d9429a2d85596eafbe60f1d1715afcdea8" "e4c45cbda71deb0a7e858b3e094e05aed9ac7aa1b2aac362d7dff6c717cd48ce" "ce9352c9d6f23ffe08315227d9fc7efcf6f75702d3af1cf60c6d8a15c0c8e41f" default))
+ '(magit-todos-insert-after '(bottom) nil nil "Changed by setter of obsolete option `magit-todos-insert-at'")
  '(package-selected-packages '(tree-sitter-ispell auctex)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
@@ -133,3 +125,4 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  )
+

@@ -28,6 +28,7 @@
 (global-set-key (kbd "<f3> b") 'kmacro-bind-to-key)
 (global-set-key (kbd "<f3> d") 'elmacro-show-last-macro)
 (global-set-key (kbd "C-x C-x") nil)
+(global-set-key (kbd "s-u") 'disposable-key-force-rebind)
 
 ;; Text scale
 (global-set-key (kbd "C-=") 'text-scale-increase)

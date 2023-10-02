@@ -15,12 +15,14 @@
   (aas-set-snippets 'org-mode
     "]a" "#+AUTHOR: Aleksandr Petrosyan"
     "]t" "#+TITLE: "
-    "]d" (lambda () (interactive) (insert "#+DATE: ") (insert (shell-command-to-string "echo -n $(date +%Y-%m-%d)"))))
+    "]d" (lambda () (interactive) (insert "#+DATE: ") (insert (shell-command-to-string "echo -n $(date +%Y-%m-%d)")))
+	"<src" "#+BEGIN_SRC"
+	">src" "#+END_SRC")
   (aas-set-snippets 'emacs-lisp-mode
     "]up" #'insert-use-package
-    "]fi" #'insert-interactive-defun
-    "]k" #'insert-define-key
-    )
+    "(defun" #'insert-interactive-defun
+    "(define-key" #'insert-define-key
+	"(keymap-set" #'insert-define-key)
   (aas-set-snippets 'c-mode-common
     ";;" #'add-semicolon-at-end)
   :ensure t)
@@ -28,9 +30,9 @@
 (defun insert-interactive-defun ()
   "Insert interactive `defun`."
   (interactive)
-  (insert "(defun ")
+  (insert "(defun (")
   (save-excursion
-    (insert "()\n\"\"\n(interactive)\n)")))
+    (insert ")\n\"\"\n(interactive))")))
 
 (defun insert-define-key (key)
   "Insert a `define-key` definition, that is persistent and binds KEY."
@@ -48,13 +50,9 @@
 (defun insert-use-package ()
   "Insert the name of an uninstalled package as plain text."
   (interactive)
-  (let ((packages (mapcar 'car package-archive-contents))
-        (installed-packages (mapcar 'symbol-name package-activated-list))
-        (package-name ""))
-    (setq packages (cl-set-difference packages installed-packages :test 'string=))
-    (setq package-name (completing-read "Package name: " packages))
-    (ensure-separate-form)
-    (insert "(use-package " package-name "\n :ensure t)")))
+  (ensure-separate-form)
+  (insert "(use-package ")
+  (save-excursion (insert "\n:ensure t)") (indent-for-tab-command)))
 
 (provide 'snippets)
 ;;; snippets.el ends here

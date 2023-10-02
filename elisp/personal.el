@@ -24,7 +24,7 @@
   (insert ";"))
 
 (defun delete-whole-line ()
-  "Delete the entire line without putting it in the `kill-ring`."
+  "Delete the entire line *without* putting it in the `kill-ring`."
   (interactive)
   (delete-region
    (line-beginning-position)
@@ -166,9 +166,11 @@ Delete region without killing."
   "Add impl block in Rust code."
   (interactive)
   (let
-      ((name-of-struct (treesit-node-text
-                        (treesit-node-child-by-field-name
-                         (treesit-node-inside-p (treesit-node-at (point)) "struct_item") "name") t)))
+      ((name-of-struct
+		(treesit-node-text
+         (treesit-node-child-by-field-name
+          (treesit-node-inside-p
+		   (treesit-node-at (point)) "struct_item") "name") t)))
     (cond
      (name-of-struct
       (treesit-end-of-defun 1)
@@ -249,14 +251,12 @@ Delete region without killing."
     (if (my:at-indentation) (mark-paragraph)
       (expreg-expand))))
 
-;; (add-hook 'before-save-hook 'whitespace-cleanup)
 (setq make-backup-files nil)
 (delete-selection-mode)
 (defalias 'yes-or-no-p 'y-or-n-p)
 
 (setq revert-without-query '(".*"))
 (setq-default tab-width 4)
-(global-auto-composition-mode t)
 (tool-bar-mode -1)
 (abbrev-mode 1)
 (defalias 'delete-bookmark 'bookmark-delete)
@@ -266,5 +266,5 @@ Delete region without killing."
 ;;; personal.el ends here
 
 ;; Local Variables:
-;; jinx-local-words: "Recurse"
+;; jinx-local-words: "Recurse el frac"
 ;; End:

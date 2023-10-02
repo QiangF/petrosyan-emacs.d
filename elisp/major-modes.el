@@ -24,34 +24,22 @@
         (insert " ")
         (forward-char 1)))))
 
-
-
-(use-package dap-mode
-  :ensure nil
-  :elpaca nil
-  ;; :hook (dap-stopped . (lambda (arg) (call-interactively #'dap-hydra)))
-  :config
-  (dap-ui-mode)
-  (dap-ui-controls-mode)
-  (require 'dap-cpptools)
-  (require 'dap-gdb-lldb)
-
-  (dap-register-debug-template
-   "Rust::GDB Run Configuration"
-   (list :type "gdb"
-         :request "launch"
-         :name "GDB::Run"
-         :gdbpath "rust-gdb"
-         :target nil
-         :cwd nil)))
+(use-package markdown-mode
+  :ensure t)
 
 (use-package eglot
   :ensure t)
 
-;; (use-package eglot-x
-;;   :ensure t
-;;   :config
-;;   (with-eval-after-load 'eglot (require 'eglot-x)))
+(use-package eglot-x
+  :ensure t
+  :elpaca
+  (:host github
+		 :repo "nemethf/eglot-x"
+		 :branch "master")
+  
+  :config
+  (with-eval-after-load 'eglot (require 'eglot-x)
+						(eglot-x-setup)))
 
 (use-package flycheck-eglot
   :ensure t
@@ -95,8 +83,6 @@
   :hook
   (rust-ts-mode . eglot-ensure))
 
-
-
 (use-package projectile
   :ensure t
   :hook (prog-mode . projectile-mode))
@@ -107,13 +93,6 @@
   :hook ((typescript-mode . tide-setup)
          (typescript-mode . tide-hl-identifier-mode)
          (before-save . tide-format-before-save)))
-
-
-;; (defun my-query-when-save ()
-;;   "Set `buffer-save-without-query' to nil for this buffer."
-;;   (setq buffer-save-without-query nil))
-
-;; (add-hook 'rustic-mode-hook #'my-query-when-save)
 
 (use-package cargo-mode                 ;TODO sane bindings
   :ensure t
@@ -156,8 +135,8 @@
     (insert "\\)")))
 
 (use-package tex
-  :elpaca nil
   :ensure auctex
+  :elpaca nil
   :defer 10
   :hook (tex-mode . (lambda () (setq ispell-parser 'tex)))
   :config

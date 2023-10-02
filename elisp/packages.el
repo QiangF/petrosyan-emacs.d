@@ -36,7 +36,26 @@
   :hook
   (prog-mode . apheleia-mode))
 
+(use-package disposable-key
+  :ensure t
+  :elpaca
+  (:host github
+		 :repo "Greybeard-Entertainment/disposable-key"
+		 :branch "barba")
+  :bind
+  ("<f6>" . disposable-bind)
+  ("<f7>" . disposable-bind)
+  ("<f8>" . disposable-bind)
+  ("<f9>" . disposable-bind)
+  ;; f10 -- menu most DEs
+  ;; f11 -- fullscreen. Why would you want that IDK, but it doesn't hurt anyone
+  ("<f12>" . disposable-bind)
+  ("C-x M-r" . disposable-key-force-rebind))
 
+(use-package dirvish
+  :ensure t
+  :init
+  (dirvish-override-dired-mode))
 
 (use-package rmsbolt
   :ensure t)
@@ -45,7 +64,7 @@
   :hook (emacs-startup . global-jinx-mode)
   :hook (emacs-startup . (lambda () (flyspell-mode -1)))
   :bind (("M-$" . jinx-correct)
-         ("C-M-$" . jinx-languages)))
+		 ("C-M-$" . jinx-languages)))
 
 (use-package crdt
   :ensure t
@@ -111,6 +130,7 @@
 (use-package git-grep
   :ensure t
   :defer t
+  :after projectile
   :commands (git-grep git-grep-repo)
   :bind (("C-c g g" . git-grep)
          ("C-c g r" . git-grep-repo)
@@ -148,6 +168,7 @@ _e_: Explain error
                   ("C-c" consult-flycheck)))
 
 (use-package consult-flycheck
+  :after consult
   :ensure t)
 
 (use-package string-inflection
@@ -163,11 +184,6 @@ _e_: Explain error
 
 (use-package expreg
   :ensure t)
-
-(use-package company-quickhelp
-  :ensure t
-  :defer t
-  :hook global-company-mode)
 
 (use-package tramp
   :ensure nil

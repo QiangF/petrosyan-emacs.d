@@ -5,6 +5,7 @@
 
 ;;; Code:
 (notify-send "Tweaking appearance")
+
 (use-package all-the-icons
   :ensure t)
 
@@ -29,6 +30,16 @@
 (use-package fancy-compilation
   :ensure t
   :hook ((prog-mode . fancy-compilation-mode)))
+
+
+(use-package app-monochrome-dark-theme
+  :ensure t
+  :elpaca (:host github :repo "Greybeard-Entertainment/app-monochrome" :branch "barba"))
+
+(use-package app-monochrome-light-theme
+  :ensure t
+  :defer t
+  :elpaca (:host github :repo "Greybeard-Entertainment/app-monochrome" :branch "barba"))
 
 (use-package olivetti
   :ensure t
@@ -150,11 +161,6 @@
   :ensure nil
   :after company
   :hook ((eshell-mode . capf-autosuggest-mode)))
-
-(use-package all-the-icons-completion
-  :ensure t
-  :init
-  (all-the-icons-completion-mode))
 
 (use-package fold-dwim
   :ensure t)
