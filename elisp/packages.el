@@ -60,11 +60,15 @@
 (use-package rmsbolt
   :ensure t)
 
-(use-package jinx
-  :hook (emacs-startup . global-jinx-mode)
-  :hook (emacs-startup . (lambda () (flyspell-mode -1)))
-  :bind (("M-$" . jinx-correct)
-		 ("C-M-$" . jinx-languages)))
+;; Problematic
+;(use-package jinx
+;  :defer t
+;  :config
+;  (jinx--load-module)
+;  (make-thread #'(lambda()(jinx--mod-dict "any-lang") "my/jinx-init"))
+;  :hook (emacs-startup . global-jinx-mode)
+;  :bind (("M-$" . jinx-correct)
+;         ("C-M-$" . jinx-languages)))
 
 (use-package crdt
   :ensure t
@@ -221,18 +225,18 @@ _e_: Explain error
     (org-inside-LaTeX-fragment-p))
 
   (sp-with-modes 'org-mode
-    (sp-local-pair "*" "*"
-                   :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
-                   :skip-match 'sp--org-skip-asterisk)
-    (sp-local-pair "/" "/"
-                   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-    (sp-local-pair "~" "~"
-                   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-    (sp-local-pair "=" "="
-                   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-    (sp-local-pair "\\[" "\\]")
-    (sp-local-pair "\\(" "\\)")
-    (sp-local-pair "\emph{" "}")))
+				 (sp-local-pair "*" "*"
+								:unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
+								:skip-match 'sp--org-skip-asterisk)
+				 (sp-local-pair "/" "/"
+								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+				 (sp-local-pair "~" "~"
+								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+				 (sp-local-pair "=" "="
+								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+				 (sp-local-pair "\\[" "\\]")
+				 (sp-local-pair "\\(" "\\)")
+				 (sp-local-pair "\emph{" "}")))
 
 
 (use-package company-quickhelp
