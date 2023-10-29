@@ -1,4 +1,4 @@
-;;; package --- Summary
+;;; package --- Summary  -*- lexical-binding: t; -*-
 ;;; Commentary:
 ;;; General purpose packages.
 
@@ -33,8 +33,9 @@
 
 (use-package apheleia
   :ensure t
+  :delight
   :hook
-  (prog-mode . apheleia-mode))
+  (rust-mode . apheleia-mode))
 
 (use-package disposable-key
   :ensure t
@@ -48,7 +49,7 @@
   ("<f8>" . disposable-bind)
   ("<f9>" . disposable-bind)
   ;; f10 -- menu most DEs
-  ;; f11 -- fullscreen. Why would you want that IDK, but it doesn't hurt anyone
+  ;; f11 -- full-screen. Why would you want that IDK, but it doesn't hurt anyone
   ("<f12>" . disposable-bind)
   ("C-x M-r" . disposable-key-force-rebind))
 
@@ -77,6 +78,7 @@
 
 (use-package color-identifiers-mode
   :ensure t
+  :delight
   :hook (emacs-lisp-mode . color-identifiers-mode)
   :hook (python-mode . color-identifiers-mode)
   :hook (rust-ts-mode . color-identifiers-mode))
@@ -125,6 +127,7 @@
 
 (use-package aggressive-indent
   :ensure t
+  :delight
   :bind (("C-x <C-tab>" . aggressive-indent-mode))
   :hook ((emacs-lisp-mode rust-mode LaTeX-mode) . aggressive-indent-mode))
 
@@ -302,7 +305,8 @@ _e_: Explain error
 
 (use-package elmacro
   :ensure t
-  :init (elmacro-mode))
+  :delight
+  :config (elmacro-mode))
 
 (use-package multiple-cursors
   :ensure t
@@ -321,20 +325,21 @@ _a_: mark-all"
 
 (use-package drag-stuff
   :ensure t
+  :delight
   :hook
   (prog-mode . drag-stuff-mode)
   :bind ("C-t" . hydra-drag-stuff/body)
   :hydra
   (hydra-drag-stuff (:hint nil)
                     "
-_s_: tranpose s-exp       _<up>_: drag stuff up
+_s_: transpose s-exp       _<up>_: drag stuff up
 _p_: transpose paragraph  _<down>_: drag stuff down
 _w_: transpose word       _<left>_: drag left (word)
 _c_: transpose chars      _<right>_: drag right (word)
 
 _C-._: Check
 "
-                    ("<up>"  drag-stuff-up)
+					("<up>"  drag-stuff-up)
                     ("<down>" drag-stuff-down)
                     ("<right>" drag-stuff-right)
                     ("<left>" drag-stuff-left)
@@ -344,5 +349,12 @@ _C-._: Check
                     ("c" transpose-chars)
                     ("p" transpose-paragraphs)))
 
+(use-package key-quiz
+  :ensure t)
+
 (provide 'packages)
 ;;; packages.el ends here
+
+;; Local Variables:
+;; jinx-local-words: "DEs Difftastic Greybeard Petrosyan barba devs dwim emph"
+;; End:

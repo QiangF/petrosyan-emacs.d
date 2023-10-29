@@ -25,6 +25,12 @@
 	"(keymap-set" #'insert-define-key)
   (aas-set-snippets 'c-mode-common
     ";;" #'add-semicolon-at-end)
+  (aas-set-snippets 'rust-ts-mode
+	"tst" "#[cfg(test)]\nmod test {"
+	"fnnew" "/// Construct [`Self`]\n#[must_use]\npub fn new() -> Self {\ntodo!()\n}"
+	"muu" "#[must_use]"
+	"/#E" "///\n/// # Errors\n///"
+	"#d" "#[derive()]")
   :ensure t)
 
 (defun insert-interactive-defun ()

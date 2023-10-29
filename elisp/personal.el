@@ -41,16 +41,17 @@
   (string-match-p "^\\s-+" (buffer-substring-no-properties (point) (line-end-position))))
 
 (defun my:after-whitespace ()
-  "Return non-nil if we're after whitespace."
+  "Return non-nil if we're after white-space."
   (interactive "P")
   (string-match-p "\\s-+$" (buffer-substring-no-properties (line-beginning-position) (point))))
 
 (defun my:at-indentation ()
   "Return t if at indentation."
   (interactive "P")
+  ;; TODO: consider making these more efficient
   (string-match-p "^\\s-+$" (buffer-substring-no-properties (line-beginning-position) (point))))
 
-(defun my:interword ()                  ;TODO fix.
+(defun my:interword ()                  ;; TODO: implement function
   "Return t if inside a word."
   (interactive "P"))
 
@@ -61,7 +62,7 @@
       (select-window (active-minibuffer-window))
     (consult-mode-command)))
 
-(defun increment-number-at-point ()     ;TODO add numerical argument.
+(defun increment-number-at-point ()     ;; TODO: add numerical argument
   "Increment the number at point."
   (interactive)
   (skip-chars-backward "0-9")
@@ -77,8 +78,6 @@
   "Insert a fraction based on the compose key."
   (interactive)
   (let ((key last-input-event))
-    ;; TODO: ensure that all of these work
-    ;; TODO: find a way to ensure that these are mapped
     (message "%s" key)
     (cond
      ((equal key 189) (insert "\\frac{1}{2}"))
@@ -147,7 +146,7 @@ Delete the region (without killing)"
       (delete-char 1))))
 
 (defun my:backward-delete-char ()
-  "Fuck docstrings."
+  "Fuck doc-strings."
   (if (fboundp 'ivy-delete-char)  (ivy-backward-delete-char) (delete-char -1)))
 
 (defun delete-backward-char-dwim ()
@@ -189,8 +188,6 @@ Delete region without killing."
     (forward-line -1)
     (re-search-forward "^//!" (+ 3 (line-end-position)) t)))
 
-;; TODO: replace self-insert-command with this-command-keys
-
 (defun treesit-node-inside-p (node type)
   "Recurse up the tree of nodes to quickly check if a NODE is of TYPE."
   (cond ((null node) nil)
@@ -202,8 +199,7 @@ Delete region without killing."
   "Add a doc-comment."
   (interactive)
   (progn
-    (insert "\n//")
-    (insert (if (or (my:rust:previous-line-docstring-p) (is-top-line)) "! " "/ "))
+    (insert (if (or (my:rust:previous-line-docstring-p) (is-top-line)) "//! " "\n/// "))
     (indent-for-tab-command)))
 
 (defun my:rust:fn ()
@@ -220,11 +216,27 @@ Delete region without killing."
       (insert "}")
       (indent-for-tab-command))))
 
-(defun my:rust:ok ()
-  "Add Ok at the end of the function call."
+(defun my:rust:test ()
+  "Add test item."
+  ;; TODO: check if inside `mod test'
   (interactive)
-  (back-to-indentation)
-  (unless (looking-at "Ok") (insert "Ok((") (save-excursion (insert "))"))))
+  (progn
+	(insert "#[test]\n")
+	(call-interactively 'my:rust:fn)))
+
+(defun my:rust:ok ()
+  "Add OK at the end of the function call."
+  (interactive)
+  (if (use-region-p)
+	  (let ((start (region-beginning))
+            (end (region-end)))
+		(save-excursion
+		  (goto-char start)
+		  (insert "Ok(")
+		  (goto-char end)
+		  (insert ")")))
+	(back-to-indentation)
+	(unless (looking-at "Ok") (insert "Ok((") (save-excursion (insert "))")))))
 
 (defun my:org-rust-src ()
   "Add Rust source block."
@@ -266,5 +278,5 @@ Delete region without killing."
 ;;; personal.el ends here
 
 ;; Local Variables:
-;; jinx-local-words: "Recurse el frac"
+;; jinx-local-words: "Ok Recurse el fn frac impl todo"
 ;; End:

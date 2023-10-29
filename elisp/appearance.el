@@ -48,6 +48,7 @@
 
 (use-package scopeline
   :ensure t
+  :delight
   :after tree-sitter
   :config (add-hook 'tree-sitter-mode-hook #'scopeline-mode))
 
@@ -59,6 +60,7 @@
 
 (use-package highlight-indent-guides
   :ensure t
+  :delight
   :hook (prog-mode . highlight-indent-guides-mode)
   :custom
   (highlight-indent-guides-method 'bitmap)
@@ -155,6 +157,7 @@
 
 (use-package which-key
   :ensure t
+  :delight
   :init (which-key-mode))
 
 (use-package capf-autosuggest

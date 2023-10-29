@@ -21,3 +21,6 @@ session.*
 /logview-cache.extmap
 /projectile-bookmarks.eld
 /tree-sitter/
+/games/
+/speed-type/
+/elpaca/

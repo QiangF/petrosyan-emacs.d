@@ -28,7 +28,19 @@
   :ensure t)
 
 (use-package eglot
-  :ensure t)
+  :ensure t
+  :bind
+  ("C-c C-c r" . eglot-rename)
+  ("C-<return>" . eglot-code-actions))
+
+(use-package solidity-mode
+  :ensure t
+  )
+
+(use-package solidity-flycheck
+  :ensure t
+  :config
+  (setq solidity-flycheck-solium-checker-active t))
 
 (use-package eglot-x
   :ensure t
@@ -63,8 +75,6 @@
   :bind
   (:map rust-mode-map
         ("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
-        ("C-c C-c r" . eglot-rename)
-        ("C-<return>" . eglot-code-actions)
         ("M-<return>" . my:rust:doc)
         ("C-c i f" . my:rust:fn)
         ("C-c p" . my:rust:pub)))
@@ -78,8 +88,9 @@
         ("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
         ("C-S-<down-mouse-1>" . xref-find-definitions-other-window)
         ("M-<down-mouse-1>" . xref-find-references)
-        ("C-c C-c r" . eglot-rename)
-        ("C-<return>" . eglot-code-actions))
+		("M-<return>" . my:rust:doc)
+		("C-c i f" . my:rust:fn)
+		("C-c p" . my:rust:pub))
   :hook
   (rust-ts-mode . eglot-ensure))
 
@@ -128,11 +139,17 @@
   :ensure t)
 
 (defun insert-math-env ()
-  "Insert the new and fancy \(\) pair."
+  "Surround the selected region with \\( and \\) in LaTeX, or inserts the pair \\(\\) if no region is active."
   (interactive)
-  (insert "\\(")
-  (save-excursion
-    (insert "\\)")))
+  (if (region-active-p)
+      (let ((start (region-beginning))
+            (end (region-end)))
+        (goto-char end)
+        (insert "\\)")
+        (goto-char start)
+        (insert "\\("))
+    (insert "\\(\\)")))
+
 
 (use-package tex
   :ensure auctex
@@ -212,7 +229,7 @@
   :init
   (elpy-enable)
   :hook
-  ((python-mode . tree-sitter-hl-mode))
+  ((python-mode . python-ts-mode))
   :config
   :bind (:map elpy-mode-map ("M-q" . elpy-format-code)))
 
