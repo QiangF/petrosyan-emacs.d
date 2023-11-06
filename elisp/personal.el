@@ -217,9 +217,8 @@ Delete region without killing."
   "Add test item."
   ;; TODO: check if inside `mod test'
   (interactive)
-  (progn
-	(insert "#[test]\n")
-	(call-interactively 'my:rust:fn)))
+  (insert "#[test]\n")
+  (funcall-interactively 'my:rust:fn "test"))
 
 (defun my:rust:ok ()
   "Add OK at the end of the function call."
