@@ -223,16 +223,23 @@ Delete region without killing."
 (defun my:rust:ok ()
   "Add OK at the end of the function call."
   (interactive)
-  (if (use-region-p)
-	  (let ((start (region-beginning))
-            (end (region-end)))
-		(save-excursion
-		  (goto-char start)
+  (if (treesit-node-inside-p (treesit-node-at (point)) "function_item")
+	  (if (use-region-p)
+		  (let ((start (region-beginning))
+				(end (region-end)))
+			(save-excursion
+			  (goto-char end)
+			  (insert ")")
+			  (goto-char start)
+			  (insert "Ok(")))
+		(back-to-indentation)
+		(unless (looking-at "Ok")
 		  (insert "Ok(")
-		  (goto-char end)
-		  (insert ")")))
-	(back-to-indentation)
-	(unless (looking-at "Ok") (insert "Ok((") (save-excursion (insert "))")))))
+		  (when (eolp) (insert "()"))
+		  (save-excursion
+			(end-of-visual-line)
+			(insert ")")))))
+  (funcall-interactively 'my:rust:fn "fallible_function" "" "Result<(), Box<dyn std::error::Error>>"))
 
 (defun my:org-rust-src ()
   "Add Rust source block."
