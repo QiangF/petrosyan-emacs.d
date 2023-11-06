@@ -23,14 +23,13 @@
     "(defun" #'insert-interactive-defun
     "(define-key" #'insert-define-key
 	"(keymap-set" #'insert-define-key)
-  (aas-set-snippets 'c-mode-common
-    ";;" #'add-semicolon-at-end)
   (aas-set-snippets 'rust-ts-mode
 	"tst" "#[cfg(test)]\nmod test {"
 	"fnnew" "/// Construct [`Self`]\n#[must_use]\npub fn new() -> Self {\ntodo!()\n}"
 	"muu" "#[must_use]"
 	"/#E" "///\n/// # Errors\n///"
-	"#d" "#[derive()]")
+	"#d" "#[derive()]"
+	";;" #'add-semicolon-at-end)
   :ensure t)
 
 (defun insert-interactive-defun ()
@@ -59,6 +58,12 @@
   (ensure-separate-form)
   (insert "(use-package ")
   (save-excursion (insert "\n:ensure t)") (indent-for-tab-command)))
+
+(defun add-semicolon-at-end ()
+  "Insert semicolon at the end of a line."
+  (interactive)
+  (move-end-of-line 1)
+  (insert ";"))
 
 (provide 'snippets)
 ;;; snippets.el ends here

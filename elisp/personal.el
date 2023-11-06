@@ -17,12 +17,6 @@
   (eldoc-idle-delay 0.2)
   (eldoc-minor-mode-string nil))
 
-(defun add-semicolon-at-end ()
-  "Insert semicolon at the end of a line."
-  (interactive)
-  (move-end-of-line 1)
-  (insert ";"))
-
 (defun delete-whole-line ()
   "Delete the entire line *without* putting it in the `kill-ring`."
   (interactive)
