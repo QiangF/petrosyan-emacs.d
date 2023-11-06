@@ -46,9 +46,6 @@
 (global-set-key (kbd "C-c w") 'whitespace-cleanup)
 (global-set-key (kbd "C-z") 'undo)
 (global-set-key (kbd "C-x u") 'undo-tree-mode)
-
-(key-chord-define-global "{}" 'bsd-style-braces) ;TODO: buggy fn.
-
 (global-set-key (kbd "C-x r") 'revert-buffer)
 (global-set-key (kbd "C-x C-r") 'auto-revert-mode)
 (global-set-key (kbd "C-x C-l") 'lsp)
