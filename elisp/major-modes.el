@@ -34,8 +34,7 @@
   ("C-<return>" . eglot-code-actions))
 
 (use-package solidity-mode
-  :ensure t
-  )
+  :ensure t)
 
 (use-package solidity-flycheck
   :ensure t

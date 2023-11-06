@@ -1,4 +1,4 @@
-;;; personal --- my personal function definitions.
+;;; personal --- my personal function definitions.  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 ;; personal function file
@@ -175,6 +175,8 @@ Delete region without killing."
       (insert "impl ") (company-complete))
      (t (self-insert-command 1)))))
 
+
+
 (defun my:rust:previous-line-docstring-p ()
   "Non-nil if previous line is a rust //! doc-string."
   (interactive)
@@ -187,7 +189,6 @@ Delete region without killing."
   (cond ((null node) nil)
         ((string= type (treesit-node-type node)) node)
         (node (treesit-node-inside-p (treesit-node-parent node) type))))
-
 
 (defun my:rust:doc ()
   "Add a doc-comment."
