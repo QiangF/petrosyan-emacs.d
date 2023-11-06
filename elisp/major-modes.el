@@ -88,10 +88,13 @@
         ("C-S-<down-mouse-1>" . xref-find-definitions-other-window)
         ("M-<down-mouse-1>" . xref-find-references)
 		("M-<return>" . my:rust:doc)
+		("C-c i i" . my:rust:impl)
 		("C-c i f" . my:rust:fn)
+		("C-c i t" . my:rust:test)
+		("C-c i o" . my:rust:ok)
 		("C-c p" . my:rust:pub))
   :hook
-  (rust-ts-mode . eglot-ensure))
+  (rust-ts-mode . aggressive-indent-mode))
 
 (use-package projectile
   :ensure t
