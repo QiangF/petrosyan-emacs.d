@@ -197,19 +197,21 @@ Delete region without killing."
     (insert (if (or (my:rust:previous-line-docstring-p) (is-top-line)) "//! " "\n/// "))
     (indent-for-tab-command)))
 
-(defun my:rust:fn ()
-  "Add fn item."
+(defun my:rust:fn (&optional fn-name arguments return)
+  "Add fn item with the name FN-NAME(ARGUMENTS) -> RETURN."
   (interactive)
   (when (or (bolp) (my:at-indentation))
-    (insert "fn ")
-    (indent-for-tab-command)
-    (insert "function() {\n")
-    (indent-for-tab-command)
-    (save-excursion
-      (insert "todo!()\n")
-      (indent-for-tab-command)
-      (insert "}")
-      (indent-for-tab-command))))
+	(let ((function-name (if fn-name fn-name "function"))
+		  (return-clause (if return (concat " -> " return) "")))
+	  (progn
+		(insert "fn ")
+		(indent-for-tab-command)
+		(insert (format "%s(%s)%s {\n" function-name (or arguments "") return-clause))
+		(save-excursion
+		  (indent-for-tab-command)
+		  (insert "todo!()\n")
+		  (insert "}")
+		  (indent-for-tab-command))))))
 
 (defun my:rust:test ()
   "Add test item."
