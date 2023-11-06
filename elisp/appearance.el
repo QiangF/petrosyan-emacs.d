@@ -102,7 +102,8 @@
 (use-package marginalia
   :ensure t
   :bind (:map minibuffer-local-map
-              ("M-A" . marginalia-cycle))
+              ("s-a" . marginalia-cycle)
+			  ("M-a" . marginalia-cycle))
   :config
   (marginalia-mode))
 
