@@ -44,13 +44,13 @@
 		 :repo "Greybeard-Entertainment/disposable-key"
 		 :branch "barba")
   :bind
-  ("<f6>" . disposable-bind)
-  ("<f7>" . disposable-bind)
-  ("<f8>" . disposable-bind)
-  ("<f9>" . disposable-bind)
+  ("<f6>" . disposable-key-bind)
+  ("<f7>" . disposable-key-bind)
+  ("<f8>" . disposable-key-bind)
+  ("<f9>" . disposable-key-bind)
   ;; f10 -- menu most DEs
   ;; f11 -- full-screen. Why would you want that IDK, but it doesn't hurt anyone
-  ("<f12>" . disposable-bind)
+  ("<f12>" . disposable-key-bind)
   ("C-x M-r" . disposable-key-force-rebind))
 
 (use-package dirvish

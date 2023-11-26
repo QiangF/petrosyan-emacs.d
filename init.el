@@ -129,14 +129,19 @@
    '(java-mode java-ts-mode js-mode js-ts-mode ruby-mode ruby-ts-mode rust-mode rust-ts-mode haskell-mode kotlin-mode swift-mode csharp-mode csharp-ts-mode objc-mode typescript-ts-mode typescript-mode python-mode python-ts-mode dart-mode go-mode go-ts-mode scala-mode groovy-mode solidity-mode))
  '(magit-todos-insert-after '(bottom) nil nil "Changed by setter of obsolete option `magit-todos-insert-at'")
  '(package-selected-packages
-   '(yaml-mode which-key vertico-posframe undo-tree smartparens rainbow-mode rainbow-delimiters projectile org-tree-slide org-modern orderless nix-mode markdown-mode marginalia magit kotlin-mode json-mode hydra gcmh expreg embark-consult editorconfig dockerfile-mode diminish diff-hl delight crdt company cdlatex auctex async aggressive-indent))
+   '(edit-indirect yaml-mode which-key vertico-posframe undo-tree smartparens rainbow-mode rainbow-delimiters projectile org-tree-slide org-modern orderless nix-mode markdown-mode marginalia magit kotlin-mode json-mode hydra gcmh expreg embark-consult editorconfig dockerfile-mode diminish diff-hl delight crdt company cdlatex auctex async aggressive-indent))
  '(safe-local-variable-values
-   '((jinx-local-words . "Hyperledger amcl deserialize hasher isunity len sig struct")
-	 (jinx-local-words . "Ok Recurse el fn frac impl todo"))))
+   '((jinx-local-words . "Fira Plex el gmail")
+	 (jinx-local-words . "el")
+	 (jinx-local-words . "DEs Difftastic Greybeard Petrosyan barba devs dwim emph")
+	 (jinx-local-words . "Hyperledger amcl deserialize hasher isunity len sig struct")
+	 (jinx-local-words . "Ok Recurse el fn frac impl todo")))
+ '(show-trailing-whitespace t))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(fancy-compilation-default-face ((t (:inherit default)))))
+ '(fancy-compilation-default-face ((t (:inherit default))))
+ '(trailing-whitespace ((t (:underline "blue")))))
 
