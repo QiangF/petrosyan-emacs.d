@@ -24,11 +24,13 @@
     "(define-key" #'insert-define-key
 	"(keymap-set" #'insert-define-key)
   (aas-set-snippets 'rust-ts-mode
-	"tst" "#[cfg(test)]\nmod test {"
+	"mod test" "#[cfg(test)]\nmod test {\n    "
 	"fnnew" "/// Construct [`Self`]\n#[must_use]\npub fn new() -> Self {\ntodo!()\n}"
 	"muu" "#[must_use]"
-	"/#E" "///\n/// # Errors\n///"
 	"#d" "#[derive()]"
+	"#c" "#[cfg(feature = "
+	"//t" "// TODO: "
+	"]p" "println!(\"{}\");"
 	";;" #'add-semicolon-at-end)
   :ensure t)
 
@@ -64,6 +66,8 @@
   (interactive)
   (move-end-of-line 1)
   (insert ";"))
+
+
 
 (provide 'snippets)
 ;;; snippets.el ends here
