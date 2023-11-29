@@ -58,26 +58,6 @@
   :config
   (global-flycheck-eglot-mode 1))
 
-(use-package rust-mode
-  :ensure t
-  :chords
-  (:map rust-mode-map
-        ("TT" . (lambda () (interactive) (insert "todo!()")))
-        ("#d" . (lambda () (interactive) (insert "#[derive(")))
-        ("#m" . (lambda () (interactive) (insert "#[must_use]")))
-        ("#i" . (lambda () (interactive) (insert "#[inline]")))
-        ("ok" . my:rust:ok))
-  :custom
-  (lsp-rust-analyzer-macro-expansion-method 'rustic-analyzer-macro-expand)
-  :hook
-  (rust-mode . eglot-ensure)
-  :bind
-  (:map rust-mode-map
-        ("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
-        ("M-<return>" . my:rust:doc)
-        ("C-c i f" . my:rust:fn)
-        ("C-c p" . my:rust:pub)))
-
 (use-package rust-ts-mode
   :ensure nil
   :elpaca nil
