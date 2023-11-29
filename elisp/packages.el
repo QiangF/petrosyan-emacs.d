@@ -288,7 +288,6 @@ _e_: Explain error
 (use-package org
   :ensure nil
   :elpaca nil
-  :hook (org-mode . toggle-text-mode-auto-fill)
   :chords ((".." . 'full-stop))
   :custom
   (org-edit-src-auto-save-idle-delay 3)
