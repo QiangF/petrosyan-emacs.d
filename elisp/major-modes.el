@@ -21,18 +21,18 @@
   :elpaca nil
   :config
   (defun full-stop ()
-    "Produce a full stop, fill column and save file."
-    (interactive)
-    (insert ".")
-    (if (eolp)
-        (progn
-          (org-fill-paragraph)
-          (save-buffer)
-          (insert " "))
-      (progn
-        (save-excursion (capitalize-word 1))
-        (insert " ")
-        (forward-char 1)))))
+	"Produce a full stop, fill column and save file."
+	(interactive)
+	(insert ".")
+	(if (eolp)
+		(progn
+		  (org-fill-paragraph)
+		  (save-buffer)
+		  (insert " "))
+	  (progn
+		(save-excursion (capitalize-word 1))
+		(insert " ")
+		(forward-char 1)))))
 
 (use-package markdown-mode
   :ensure t)
