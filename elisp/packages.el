@@ -297,8 +297,6 @@ _e_: Explain error
   (org-export-creator-string "Aleksandr Petrosyan")
   (org-export-in-background t))
 
-
-
 (use-package editorconfig
   :ensure t)
 
@@ -330,8 +328,9 @@ _a_: mark-all"
   (prog-mode . drag-stuff-mode)
   :bind ("C-t" . hydra-drag-stuff/body)
   :hydra
-  (hydra-drag-stuff (:hint nil)
-                    "
+  (hydra-drag-stuff
+   (:hint nil)
+   "
 _s_: transpose s-exp       _<up>_: drag stuff up
 _p_: transpose paragraph  _<down>_: drag stuff down
 _w_: transpose word       _<left>_: drag left (word)
@@ -339,15 +338,15 @@ _c_: transpose chars      _<right>_: drag right (word)
 
 _C-._: Check
 "
-					("<up>"  drag-stuff-up)
-                    ("<down>" drag-stuff-down)
-                    ("<right>" drag-stuff-right)
-                    ("<left>" drag-stuff-left)
-                    ("C-." ispell-word)
-                    ("s" sp-transpose-sexp)
-                    ("w" transpose-words)
-                    ("c" transpose-chars)
-                    ("p" transpose-paragraphs)))
+   ("<up>"  drag-stuff-up)
+   ("<down>" drag-stuff-down)
+   ("<right>" drag-stuff-right)
+   ("<left>" drag-stuff-left)
+   ("C-." ispell-word)
+   ("s" sp-transpose-sexp)
+   ("w" transpose-words)
+   ("c" transpose-chars)
+   ("p" transpose-paragraphs)))
 
 (use-package key-quiz
   :ensure t)
