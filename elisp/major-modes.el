@@ -38,10 +38,10 @@
   :ensure t)
 
 (use-package eglot
-  :ensure t
-  :bind
-  ("C-c C-c r" . eglot-rename)
-  ("C-<return>" . eglot-code-actions))
+  :ensure t)
+
+(use-package web-mode
+  :ensure t)
 
 (use-package solidity-mode
   :ensure t)
@@ -57,7 +57,6 @@
   (:host github
 		 :repo "nemethf/eglot-x"
 		 :branch "master")
-  
   :config
   (with-eval-after-load 'eglot (require 'eglot-x)
 						(eglot-x-setup)))
@@ -71,12 +70,15 @@
 (use-package rust-ts-mode
   :ensure nil
   :elpaca nil
-  :chords
   :bind
   (:map rust-ts-mode-map
-        ("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
-        ("C-S-<down-mouse-1>" . xref-find-definitions-other-window)
-        ("M-<down-mouse-1>" . xref-find-references)
+		("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
+		("C-S-<down-mouse-1>" . xref-find-definitions-other-window)
+		("M-<down-mouse-1>" . xref-find-references)
+
+		("C-c C-c r" . eglot-rename)
+		("C-<return>" . eglot-code-actions)
+
 		("M-<return>" . my:rust:doc)
 		("C-c i i" . my:rust:impl)
 		("C-c i f" . my:rust:fn)
