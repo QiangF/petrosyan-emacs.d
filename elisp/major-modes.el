@@ -90,6 +90,9 @@
   :hook
   (rust-ts-mode . eglot))
 
+(use-package rust-mode
+  :ensure t)
+
 (use-package projectile
   :ensure t
   :hook (prog-mode . projectile-mode))

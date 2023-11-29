@@ -9,7 +9,6 @@
   :hook (rust-ts-mode . aas-activate-for-major-mode)
   :hook (emacs-lisp-mode . aas-activate-for-major-mode)
   :hook (org-mode . aas-activate-for-major-mode)
-  :hook (rust-mode . aas-activate-for-major-mode)
   :functions aas-set-snippets
   :config
   (aas-set-snippets 'org-mode
