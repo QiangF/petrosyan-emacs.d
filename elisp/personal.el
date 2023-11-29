@@ -116,8 +116,11 @@
 (defun nav-forward ()
   "Navigate forward by line."
   (interactive)
-  (if (eolp) (right-char)
-    (if (and (bolp) (my:before-whitespace)) (forward-to-indentation 0) (end-of-visual-line))))
+  (if (eolp)
+	  (right-char)
+    (if (and (bolp) (my:before-whitespace))
+		(forward-to-indentation 0)
+	  (end-of-visual-line))))
 
 (defun kill-dwim ()
   "Kill smartly.
