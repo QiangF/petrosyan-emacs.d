@@ -269,11 +269,6 @@ _e_: Explain error
        [("D" "Difftastic diff (dwim)" difftastic-magit-diff)
         ("S" "Difftastic show" difftastic-magit-show)])))
 
-(use-package magit-popup
-  :ensure t
-  :after magit
-  :demand t)
-
 (use-package magit-todos
   :ensure t
   :defer t
