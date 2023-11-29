@@ -67,6 +67,8 @@
     (1+
      (string-to-number (match-string 0))))))
 
+(defalias 'toggle-proportional-fonts 'variable-pitch-mode)
+
 
 (defun my:LaTeX-insert-frac ()
   "Insert a fraction based on the compose key."

@@ -44,7 +44,8 @@
 (use-package olivetti
   :ensure t
   :bind
-  ("C-<f11>" . olivetti-mode))
+  ("C-<f11>" . olivetti-mode)
+  ("C-S-<f11>" . variable-pitch-mode))
 
 (use-package scopeline
   :ensure t
@@ -54,9 +55,8 @@
 
 (use-package org-modern
   :ensure t
-  :after org-mode
-  :hook
-  (org-mode . org-modern-mode))
+  :config
+  (global-org-modern-mode))
 
 (use-package highlight-indent-guides
   :ensure t
