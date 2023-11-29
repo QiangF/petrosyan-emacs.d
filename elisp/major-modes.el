@@ -94,7 +94,9 @@
 		("C-c i o" . my:rust:ok)
 		("C-c p" . my:rust:pub))
   :hook
-  (rust-ts-mode . aggressive-indent-mode))
+  (rust-ts-mode . aggressive-indent-mode)
+  :hook
+  (rust-ts-mode . eglot))
 
 (use-package projectile
   :ensure t
@@ -104,8 +106,8 @@
   :ensure t
   :after (typescript-mode company flycheck)
   :hook ((typescript-mode . tide-setup)
-         (typescript-mode . tide-hl-identifier-mode)
-         (before-save . tide-format-before-save)))
+		 (typescript-mode . tide-hl-identifier-mode)
+		 (before-save . tide-format-before-save)))
 
 (use-package cargo-mode                 ;TODO sane bindings
   :ensure t
@@ -144,13 +146,13 @@
   "Surround the selected region with \\( and \\) in LaTeX, or inserts the pair \\(\\) if no region is active."
   (interactive)
   (if (region-active-p)
-      (let ((start (region-beginning))
-            (end (region-end)))
-        (goto-char end)
-        (insert "\\)")
-        (goto-char start)
-        (insert "\\("))
-    (insert "\\(\\)")))
+	  (let ((start (region-beginning))
+			(end (region-end)))
+		(goto-char end)
+		(insert "\\)")
+		(goto-char start)
+		(insert "\\("))
+	(insert "\\(\\)")))
 
 
 (use-package tex
@@ -166,30 +168,30 @@
   (setq reftex-plug-into-AUCTeX t)
 
   (defun undollar ()
-    "Remove the obsolete LaTeX $ math mode delineation."
-    (interactive)
-    (if (texmathp)
-        (progn (save-excursion (search-backward "$")
-                               (delete-char 1)
-                               (insert "\\("))
-               (save-excursion(search-forward "$")
-                              (backward-delete-char 1)
-                              (insert "\\)")))
-      (progn (search-forward "$")
-             (backward-delete-char 1)
-             (insert "\\(")
-             (search-forward "$")
-             (backward-delete-char 1)
-             (insert "\\)"))))
+	"Remove the obsolete LaTeX $ math mode delineation."
+	(interactive)
+	(if (texmathp)
+		(progn (save-excursion (search-backward "$")
+							   (delete-char 1)
+							   (insert "\\("))
+			   (save-excursion(search-forward "$")
+							  (backward-delete-char 1)
+							  (insert "\\)")))
+	  (progn (search-forward "$")
+			 (backward-delete-char 1)
+			 (insert "\\(")
+			 (search-forward "$")
+			 (backward-delete-char 1)
+			 (insert "\\)"))))
 
   ;; (setcar (cdr (assoc 'output-pdf TeX-view-program-selection)) "Okular")
   :hook (LaTeX-mode
-         . (lambda ()
-             (progn
-               (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
-               (setq TeX-electric-math t)
-               (turn-on-reftex)))
-         )
+		 . (lambda ()
+			 (progn
+			   (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
+			   (setq TeX-electric-math t)
+			   (turn-on-reftex)))
+		 )
   ;; :hook (LaTeX-mode . toggle-text-mode-auto-fill)
   :bind
   ("s-u" . undollar)
@@ -202,24 +204,24 @@
   :ensure t
   :bind
   (:map cdlatex-mode-map
-        ("(" . LaTeX-insert-left-brace)
-        ("[" . LaTeX-insert-left-brace)
-        ("{" . LaTeX-insert-left-brace)
-        ("½" . my:LaTeX-insert-frac)
-        ("⅓" . my:LaTeX-insert-frac)
-        ("¼" . my:LaTeX-insert-frac)
-        ("⅕" . my:LaTeX-insert-frac)
-        ("⅖" . my:LaTeX-insert-frac)
-        ("⅗" . my:LaTeX-insert-frac)
-        ("⅘" . my:LaTeX-insert-frac)
-        ("⅙" . my:LaTeX-insert-frac)
-        ("⅐" . my:LaTeX-insert-frac)
-        ("⅛" . my:LaTeX-insert-frac)
-        ("⅔" . my:LaTeX-insert-frac)
-        ("$" . insert-math-env)
-        ;; ("s-]" . org-ref-helm-insert-ref-link)
-        ;; ("s-[" . org-ref-helm-insert-label-link)
-        )
+		("(" . LaTeX-insert-left-brace)
+		("[" . LaTeX-insert-left-brace)
+		("{" . LaTeX-insert-left-brace)
+		("½" . my:LaTeX-insert-frac)
+		("⅓" . my:LaTeX-insert-frac)
+		("¼" . my:LaTeX-insert-frac)
+		("⅕" . my:LaTeX-insert-frac)
+		("⅖" . my:LaTeX-insert-frac)
+		("⅗" . my:LaTeX-insert-frac)
+		("⅘" . my:LaTeX-insert-frac)
+		("⅙" . my:LaTeX-insert-frac)
+		("⅐" . my:LaTeX-insert-frac)
+		("⅛" . my:LaTeX-insert-frac)
+		("⅔" . my:LaTeX-insert-frac)
+		("$" . insert-math-env)
+		;; ("s-]" . org-ref-helm-insert-ref-link)
+		;; ("s-[" . org-ref-helm-insert-label-link)
+		)
   :custom
   (cdlatex-paired-parens "")
   (cdlatex-use-dollar-to-ensure-math nil))
