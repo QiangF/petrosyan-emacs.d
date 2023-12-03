@@ -88,7 +88,7 @@
   :hook
   (rust-ts-mode . aggressive-indent-mode)
   :hook
-  (rust-ts-mode . eglot))
+  (rust-ts-mode . eglot-ensure))
 
 (use-package rust-mode
   :ensure t)

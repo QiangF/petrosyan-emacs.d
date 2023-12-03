@@ -17,6 +17,10 @@
   (eldoc-idle-delay 0.2)
   (eldoc-minor-mode-string nil))
 
+(defun display-ansi-colors ()
+  (interactive)
+  (ansi-color-apply-on-region (point-min) (point-max)))
+
 (defun delete-whole-line ()
   "Delete the entire line *without* putting it in the `kill-ring`."
   (interactive)
