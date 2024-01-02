@@ -34,6 +34,11 @@
 		(insert " ")
 		(forward-char 1)))))
 
+(use-package jai-mode
+  :elpaca
+  (:host github :repo "krig/jai-mode" :branch "master")
+  :ensure t)
+
 (use-package markdown-mode
   :ensure t)
 
