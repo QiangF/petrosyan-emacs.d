@@ -17,8 +17,6 @@
   (company-idle-delay 60 "Not a huge fan of it interrupting my work")
   (company-insertion-triggers nil "Not a huge fan of it holding TAB hostage either"))
 
-;; THE SHITTY MERGE MODE
-;; FUCK YOU FUCK YOU FUCK YOU FUCK YOU!!!
 (use-package smerge-mode
   :ensure nil
   :elpaca nil

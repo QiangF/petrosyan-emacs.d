@@ -31,7 +31,6 @@
   :ensure t
   :hook ((prog-mode . fancy-compilation-mode)))
 
-
 (use-package app-monochrome-dark-theme
   :ensure t
   :elpaca (:host github :repo "Greybeard-Entertainment/app-monochrome" :branch "barba"))
@@ -113,11 +112,6 @@
   :bind
   ("C-M-s" . consult-eglot-symbols))
 
-(use-package vertico-posframe
-  :ensure t
-  :after vertico
-  :config (vertico-posframe-mode 1))
-
 (use-package embark
   :ensure t
   :bind
@@ -130,27 +124,12 @@
   :ensure t
   :hook (marginalia-mode . all-the-icons-completion-marginalia-setup))
 
-(use-package tree-sitter
-  :ensure t
-  :hook
-  (tree-sitter-after-on . tree-sitter-hl-mode)
-  :custom
-  (global-tree-sitter-mode t))
-
-(use-package tree-sitter-langs
-  :ensure t)
-
 (use-package orderless
   :ensure t
   :custom
   (completion-styles '(orderless basic))
   (completion-category-overrides '((file (styles basic partial-completion))))
   (orderless-matching-styles '(orderless-initialism orderless-literal)))
-
-(use-package flycheck-posframe
-  :ensure t
-  :after flycheck
-  :config (add-hook 'flycheck-mode-hook #'flycheck-posframe-mode))
 
 (use-package zoom
   :ensure t
@@ -166,11 +145,15 @@
   :after company
   :hook ((eshell-mode . capf-autosuggest-mode)))
 
-(use-package fold-dwim
-  :ensure t)
+(use-package transient
+  :ensure t
+  :config
 
-(use-package solaire-mode
-  :ensure t)
+  (transient-define-prefix outline-navigate ()
+	:transient-suffix     'transient--do-stay
+	:transient-non-suffix 'transient--do-warn
+	[("p" "previous visible heading" outline-previous-visible-heading)
+	 ("n" "next visible heading" outline-next-visible-heading)]))
 
 (use-package diff-hl
   :ensure t
@@ -214,20 +197,6 @@
   :config
   ;; Enable in all Eshell buffers.
   (eshell-syntax-highlighting-global-mode +1))
-
-(defun toggle-transparency ()
-  "Toggle transparency on main Emacs frame."
-  (interactive)
-  (let ((alpha (frame-parameter nil 'alpha)))
-    (set-frame-parameter
-     nil 'alpha
-     (if (eql (cond ((numberp alpha) alpha)
-                    ((numberp (cdr alpha)) (cdr alpha))
-                    ;; Also handle undocumented (<active> <inactive>) form.
-                    ((numberp (cadr alpha)) (cadr alpha))) 100)
-         '(85 . 50)
-       '(100 . 100)))))
-
 
 (add-hook 'prog-mode-hook 'display-line-numbers-mode)
 
