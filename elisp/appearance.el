@@ -42,6 +42,7 @@
 
 (use-package olivetti
   :ensure t
+  :hook (org-mode . olivetti-mode)
   :bind
   ("C-<f11>" . olivetti-mode)
   ("C-S-<f11>" . variable-pitch-mode))
@@ -49,13 +50,29 @@
 (use-package scopeline
   :ensure t
   :delight
-  :after tree-sitter
-  :config (add-hook 'tree-sitter-mode-hook #'scopeline-mode))
+  :hook (prog-mode . scopeline-mode))
 
 (use-package org-modern
   :ensure t
   :config
-  (global-org-modern-mode))
+  (global-org-modern-mode)
+  (defun org-toggle-emphasis ()
+	"Toggle hiding/showing of org emphasize markers."
+	(interactive)
+	(if org-hide-emphasis-markers
+		(set-variable 'org-hide-emphasis-markers nil)
+      (set-variable 'org-hide-emphasis-markers t))
+	(org-mode-restart))
+  (defalias 'org-toggle-markup 'org-toggle-emphasis)
+
+  (defun my:split-sentence()
+	"Add newline after the end of the sentence"
+	(interactive)
+	(forward-sentence)
+	(org-return nil nil t))
+  :bind
+  ("s-." . my:split-sentence)
+  ("C-s-<f11>" . org-toggle-emphasis))
 
 (use-package highlight-indent-guides
   :ensure t
