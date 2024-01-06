@@ -19,9 +19,17 @@
   (eldoc-idle-delay 0.2)
   (eldoc-minor-mode-string nil))
 
-(defun display-ansi-colors ()
+;; (defun display-ansi-colors ()
+;;   (interactive)
+;;   (ansi-color-apply-on-region (point-min) (point-max)))
+
+(defun ansi-colour-no-modify()
+  "Colourise the display of a buffer using `tty-format'."
   (interactive)
-  (ansi-color-apply-on-region (point-min) (point-max)))
+  (require 'tty-format)
+  (format-decode-buffer 'ansi-colors))
+
+(add-to-list 'auto-mode-alist '("\\.log\\'" . display-ansi-colors))
 
 (defun delete-whole-line ()
   "Delete the entire line *without* putting it in the `kill-ring`."
