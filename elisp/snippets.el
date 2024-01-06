@@ -15,8 +15,13 @@
     "]a" "#+AUTHOR: Aleksandr Petrosyan"
     "]t" "#+TITLE: "
     "]d" (lambda () (interactive) (insert "#+DATE: ") (insert (shell-command-to-string "echo -n $(date +%Y-%m-%d)")))
+	"<quot" "#+BEGIN_QUOTE"
+	">quot" "#+END_QUOTE"
 	"<src" "#+BEGIN_SRC"
-	">src" "#+END_SRC")
+	">src" "#+END_SRC"
+	"eg." "/e.g./ "
+	"eg." "/i.e./ "
+	". " ".  ")
   (aas-set-snippets 'emacs-lisp-mode
     "]up" #'insert-use-package
     "(defun" #'insert-interactive-defun
