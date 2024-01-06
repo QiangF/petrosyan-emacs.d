@@ -20,10 +20,23 @@
   :ensure nil
   :elpaca nil
   :defer t
+  :config
+  (transient-define-prefix smerge-transient ()
+	:transient-suffix 'transient--do-stay
+	:transient-non-suffix 'transient-do-warn
+	["Navigation"
+	 ("n" "Next conflict" smerge-next)
+	 ("p" "Previous conflict" smerge-previous)]
+	["Conflict resolution"
+	 ("<up>" "Keep upper (TODO, figure out if it's ours or theirs)" smerge-keep-upper)
+	 ("<down>" "Keep lower (TODO, figure out if it's ours or theirs)" smerge-keep-lower)
+	 ("C-c" "Keep the one where the point is" smerge-keep-current)]
+	)
   :custom
   (smerge-command-prefix (kbd "M-m"))
   :bind
   (:map smerge-mode-map
+		("C-c C-." . smerge-transient)
         ("M-<down>" . smerge-keep-lower)
         ("M-<up>" . smerge-keep-upper)
         ("C-c C-c" . smerge-keep-current)))
@@ -82,17 +95,17 @@
 
 (use-package helpful
   :ensure t
+  :after transient
   :bind
-  ("C-h" . helpful-hydra/body)
-  :hydra
-  (helpful-hydra
-   (:hint "Help, press one of the following highlighted keys to get a kind of help that you think you need")
-   ("f" helpful-command "Function or Command")
-   ("s" helpful-symbol "Symbol, anything that is bound to a name")
-   ("m" helpful-macro "Macro (for elisp devs)")
-   ("v" helpful-variable "Variable")
-   ("k" helpful-key "Function bound to key")
-   ("p" helpful-at-point "Elisp symbol at point")))
+  ("C-h" . helpful-help-transient)
+  :config
+  (transient-define-prefix helpful-help-transient ()
+	[("f" "Function or command" helpful-command)
+	 ("s" "Symbol, or emacs non-interactive function" helpful-symbol)
+	 ("m" "Macro (for elisp development)" helpful-macro)
+	 ("v" "Variable" helpful-variable)
+	 ("k" "Function that is bound to this key sequence" helpful-key)])
+  )
 
 (use-package electric-operator
   :ensure t
@@ -140,28 +153,23 @@
   :ensure t
   :defer t)
 
-
 (use-package flycheck
   :ensure t
   :defer t
   :hook (after-init . global-flycheck-mode)
+  :config
+  (transient-define-prefix flycheck-transient ()
+	:transient-suffix     'transient--do-stay
+	:transient-non-suffix 'transient--do-warn
+	["Flycheck basics"
+	 ("c" "Check buffer" flycheck-buffer)
+	 ("n" "Next error" flycheck-next-error)
+	 ("p" "Previous error" flycheck-previous-error)
+	 ("e" "Explain error at point" flycheck-explain-error-at-point)
+	 ("X" "Disable checker" flycheck-disable-checker)
+	 ("C-c" "Consult" consult-flycheck)])
   :bind
-  ("C-c C-x C-c" . flycheck-hydra/body)
-  :hydra
-  (flycheck-hydra (:hint nil)
-                  "
-_c_: Check buffer     _X_: Disable checker
-_n_: Next Error       _S_: Select checker
-_p_: Previous error   _C-c_: Consult flycheck
-_e_: Explain error
-"
-                  ("c" flycheck-buffer)
-                  ("S" flycheck-select-checker)
-                  ("n" flycheck-next-error)
-                  ("p" flycheck-previous-error)
-                  ("e" flycheck-explain-error-at-point)
-                  ("X" flycheck-disable-checker)
-                  ("C-c" consult-flycheck)))
+  ("C-c C-x C-c" . flycheck-transient))
 
 (use-package consult-flycheck
   :after consult
@@ -191,18 +199,44 @@ _e_: Explain error
   :diminish smartparens-mode
   :init (smartparens-global-mode)
   :bind
-  ("M-<backspace>" . sp-backward-kill-sexp)
-  ("M-[ M-[" . sp-backward-slurp-sexp)
-  ("M-] M-]" . sp-forward-slurp-sexp)
-  ("M-[ M-]" . sp-backward-barf-sexp)
-  ("M-] M-[" . sp-forward-barf-sexp)
-  ("M-] M-p" . sp-unwrap-sexp)
-  ("M-[ M-p" . sp-rewrap-sexp)
+  ("M-p" . sp-transient)
   :custom
   (sp-autoinsert-pair nil "Don't like it")
   (sp-autoskip-closing-pair "Even worse than auto-insert")
   (sp-wrap-entire-symbol 'globally)
   :config
+  (transient-define-prefix sp-transient--left ()
+	:transient-non-suffix 'transient--do-exit
+	["Left paren"
+	 ("[" "Backward slurp" sp-backward-slurp-sexp :transient t)
+	 ("]" "Backward barf" sp-backward-barf-sexp :transient t)])
+
+  (transient-define-prefix sp-transient--right ()
+	:transient-non-suffix 'transient--do-exit
+	["Right paren"
+	 ("]" "Forward slurp" sp-forward-slurp-sexp :transient t)
+	 ("[" "Forward barf" sp-forward-barf-sexp :transient t)])
+
+  (transient-define-prefix sp-transient ()
+	:transient-non-suffix 'transient--do-call
+	["Move delimiter"
+	 ("[" "Left paren" sp-transient--left)
+	 ("]" "Right paren" sp-transient--right)]
+	["Navigate"
+	 ("<down>" "Next nested S-expression" sp-down-sexp :transient t)
+	 ("<up>" "Previous nested S-expression" sp-up-sexp :transient t)
+	 ("f" "Forward" forward-sexp :transient t)
+	 ("b" "Backward" backward-sexp :transient t)]
+	["General"
+	 :class transient-row
+	 ("r" "Rewrap" sp-rewrap-sexp)
+	 ("j" "Join" sp-join-sexp)
+	 ("k" "Kill" sp-kill-sexp)
+	 ("e" "Emit" sp-emit-sexp)
+	 ("s" "Split" sp-split-sexp)
+	 ("u" "Unwrap" sp-unwrap-sexp)])
+  
+  
   (require 'smartparens-config)
   ;;; Haskell
   (add-to-list 'sp-no-reindent-after-kill-modes 'haskell-mode)
@@ -217,25 +251,18 @@ _e_: Explain error
     (org-inside-LaTeX-fragment-p))
 
   (sp-with-modes 'org-mode
-				 (sp-local-pair "*" "*"
-								:unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
-								:skip-match 'sp--org-skip-asterisk)
-				 (sp-local-pair "/" "/"
-								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-				 (sp-local-pair "~" "~"
-								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-				 (sp-local-pair "=" "="
-								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-				 (sp-local-pair "\\[" "\\]")
-				 (sp-local-pair "\\(" "\\)")
-				 (sp-local-pair "\emph{" "}")))
-
-
-(use-package company-quickhelp
-  :ensure t
-  :after company
-  :defer t
-  :hook global-company-mode)
+	(sp-local-pair "*" "*"
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
+				   :skip-match 'sp--org-skip-asterisk)
+	(sp-local-pair "/" "/"
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+	(sp-local-pair "~" "~"
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+	(sp-local-pair "=" "="
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+	(sp-local-pair "\\[" "\\]")
+	(sp-local-pair "\\(" "\\)")
+	(sp-local-pair "\emph{" "}")))
 
 (use-package magit-section
   :ensure t)
@@ -272,47 +299,38 @@ _e_: Explain error
   :delight
   :config (elmacro-mode))
 
-
-
 (use-package multiple-cursors
   :ensure t
   :defer t
   :bind
-  ("<C-m>" . multicursor/body)
-  :hydra
-  (multicursor (:hint nil)
-               "
-_m_: mark-more-like-this-extended (use arrow keys)
-_a_: mark-all"
-               ("m" mc/mark-more-like-this-extended)
-               ("a" mc/mark-all-dwim)))
+  ("<C-m>" . multicursor-transient)
+  :config
+  (transient-define-prefix multicursor-transient ()
+	["Multiple cursors"
+	 ("m" "Mark more like this extended, using arrow keys" mc/mark-more-like-this-extended)
+	 ("a" "Mark all like this" mc/mark-all-dwim)
+	 ("t" "Mark SGML tag pair" mc/mark-sgml-tag-pair)]))
 
 (use-package drag-stuff
   :ensure t
   :delight
   :hook
   (prog-mode . drag-stuff-mode)
-  :bind ("C-t" . hydra-drag-stuff/body)
-  :hydra
-  (hydra-drag-stuff
-   (:hint nil)
-   "
-_s_: transpose s-exp       _<up>_: drag stuff up
-_p_: transpose paragraph  _<down>_: drag stuff down
-_w_: transpose word       _<left>_: drag left (word)
-_c_: transpose chars      _<right>_: drag right (word)
-
-_C-._: Check
-"
-   ("<up>"  drag-stuff-up)
-   ("<down>" drag-stuff-down)
-   ("<right>" drag-stuff-right)
-   ("<left>" drag-stuff-left)
-   ("C-." ispell-word)
-   ("s" sp-transpose-sexp)
-   ("w" transpose-words)
-   ("c" transpose-chars)
-   ("p" transpose-paragraphs)))
+  :bind ("C-t" . drag-stuff-transient)
+  :config
+  (transient-define-prefix drag-stuff-transient ()
+	:transient-non-suffix 'transient--do-call
+	:transient-suffix 'transient--do-stay
+	["Move"
+	 ("<up>" "Up" drag-stuff-up)
+	 ("<down>" "Down" drag-stuff-down)
+	 ("<left>" "Left" drag-stuff-left)
+	 ("<right>" "Right" drag-stuff-right)]
+	["Transpose"
+	 ("s" "S-Expression" sp-transpose-sexp)
+	 ("w" "Words" transpose-words)
+	 ("p" "Paragraphs" transpose-paragraphs)
+	 ("c" "Single character" transpose-chars)]))
 
 (use-package key-quiz
   :ensure t)
