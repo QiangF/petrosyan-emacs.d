@@ -21,12 +21,6 @@
   :ensure t
   :hook ((dired-mode) . all-the-icons-dired-mode))
 
-(use-package undo-tree
-  :ensure t
-  :custom
-  (undo-tree-save-history nil)
-  (undo-tree-visalizer-timestamps t))
-
 (use-package fancy-compilation
   :ensure t
   :hook ((prog-mode . fancy-compilation-mode)))

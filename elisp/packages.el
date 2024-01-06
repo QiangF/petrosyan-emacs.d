@@ -41,6 +41,12 @@
         ("M-<up>" . smerge-keep-upper)
         ("C-c C-c" . smerge-keep-current)))
 
+(use-package undo-tree
+  :ensure t
+  :custom
+  (undo-tree-save-history nil)
+  (undo-tree-visalizer-timestamps t))
+
 (use-package apheleia
   :ensure t
   :delight
@@ -141,9 +147,14 @@
   :defer t
   :after projectile
   :commands (git-grep git-grep-repo)
-  :bind (("C-c g g" . git-grep)
-         ("C-c g r" . git-grep-repo)
-         ("C-c g s" . consult-git-grep)))
+  :config
+  (transient-define-prefix grep-transient ()
+	["Git"
+	 ("g" "Git grep" git-grep)
+	 ("r" "Git grep repo" git-grep-repo)
+	 ("c" "Git grep consult" consult-git-grep)
+	 ("C" "Grep consult" consult-grep)])
+  :bind ("C-c g" . grep-transient))
 
 (use-package vmd-mode
   :defer t
@@ -187,7 +198,8 @@
   :bind (("M-SPC" . dabbrev-expand)))
 
 (use-package expreg
-  :ensure t)
+  :ensure t
+  :bind ("M-w" . expreg-expand))
 
 (use-package tramp
   :ensure nil
@@ -291,8 +303,8 @@
   (magit-mode . abridge-diff-mode))
 
 (use-package editorconfig
-  :ensure t)
-
+  :ensure t
+  :hook (prog-mode . editorconfig-mode))
 
 (use-package elmacro
   :ensure t
