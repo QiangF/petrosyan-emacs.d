@@ -70,13 +70,6 @@
 
 (notify-send "Installing essential packages")
 
-(use-package hydra
-  :ensure t)
-
-(use-package use-package-hydra
-  :after hydra
-  :ensure t)
-
 (use-package gcmh
   :ensure t
   :delight
@@ -143,7 +136,7 @@
 			   undo-tree smartparens rainbow-mode rainbow-delimiters
 			   projectile org-tree-slide org-modern orderless nix-mode
 			   markdown-mode marginalia magit kotlin-mode json-mode
-			   hydra gcmh expreg embark-consult editorconfig
+			   gcmh expreg embark-consult editorconfig
 			   dockerfile-mode diminish diff-hl delight crdt company
 			   cdlatex auctex async aggressive-indent))
  '(safe-local-variable-values
