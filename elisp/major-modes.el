@@ -39,10 +39,32 @@
   (:host github :repo "krig/jai-mode" :branch "master")
   :ensure t)
 
+(use-package org
+  :ensure nil
+  :elpaca nil
+  :bind
+  ("<f6>" . org-footnote-new)
+  :custom
+  (org-edit-src-auto-save-idle-delay 3)
+  (org-edit-src-turn-on-auto-save t)
+  (org-export-backends '(ascii html icalendar latex man md odt org texinfo))
+  (org-export-creator-string "Aleksandr Petrosyan")
+  (org-export-in-background t))
+
+(use-package org-elp
+  :ensure t
+  :config
+  (setq org-elp-idle-time 0.5
+        org-elp-split-fraction 0.25))
+
+(use-package pkgbuild-mode
+  :ensure t)
+
 (use-package markdown-mode
   :ensure t)
 
 (use-package eglot
+  :elpaca nil
   :ensure t)
 
 (use-package web-mode

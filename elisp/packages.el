@@ -5,7 +5,6 @@
 ;;; Code:
 (notify-send "Installing regular packages")
 
-
 (use-package company
   :ensure t
   :defer t
@@ -101,15 +100,7 @@
   :hook (python-mode . electric-operator-mode))
 
 (use-package org-tree-slide
-  :ensure t
-  :config
-  (defun org-toggle-emphasis ()
-    "Toggle hiding/showing of org emphasis markers."
-    (interactive)
-    (if org-hide-emphasis-markers
-        (set-variable 'org-hide-emphasis-markers nil)
-      (set-variable 'org-hide-emphasis-markers t)))
-  (define-key org-mode-map (kbd "C-c e") 'org-toggle-emphasis))
+  :ensure t)
 
 (use-package company-try-hard
   :ensure t
@@ -267,27 +258,10 @@ _e_: Explain error
        [("D" "Difftastic diff (dwim)" difftastic-magit-diff)
         ("S" "Difftastic show" difftastic-magit-show)])))
 
-(use-package magit-todos
-  :ensure t
-  :defer t
-  :after magit
-  :hook (magit-mode . magit-todos-mode))
-
 (use-package abridge-diff
   :ensure t
   :hook
   (magit-mode . abridge-diff-mode))
-
-(use-package org
-  :ensure nil
-  :elpaca nil
-  :chords ((".." . 'full-stop))
-  :custom
-  (org-edit-src-auto-save-idle-delay 3)
-  (org-edit-src-turn-on-auto-save t)
-  (org-export-backends '(ascii html icalendar latex man md odt org texinfo))
-  (org-export-creator-string "Aleksandr Petrosyan")
-  (org-export-in-background t))
 
 (use-package editorconfig
   :ensure t)
@@ -298,11 +272,11 @@ _e_: Explain error
   :delight
   :config (elmacro-mode))
 
+
+
 (use-package multiple-cursors
   :ensure t
   :defer t
-  :init
-  (define-key input-decode-map [?\C-m] (kbd "<C-m>"))
   :bind
   ("<C-m>" . multicursor/body)
   :hydra
