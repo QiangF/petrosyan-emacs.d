@@ -17,8 +17,6 @@
   (company-insertion-triggers nil "Not a huge fan of it holding TAB hostage either"))
 
 (use-package smerge-mode
-  :ensure nil
-  :elpaca nil
   :defer t
   :config
   (transient-define-prefix smerge-transient ()
@@ -37,9 +35,9 @@
   :bind
   (:map smerge-mode-map
 		("C-c C-." . smerge-transient)
-        ("M-<down>" . smerge-keep-lower)
-        ("M-<up>" . smerge-keep-upper)
-        ("C-c C-c" . smerge-keep-current)))
+		("M-<down>" . smerge-keep-lower)
+		("M-<up>" . smerge-keep-upper)
+		("C-c C-c" . smerge-keep-current)))
 
 (use-package undo-tree
   :ensure t
@@ -47,45 +45,49 @@
   (undo-tree-save-history nil)
   (undo-tree-visalizer-timestamps t))
 
+(use-package simple-httpd
+  :ensure t)
+
 (use-package apheleia
   :ensure t
   :delight
   :hook
-  (rust-mode . apheleia-mode))
+  (rust-mode . apheleia-mode)
+  (emacs-lisp-mode . apheleia-mode))
 
-(use-package disposable-key
-  :ensure t
-  :elpaca
-  (:host github
-		 :repo "Greybeard-Entertainment/disposable-key"
-		 :branch "barba")
-  :bind
-  ("<f6>" . disposable-key-bind)
-  ("<f7>" . disposable-key-bind)
-  ("<f8>" . disposable-key-bind)
-  ("<f9>" . disposable-key-bind)
-  ;; f10 -- menu most DEs
-  ;; f11 -- full-screen. Why would you want that IDK, but it doesn't hurt anyone
-  ("<f12>" . disposable-key-bind)
-  ("C-x M-r" . disposable-key-force-rebind))
+;; (use-package disposable-key
+;;   :ensure t
+;;   :elpaca
+;;   (:host github
+;;		 :repo "Greybeard-Entertainment/disposable-key"
+;;		 :branch "barba")
+;;   :bind
+;;   ("<f6>" . disposable-key-bind)
+;;   ("<f7>" . disposable-key-bind)
+;;   ("<f8>" . disposable-key-bind)
+;;   ("<f9>" . disposable-key-bind)
+;;   ;; f10 -- menu most DEs
+;;   ;; f11 -- full-screen. Why would you want that IDK, but it doesn't hurt anyone
+;;   ("<f12>" . disposable-key-bind)
+;;   ("C-x M-r" . disposable-key-force-rebind))
 
 (use-package dirvish
   :ensure t
   :init
   (dirvish-override-dired-mode))
 
-(use-package rmsbolt
-  :ensure t)
+;; (use-package rmsbolt
+;;   :ensure t)
 
 ;; Problematic
-;(use-package jinx
-;  :defer t
-;  :config
-;  (jinx--load-module)
-;  (make-thread #'(lambda()(jinx--mod-dict "any-lang") "my/jinx-init"))
-;  :hook (emacs-startup . global-jinx-mode)
-;  :bind (("M-$" . jinx-correct)
-;         ("C-M-$" . jinx-languages)))
+;; (use-package jinx
+;;   :defer t
+;;   :config
+;;   (jinx--load-module)
+;;   (make-thread #'(lambda()(jinx--mod-dict "any-lang") "my/jinx-init"))
+;;   :hook (emacs-startup . global-jinx-mode)
+;;   :bind (("M-$" . jinx-correct)
+;;          ("C-M-$" . jinx-languages)))
 
 (use-package crdt
   :ensure t
@@ -110,28 +112,29 @@
 	 ("s" "Symbol, or emacs non-interactive function" helpful-symbol)
 	 ("m" "Macro (for elisp development)" helpful-macro)
 	 ("v" "Variable" helpful-variable)
-	 ("k" "Function that is bound to this key sequence" helpful-key)])
-  )
+	 ("k" "Function that is bound to this key sequence" helpful-key)]))
 
 (use-package electric-operator
   :ensure t
   :hook (rust-mode . electric-operator-mode)
   :hook (python-mode . electric-operator-mode))
 
-(use-package org-tree-slide
+(use-package treemacs
   :ensure t)
 
-(use-package company-try-hard
-  :ensure t
-  :defer t
-  :bind
-  (("C-S-f" . company-try-hard)))
+;; (use-package org-tree-slide
+;;   :ensure t)
 
-(use-package ansi-color
-  :defer t
-  ;; Built-in
-  :ensure nil
-  :elpaca nil)
+;; (use-package company-try-hard
+;;   :ensure t
+;;   :defer t
+;;   :bind
+;;   (("C-S-f" . company-try-hard)))
+
+;; (use-package ansi-color
+;;   :defer t
+;;   ;; Built-in
+;;   :ensure nil)
 
 (use-package aggressive-indent
   :ensure t
@@ -156,13 +159,9 @@
 	 ("C" "Grep consult" consult-grep)])
   :bind ("C-c g" . grep-transient))
 
-(use-package vmd-mode
-  :defer t
-  :ensure t)
-
-(use-package coverlay
-  :ensure t
-  :defer t)
+;; (use-package coverlay
+;;   :ensure t
+;;   :defer t)
 
 (use-package flycheck
   :ensure t
@@ -188,34 +187,47 @@
 
 (use-package string-inflection
   :ensure t
-  :bind (("M-C" . string-inflection-upcase)
-         ("M-c" . string-inflection-camelcase)
-         ("C-M-c" . string-inflection-all-cycle)))
-
-(use-package dabbrev
-  :ensure nil
-  :elpaca nil
-  :bind (("M-SPC" . dabbrev-expand)))
+  :config
+  (transient-define-prefix string-inflection-transient ()
+	:transient-suffix 'transient--do-stay
+	:transient-non-suffix 'transient--do-exit
+	[["String inflection"
+	  ("c" "Capitalise" string-inflection-capital-underscore)
+	  ("C" "PascalCase" string-inflection-camelcase)
+	  ("C-c" "(lower)camelCase" string-inflection-lower-camelcase)
+	  ("l" "downcase word" downcase-dwim)
+	  ("U" "UPCASE word" upcase-dwim)
+	  ("u" "UPCASE_UNDERSCORE" string-inflection-upcase)
+	  ("]" "Cycle" string-inflection-cycle)
+	  ("[" "Cycle all" string-inflection-all-cycle)]
+	 ["Navigation"
+	  ("f" "forward word" right-word)
+	  ("b" "backward word" left-word)
+	  ("F" "Forward S-Exp" forward-sexp)
+	  ("B" "Backward S-Exp" backward-sexp)
+	  ("<left>" "backward char" backward-char)
+	  ("<right>" "forward char" forward-char)]])
+  :bind
+  ("M-c" . string-inflection-transient))
 
 (use-package expreg
   :ensure t
   :bind ("M-w" . expreg-expand))
 
-(use-package tramp
-  :ensure nil
-  :elpaca nil)
-
 (use-package smartparens
   :ensure t
   :defer t
   :diminish smartparens-mode
-  :init (smartparens-global-mode)
   :bind
-  ("M-p" . sp-transient)
+  ("C-p" . sp-transient)
   :custom
   (sp-autoinsert-pair nil "Don't like it")
   (sp-autoskip-closing-pair "Even worse than auto-insert")
   (sp-wrap-entire-symbol 'globally)
+  :hook
+  (prog-mode . smartparens-mode)
+  :hook
+  (org-mode . smartparens-mode)
   :config
   (transient-define-prefix sp-transient--left ()
 	:transient-non-suffix 'transient--do-exit
@@ -247,20 +259,20 @@
 	 ("e" "Emit" sp-emit-sexp)
 	 ("s" "Split" sp-split-sexp)
 	 ("u" "Unwrap" sp-unwrap-sexp)])
-  
-  
+
+
   (require 'smartparens-config)
   ;;; Haskell
   (add-to-list 'sp-no-reindent-after-kill-modes 'haskell-mode)
    ;;; org-mode
   (defun sp--org-skip-asterisk (ms mb me)
-    (or (and (= (line-beginning-position) mb)
-             (eq 32 (char-after (1+ mb))))
-        (and (= (1+ (line-beginning-position)) me)
-             (eq 32 (char-after me)))))
+	(or (and (= (line-beginning-position) mb)
+			 (eq 32 (char-after (1+ mb))))
+		(and (= (1+ (line-beginning-position)) me)
+			 (eq 32 (char-after me)))))
 
   (defun sp--org-inside-LaTeX (id action context)
-    (org-inside-LaTeX-fragment-p))
+	(org-inside-LaTeX-fragment-p))
 
   (sp-with-modes 'org-mode
 	(sp-local-pair "*" "*"
@@ -283,19 +295,27 @@
   :ensure t
   :defer t
   :bind ("C-x g" . magit-status)
+  :init
+  (progn (unload-feature 'transient t) (require 'transient))
   :custom
   (magit-section-visibility-indicator '("…" . t))
   :custom-face
   (magit-diff-added ((t (:extend t :foreground "#22aa22"))))
   (magit-diff-their-highlight ((t (:inherit magit-diff-added-highlight)))))
 
+(use-package forge
+  :after magit
+  :custom
+  (auth-sources '(default) "We use the secret service API")
+  :ensure t)
+
 (use-package difftastic
   :ensure t
   :config
   (eval-after-load 'magit-diff
-    '(transient-append-suffix 'magit-diff '(-1 -1)
-       [("D" "Difftastic diff (dwim)" difftastic-magit-diff)
-        ("S" "Difftastic show" difftastic-magit-show)])))
+	'(transient-append-suffix 'magit-diff '(-1 -1)
+	   [("D" "Difftastic diff (dwim)" difftastic-magit-diff)
+		("S" "Difftastic show" difftastic-magit-show)])))
 
 (use-package abridge-diff
   :ensure t
@@ -304,6 +324,7 @@
 
 (use-package editorconfig
   :ensure t
+  :delight
   :hook (prog-mode . editorconfig-mode))
 
 (use-package elmacro
@@ -315,7 +336,7 @@
   :ensure t
   :defer t
   :bind
-  ("<C-m>" . multicursor-transient)
+  ("M-m" . multicursor-transient)
   :config
   (transient-define-prefix multicursor-transient ()
 	["Multiple cursors"
@@ -343,6 +364,15 @@
 	 ("w" "Words" transpose-words)
 	 ("p" "Paragraphs" transpose-paragraphs)
 	 ("c" "Single character" transpose-chars)]))
+
+(use-package ellama
+  :ensure t
+  :init
+  (setopt ellama-language "English")
+  (require 'llm-ollama)
+  (setopt ellama-provider
+		  (make-llm-ollama
+		   :chat-model "mixtral" :embedding-model "mixtral")))
 
 (use-package key-quiz
   :ensure t)

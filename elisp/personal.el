@@ -13,6 +13,7 @@
 
 (use-package eldoc
   :ensure t
+  ;; Let's just use the built-in
   :custom
   (eldoc-documentation-strategy 'eldoc-documentation-compose-eagerly)
   (eldoc-echo-area-prefer-doc-buffer t)

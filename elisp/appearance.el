@@ -1,5 +1,4 @@
 ;;; package --- Summary  -*- lexical-binding: t; -*-
-
 ;;; Commentary:
 ;; None
 
@@ -8,6 +7,16 @@
 
 (use-package all-the-icons
   :ensure t)
+
+(use-package transient
+  :ensure t
+  :config
+
+  (transient-define-prefix outline-navigate ()
+	:transient-suffix     'transient--do-stay
+	:transient-non-suffix 'transient--do-warn
+	[("p" "previous visible heading" outline-previous-visible-heading)
+	 ("n" "next visible heading" outline-next-visible-heading)]))
 
 (use-package paradox
   :ensure t
@@ -25,14 +34,14 @@
   :ensure t
   :hook ((prog-mode . fancy-compilation-mode)))
 
-(use-package app-monochrome-dark-theme
-  :ensure t
-  :elpaca (:host github :repo "Greybeard-Entertainment/app-monochrome" :branch "barba"))
+;; (use-package app-monochrome-dark-theme
+;;   :ensure t
+;;   :elpaca (:host github :repo "Greybeard-Entertainment/app-monochrome" :branch "barba"))
 
-(use-package app-monochrome-light-theme
-  :ensure t
-  :defer t
-  :elpaca (:host github :repo "Greybeard-Entertainment/app-monochrome" :branch "barba"))
+;; (use-package app-monochrome-light-theme
+;;   :ensure t
+;;   :defer t
+;;   :elpaca (:host github :repo "Greybeard-Entertainment/app-monochrome" :branch "barba"))
 
 (use-package olivetti
   :ensure t
@@ -149,22 +158,12 @@
 (use-package which-key
   :ensure t
   :delight
-  :init (which-key-mode))
+  :config (which-key-mode))
 
 (use-package capf-autosuggest
   :ensure nil
   :after company
   :hook ((eshell-mode . capf-autosuggest-mode)))
-
-(use-package transient
-  :ensure t
-  :config
-
-  (transient-define-prefix outline-navigate ()
-	:transient-suffix     'transient--do-stay
-	:transient-non-suffix 'transient--do-warn
-	[("p" "previous visible heading" outline-previous-visible-heading)
-	 ("n" "next visible heading" outline-next-visible-heading)]))
 
 (use-package diff-hl
   :ensure t

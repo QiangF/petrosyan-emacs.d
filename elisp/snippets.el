@@ -15,12 +15,15 @@
     "]a" "#+AUTHOR: Aleksandr Petrosyan"
     "]t" "#+TITLE: "
     "]d" (lambda () (interactive) (insert "#+DATE: ") (insert (shell-command-to-string "echo -n $(date +%Y-%m-%d)")))
+	"<aside" "#+BEGIN_aside"
+	">aside" "#+END_aside"
 	"<quot" "#+BEGIN_QUOTE"
 	">quot" "#+END_QUOTE"
 	"<src" "#+BEGIN_SRC"
 	">src" "#+END_SRC"
-	"eg." "/e.g./ "
-	"eg." "/i.e./ "
+	"teh" "the"
+	"e.g." "/e.g./ "
+	"i.e." "/i.e./ "
 	". " ".  ")
   (aas-set-snippets 'emacs-lisp-mode
     "]up" #'insert-use-package
@@ -34,6 +37,10 @@
 	"#d" "#[derive()]"
 	"#c" "#[cfg(feature = "
 	"//t" "// TODO: "
+	".in" ".into()"
+	".cl" ".clone()"
+	".asr" ".as_ref()"
+	".too" ".to_owned()"
 	"]p" "println!(\"{}\");"
 	";;" #'add-semicolon-at-end)
   :ensure t)

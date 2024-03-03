@@ -16,11 +16,27 @@
 		(python-mode . python-ts-mode)
 		(rust-mode . rust-ts-mode)))
 
+(use-package jai-mode
+  :disabled
+  :elpaca
+  (:host github :repo "krig/jai-mode" :branch "master")
+  :ensure t)
+
 (use-package org
-  :ensure t
-  :elpaca nil
+  :ensure nil
+  :functions org-fill-paragraph
+  :bind
+  ("<f6>" . org-footnote-new)
+  ("M-." . full-stop)
+  ("<C-[>" . org-emphasize)
+  :custom
+  (org-edit-src-auto-save-idle-delay 3)
+  (org-edit-src-turn-on-auto-save t)
+  (org-export-backends '(ascii html icalendar latex man md odt org texinfo))
+  (org-export-creator-string "Aleksandr Petrosyan")
+  (org-export-in-background t)
   :config
-  (defun full-stop ()
+  (defun my:full-stop ()
 	"Produce a full stop, fill column and save file."
 	(interactive)
 	(insert ".")
@@ -34,28 +50,20 @@
 		(insert " ")
 		(forward-char 1)))))
 
-(use-package jai-mode
-  :elpaca
-  (:host github :repo "krig/jai-mode" :branch "master")
-  :ensure t)
-
-(use-package org
-  :ensure nil
-  :elpaca nil
-  :bind
-  ("<f6>" . org-footnote-new)
-  :custom
-  (org-edit-src-auto-save-idle-delay 3)
-  (org-edit-src-turn-on-auto-save t)
-  (org-export-backends '(ascii html icalendar latex man md odt org texinfo))
-  (org-export-creator-string "Aleksandr Petrosyan")
-  (org-export-in-background t))
-
 (use-package org-elp
   :ensure t
   :config
   (setq org-elp-idle-time 0.5
         org-elp-split-fraction 0.25))
+
+(use-package org-modern
+  :ensure t)
+
+(use-package lsp-mode
+  :ensure t)
+
+(use-package lsp-ui
+  :ensure t)
 
 (use-package pkgbuild-mode
   :ensure t)
@@ -64,8 +72,12 @@
   :ensure t)
 
 (use-package eglot
-  :elpaca nil
-  :ensure t)
+  :ensure t
+  :custom
+  (eglot-autoshutdown t)
+  (eglot-extend-to-xref t)
+  (eglot-send-changes-idle-time 2.0)
+  (global-flycheck-eglot-mode t))
 
 (use-package web-mode
   :ensure t)
@@ -75,10 +87,12 @@
 
 (use-package solidity-flycheck
   :ensure t
+  :defines solidity-flycheck-solium-checker-active
   :config
   (setq solidity-flycheck-solium-checker-active t))
 
 (use-package eglot-x
+  :disabled
   :ensure t
   :elpaca
   (:host github
@@ -91,20 +105,41 @@
 (use-package flycheck-eglot
   :ensure t
   :after (flycheck eglot)
+  :hook
+  (eglot . flycheck-eglot-mode))
+
+(use-package highlight-defined
+  :disabled
+  :ensure t
+  :elpaca (:host github
+				 :repo "Fanael/highlight-defined"
+				 :branch "master"))
+
+(use-package elisp-autofmt
+  :ensure t
+  :commands (elisp-autofmt-mode elisp-autofmt-buffer)
+  :hook (emacs-lisp-mode . elisp-autofmt-mode))
+
+(use-package avy
+  :ensure t)
+
+(use-package lsp-treemacs
+  :ensure t
   :config
-  (global-flycheck-eglot-mode 1))
+  (lsp-treemacs-sync-mode 1))
 
 (use-package rust-ts-mode
   :ensure nil
-  :elpaca nil
   :bind
   (:map rust-ts-mode-map
 		("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
 		("C-S-<down-mouse-1>" . xref-find-definitions-other-window)
 		("M-<down-mouse-1>" . xref-find-references)
 
-		("C-c C-c r" . eglot-rename)
-		("C-<return>" . eglot-code-actions)
+		;; ("C-c C-c r" . eglot-rename)
+		;; ("C-<return>" . eglot-code-actions)
+		("C-<return>" . lsp-execute-code-action)
+		("C-c C-r" . lsp-rename)
 
 		("M-<return>" . my:rust:doc)
 		("C-c i i" . my:rust:impl)
@@ -115,12 +150,30 @@
   :hook
   (rust-ts-mode . aggressive-indent-mode)
   :hook
-  (rust-ts-mode . eglot-ensure))
+  ;; (rust-ts-mode . eglot-ensure)
+  (rust-ts-mode . lsp)
+  :hook
+  (rust-ts-mode . yas-minor-mode))
+
+(use-package impatient-mode
+  :disabled
+  :ensure t)
 
 (use-package rust-mode
   :ensure t)
 
+(use-package rustic
+  :ensure t
+  :config
+  (setq rustic-lsp-setup-p nil)
+  :custom
+  (rustic-analyzer-command '("rustup" "run" "stable" "rust-analyzer"))
+  :bind
+  (:map rustic-mode-map
+		("<f5>" . rustic-popup)))
+
 (use-package projectile
+  :delight
   :ensure t
   :hook (prog-mode . projectile-mode))
 
@@ -135,6 +188,11 @@
   :ensure t
   :hook
   (rust-mode . cargo-minor-mode))
+
+(use-package emmet-mode
+  :hook
+  (sgml-mode . emmet-mode)
+  :ensure t)
 
 (use-package cargo-transient
   :ensure t
@@ -164,30 +222,31 @@
 (use-package dockerfile-mode
   :ensure t)
 
-(defun insert-math-env ()
-  "Surround the selected region with \\( and \\) in LaTeX, or inserts the pair \\(\\) if no region is active."
-  (interactive)
-  (if (region-active-p)
-	  (let ((start (region-beginning))
-			(end (region-end)))
-		(goto-char end)
-		(insert "\\)")
-		(goto-char start)
-		(insert "\\("))
-	(insert "\\(\\)")))
-
-
 (use-package tex
   :ensure auctex
-  :elpaca nil
   :defer 10
-  :hook (tex-mode . (lambda () (setq ispell-parser 'tex)))
+  :functions texmathp TeX-add-symbols
+  ;; :hook (tex-mode . (lambda () (setq ispell-parser 'tex)))
   :config
   (defvar reftex-label-alist)
   (defvar reftex-plug-into-AUCTeX)
   (defvar ispell-parser)
+  (defvar tex-mode-map)
   (setq reftex-label-alist '((nil ?e nil "~\\eqref{%s}" nil nil)))
   (setq reftex-plug-into-AUCTeX t)
+
+  (defun insert-math-env ()
+	"Surround the selected region with \\( and \\) in LaTeX,
+ or insert the pair \\(\\) if no region is active."
+	(interactive)
+	(if (region-active-p)
+		(let ((start (region-beginning))
+			  (end (region-end)))
+		  (goto-char end)
+		  (insert "\\)")
+		  (goto-char start)
+		  (insert "\\("))
+	  (insert "\\(\\)")))
 
   (defun undollar ()
 	"Remove the obsolete LaTeX $ math mode delineation."
@@ -207,17 +266,18 @@
 			 (insert "\\)"))))
 
   ;; (setcar (cdr (assoc 'output-pdf TeX-view-program-selection)) "Okular")
-  :hook (LaTeX-mode
-		 . (lambda ()
-			 (progn
-			   (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
-			   (setq TeX-electric-math t)
-			   (turn-on-reftex)))
-		 )
-  ;; :hook (LaTeX-mode . toggle-text-mode-auto-fill)
+  :hook
+  (LaTeX-mode
+   . (lambda ()
+	   (progn
+		 (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
+		 (setq TeX-electric-math t)
+		 (turn-on-reftex)))
+   )
   :bind
-  ("s-u" . undollar)
-  ("$" . insert-math-env)
+  (:map tex-mode-map
+		("s-u" . undollar)
+		("C-4" . insert-math-env))
   :custom
   (TeX-source-correlate-mode t)
   (TeX-source-correlate-start-server t))
@@ -248,8 +308,6 @@
   (cdlatex-paired-parens "")
   (cdlatex-use-dollar-to-ensure-math nil))
 
-
-
 (use-package elpy
   :ensure t
   :init
@@ -259,8 +317,16 @@
   :config
   :bind (:map elpy-mode-map ("M-q" . elpy-format-code)))
 
+(use-package tabby-mode
+  :custom
+  (tabby-api-url "http://localhost:8080")
+  :ensure t)
+
 (use-package elpygen
   :after elpy
+  :ensure t)
+
+(use-package package-lint
   :ensure t)
 
 (use-package nix-mode
