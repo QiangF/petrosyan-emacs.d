@@ -16,6 +16,23 @@
 		(python-mode . python-ts-mode)
 		(rust-mode . rust-ts-mode)))
 
+(setq treesit-language-source-alist
+	  '((bash "https://github.com/tree-sitter/tree-sitter-bash")
+		(cmake "https://github.com/uyha/tree-sitter-cmake")
+		(css "https://github.com/tree-sitter/tree-sitter-css")
+		(elisp "https://github.com/Wilfred/tree-sitter-elisp")
+		(go "https://github.com/tree-sitter/tree-sitter-go")
+		(html "https://github.com/tree-sitter/tree-sitter-html")
+		(javascript "https://github.com/tree-sitter/tree-sitter-javascript" "master" "src")
+		(json "https://github.com/tree-sitter/tree-sitter-json")
+		(make "https://github.com/alemuller/tree-sitter-make")
+		(markdown "https://github.com/ikatyang/tree-sitter-markdown")
+		(python "https://github.com/tree-sitter/tree-sitter-python")
+		(toml "https://github.com/tree-sitter/tree-sitter-toml")
+		(tsx "https://github.com/tree-sitter/tree-sitter-typescript" "master" "tsx/src")
+		(typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
+		(yaml "https://github.com/ikatyang/tree-sitter-yaml")))
+
 (use-package jai-mode
   :disabled
   :elpaca
@@ -54,16 +71,7 @@
   :ensure t
   :config
   (setq org-elp-idle-time 0.5
-        org-elp-split-fraction 0.25))
-
-(use-package org-modern
-  :ensure t)
-
-(use-package lsp-mode
-  :ensure t)
-
-(use-package lsp-ui
-  :ensure t)
+		org-elp-split-fraction 0.25))
 
 (use-package pkgbuild-mode
   :ensure t)
@@ -73,6 +81,16 @@
 
 (use-package eglot
   :ensure t
+  :bind
+  (:map eglot-mode-map
+		("C-c C-c r" . eglot-rename)
+		("C-<return>" . eglot-code-actions)
+		("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
+		("C-S-<down-mouse-1>" . xref-find-definitions-other-window)
+		("M-<down-mouse-1>" . xref-find-references)
+		("M-." . xref-find-references)
+		("C-." . xref-find-definitions)
+		("C->" . xref-find-definitions-other-window))
   :custom
   (eglot-autoshutdown t)
   (eglot-extend-to-xref t)
@@ -120,40 +138,21 @@
   :commands (elisp-autofmt-mode elisp-autofmt-buffer)
   :hook (emacs-lisp-mode . elisp-autofmt-mode))
 
-(use-package avy
-  :ensure t)
-
-(use-package lsp-treemacs
-  :ensure t
-  :config
-  (lsp-treemacs-sync-mode 1))
-
 (use-package rust-ts-mode
   :ensure nil
   :bind
   (:map rust-ts-mode-map
-		("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
-		("C-S-<down-mouse-1>" . xref-find-definitions-other-window)
-		("M-<down-mouse-1>" . xref-find-references)
-
-		;; ("C-c C-c r" . eglot-rename)
-		;; ("C-<return>" . eglot-code-actions)
-		("C-<return>" . lsp-execute-code-action)
-		("C-c C-r" . lsp-rename)
-
 		("M-<return>" . my:rust:doc)
 		("C-c i i" . my:rust:impl)
 		("C-c i f" . my:rust:fn)
 		("C-c i t" . my:rust:test)
 		("C-c i o" . my:rust:ok)
 		("C-c p" . my:rust:pub))
-  :hook
-  (rust-ts-mode . aggressive-indent-mode)
-  :hook
-  ;; (rust-ts-mode . eglot-ensure)
-  (rust-ts-mode . lsp)
-  :hook
-  (rust-ts-mode . yas-minor-mode))
+  :hook (rust-ts-mode . aggressive-indent-mode)
+  :hook (rust-ts-mode . eglot-ensure)
+  :hook (rust-ts-mode . yas-minor-mode)
+  :hook (rust-ts-mode . subword-mode)
+  :hook (rust-ts-mode . apheleia-mode))
 
 (use-package impatient-mode
   :disabled
@@ -161,16 +160,6 @@
 
 (use-package rust-mode
   :ensure t)
-
-(use-package rustic
-  :ensure t
-  :config
-  (setq rustic-lsp-setup-p nil)
-  :custom
-  (rustic-analyzer-command '("rustup" "run" "stable" "rust-analyzer"))
-  :bind
-  (:map rustic-mode-map
-		("<f5>" . rustic-popup)))
 
 (use-package projectile
   :delight
@@ -186,12 +175,10 @@
 
 (use-package cargo-mode                 ;TODO sane bindings
   :ensure t
-  :hook
-  (rust-mode . cargo-minor-mode))
+  :hook (rust-mode . cargo-minor-mode))
 
 (use-package emmet-mode
-  :hook
-  (sgml-mode . emmet-mode)
+  :hook (sgml-mode . emmet-mode)
   :ensure t)
 
 (use-package cargo-transient
@@ -266,14 +253,13 @@
 			 (insert "\\)"))))
 
   ;; (setcar (cdr (assoc 'output-pdf TeX-view-program-selection)) "Okular")
-  :hook
-  (LaTeX-mode
-   . (lambda ()
-	   (progn
-		 (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
-		 (setq TeX-electric-math t)
-		 (turn-on-reftex)))
-   )
+  :hook (LaTeX-mode
+		 . (lambda ()
+			 (progn
+			   (TeX-add-symbols '("eqref" TeX-arg-ref (ignore)))
+			   (setq TeX-electric-math t)
+			   (turn-on-reftex)))
+		 )
   :bind
   (:map tex-mode-map
 		("s-u" . undollar)
@@ -284,26 +270,25 @@
 
 (use-package cdlatex
   :ensure t
-  :bind
-  (:map cdlatex-mode-map
-		("(" . LaTeX-insert-left-brace)
-		("[" . LaTeX-insert-left-brace)
-		("{" . LaTeX-insert-left-brace)
-		("½" . my:LaTeX-insert-frac)
-		("⅓" . my:LaTeX-insert-frac)
-		("¼" . my:LaTeX-insert-frac)
-		("⅕" . my:LaTeX-insert-frac)
-		("⅖" . my:LaTeX-insert-frac)
-		("⅗" . my:LaTeX-insert-frac)
-		("⅘" . my:LaTeX-insert-frac)
-		("⅙" . my:LaTeX-insert-frac)
-		("⅐" . my:LaTeX-insert-frac)
-		("⅛" . my:LaTeX-insert-frac)
-		("⅔" . my:LaTeX-insert-frac)
-		("$" . insert-math-env)
-		;; ("s-]" . org-ref-helm-insert-ref-link)
-		;; ("s-[" . org-ref-helm-insert-label-link)
-		)
+  :bind (:map cdlatex-mode-map
+			  ("(" . LaTeX-insert-left-brace)
+			  ("[" . LaTeX-insert-left-brace)
+			  ("{" . LaTeX-insert-left-brace)
+			  ("½" . my:LaTeX-insert-frac)
+			  ("⅓" . my:LaTeX-insert-frac)
+			  ("¼" . my:LaTeX-insert-frac)
+			  ("⅕" . my:LaTeX-insert-frac)
+			  ("⅖" . my:LaTeX-insert-frac)
+			  ("⅗" . my:LaTeX-insert-frac)
+			  ("⅘" . my:LaTeX-insert-frac)
+			  ("⅙" . my:LaTeX-insert-frac)
+			  ("⅐" . my:LaTeX-insert-frac)
+			  ("⅛" . my:LaTeX-insert-frac)
+			  ("⅔" . my:LaTeX-insert-frac)
+			  ("$" . insert-math-env)
+			  ;; ("s-]" . org-ref-helm-insert-ref-link)
+			  ;; ("s-[" . org-ref-helm-insert-label-link)
+			  )
   :custom
   (cdlatex-paired-parens "")
   (cdlatex-use-dollar-to-ensure-math nil))
@@ -312,14 +297,12 @@
   :ensure t
   :init
   (elpy-enable)
-  :hook
-  ((python-mode . python-ts-mode))
+  :hook ((python-mode . python-ts-mode))
   :config
   :bind (:map elpy-mode-map ("M-q" . elpy-format-code)))
 
 (use-package tabby-mode
-  :custom
-  (tabby-api-url "http://localhost:8080")
+  :custom (tabby-api-url "http://localhost:8080")
   :ensure t)
 
 (use-package elpygen

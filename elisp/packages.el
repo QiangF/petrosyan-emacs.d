@@ -3,13 +3,12 @@
 ;;; General purpose packages.
 
 ;;; Code:
-(notify-send "Installing regular packages")
-
 (use-package company
   :ensure t
   :defer t
   :bind
-  (("C-f" . consult-company))
+  (:map company-mode-map
+		("" . consult-company))
   :hook
   (prog-mode . company-mode)
   :custom
@@ -34,10 +33,7 @@
   (smerge-command-prefix (kbd "M-m"))
   :bind
   (:map smerge-mode-map
-		("C-c C-." . smerge-transient)
-		("M-<down>" . smerge-keep-lower)
-		("M-<up>" . smerge-keep-upper)
-		("C-c C-c" . smerge-keep-current)))
+		("M-m M-m" . smerge-transient)))
 
 (use-package undo-tree
   :ensure t
@@ -47,6 +43,15 @@
 
 (use-package simple-httpd
   :ensure t)
+
+(use-package avy
+  :ensure t
+  :bind
+  ("C-l" . avy-goto-word-0)
+  ("M-l" . avy-goto-char)
+  ("M-g c" . avy-goto-char)
+  ("M-g M-g" . avy-goto-line)
+  ("M-g m" . avy-pop-mark))
 
 (use-package apheleia
   :ensure t
@@ -76,8 +81,8 @@
   :init
   (dirvish-override-dired-mode))
 
-;; (use-package rmsbolt
-;;   :ensure t)
+(use-package rmsbolt
+  :ensure t)
 
 ;; Problematic
 ;; (use-package jinx
@@ -116,11 +121,12 @@
 
 (use-package electric-operator
   :ensure t
-  :hook (rust-mode . electric-operator-mode)
   :hook (python-mode . electric-operator-mode))
 
 (use-package treemacs
-  :ensure t)
+  :ensure t
+  :bind
+  ("s-t" . treemacs-select-window))
 
 ;; (use-package org-tree-slide
 ;;   :ensure t)
@@ -288,9 +294,6 @@
 	(sp-local-pair "\\(" "\\)")
 	(sp-local-pair "\emph{" "}")))
 
-(use-package magit-section
-  :ensure t)
-
 (use-package magit
   :ensure t
   :defer t
@@ -373,6 +376,11 @@
   (setopt ellama-provider
 		  (make-llm-ollama
 		   :chat-model "mixtral" :embedding-model "mixtral")))
+
+(use-package buffer-name-relative
+  :ensure t
+  :config
+  (buffer-name-relative-mode))
 
 (use-package key-quiz
   :ensure t)

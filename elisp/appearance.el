@@ -24,6 +24,10 @@
   :custom
   (paradox-github-token t))
 
+(use-package compile
+  :ensure t
+  :bind ("<f5>" . compile))
+
 ;;  M-x all-the-icons-install-fonts
 
 (use-package all-the-icons-dired
@@ -45,15 +49,14 @@
 
 (use-package olivetti
   :ensure t
-  :hook (org-mode . olivetti-mode)
+  :delight
   :bind
   ("C-<f11>" . olivetti-mode)
   ("C-S-<f11>" . variable-pitch-mode))
-
 (use-package scopeline
   :ensure t
   :delight
-  :hook (prog-mode . scopeline-mode))
+  :hook (rust-ts-mode . scopeline-mode))
 
 (use-package org-modern
   :ensure t
@@ -120,10 +123,13 @@
 
 (use-package marginalia
   :ensure t
-  :bind (:map minibuffer-local-map
-              ("s-a" . marginalia-cycle)
-			  ("M-a" . marginalia-cycle))
-  :config
+  :bind
+  (:map minibuffer-local-map
+		("<f2>" . marginalia-cycle))
+  :init
+  (use-package all-the-icons-completion
+	:ensure t
+	:hook (marginalia-mode . all-the-icons-completion-marginalia-setup))
   (marginalia-mode))
 
 (use-package consult-eglot
@@ -140,9 +146,6 @@
 (use-package embark-consult
   :ensure t)
 
-(use-package all-the-icons-completion
-  :ensure t
-  :hook (marginalia-mode . all-the-icons-completion-marginalia-setup))
 
 (use-package orderless
   :ensure t
@@ -180,7 +183,7 @@
     (ansi-color-apply-on-region (point-min) (point-max))))
 
 (setq prettify-symbols-alist
-      '(("lambda" . ?λ)
+	  '(("lambda" . ?λ)
         ("->" . ?→)
         ("->>" . ?↠)
         ("=>" . ?⇒)
@@ -199,6 +202,9 @@
   :config (eshell-git-prompt-use-theme 'multiline2))
 
 (use-package rainbow-mode
+  :ensure t)
+
+(use-package app-monochrome-themes
   :ensure t)
 
 (use-package eshell-syntax-highlighting

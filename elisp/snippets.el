@@ -9,6 +9,7 @@
   :hook (rust-ts-mode . aas-activate-for-major-mode)
   :hook (emacs-lisp-mode . aas-activate-for-major-mode)
   :hook (org-mode . aas-activate-for-major-mode)
+  :hook (markdown-mode . aas-activate-for-major-mode)
   :functions aas-set-snippets
   :config
   (aas-set-snippets 'org-mode
@@ -21,10 +22,24 @@
 	">quot" "#+END_QUOTE"
 	"<src" "#+BEGIN_SRC"
 	">src" "#+END_SRC"
+	"]r"
+	(lambda ()
+	  (interactive)
+	  (insert "#+BEGIN_SRC rust\n")
+	  (save-excursion (insert "\n#+END_SRC"))
+	  (funcall-interactively 'org-edit-special))
 	"teh" "the"
 	"e.g." "/e.g./ "
 	"i.e." "/i.e./ "
-	". " ".  ")
+	". " ".  "
+	"? " "?  "
+	"! " "!  ")
+  (aas-set-snippets 'markdown-mode
+	". " ".  "
+	"? " "?  "
+	"! " "!  "
+	"e.g." "_e.g._"
+	"i.e." "_i.e._")
   (aas-set-snippets 'emacs-lisp-mode
     "]up" #'insert-use-package
     "(defun" #'insert-interactive-defun
@@ -37,10 +52,12 @@
 	"#d" "#[derive()]"
 	"#c" "#[cfg(feature = "
 	"//t" "// TODO: "
-	".in" ".into()"
-	".cl" ".clone()"
-	".asr" ".as_ref()"
-	".too" ".to_owned()"
+	"]t" "todo!()"
+	"..in" ".into()"
+	"..cl" ".clone()"
+	"..asr" ".as_ref()"
+	"..too" ".to_owned()"
+	"]s" "self."
 	"]p" "println!(\"{}\");"
 	";;" #'add-semicolon-at-end)
   :ensure t)
@@ -50,7 +67,7 @@
   (interactive)
   (insert "(defun (")
   (save-excursion
-    (insert ")\n\"\"\n(interactive))")))
+	(insert ")\n\"\"\n(interactive))")))
 
 (defun insert-define-key (key)
   "Insert a `define-key` definition, that is persistent and binds KEY."

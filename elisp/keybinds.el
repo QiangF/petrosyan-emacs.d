@@ -23,12 +23,16 @@
 (global-set-key (kbd "C-c w") 'whitespace-cleanup)
 (global-set-key (kbd "C-a") 'nav-back)
 (global-set-key (kbd "<home>") 'nav-back)
+(global-set-key (kbd "C-o") 'other-window)
 (global-set-key (kbd "C-e") 'nav-forward)
+(global-set-key (kbd "C-w") 'select-and-yank-dwim)
 (global-set-key (kbd "<end>") 'nav-forward)
-(global-set-key (kbd "C-TAB") 'other-window)
 (global-set-key (kbd "<delete>") 'delete-forward-char-dwim)
 (global-set-key (kbd "<backspace>") 'delete-backward-char-dwim)
 (global-set-key (kbd "C-d") 'kill-dwim)
+(global-set-key (kbd "C-S-r") 'cua-rectangle-mark-mode)
+(global-set-key (kbd "s-r") 'revert-buffer)
+
 
 (provide 'keybinds)
 ;;; keybinds.el ends here
