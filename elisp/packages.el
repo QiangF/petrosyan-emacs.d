@@ -3,18 +3,6 @@
 ;;; General purpose packages.
 
 ;;; Code:
-(use-package company
-  :ensure t
-  :defer t
-  :bind
-  (:map company-mode-map
-		("" . consult-company))
-  :hook
-  (prog-mode . company-mode)
-  :custom
-  (company-idle-delay 60 "Not a huge fan of it interrupting my work")
-  (company-insertion-triggers nil "Not a huge fan of it holding TAB hostage either"))
-
 (use-package smerge-mode
   :defer t
   :config
