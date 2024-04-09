@@ -40,8 +40,7 @@
 	["Conflict resolution"
 	 ("<up>" "Keep upper (TODO, figure out if it's ours or theirs)" smerge-keep-upper)
 	 ("<down>" "Keep lower (TODO, figure out if it's ours or theirs)" smerge-keep-lower)
-	 ("C-c" "Keep the one where the point is" smerge-keep-current)]
-	)
+	 ("C-c" "Keep the one where the point is" smerge-keep-current)])
   :custom
   (smerge-command-prefix (kbd "M-m"))
   :bind
@@ -127,6 +126,10 @@
   :config
   (transient-define-prefix helpful-help-transient ()
 	[("f" "Function or command" helpful-command)
+	 ("F" "Face" describe-face)
+	 ("c" "Char" describe-char)
+	 ("m" "Mode" describe-mode)
+	 ("K" "Keymap" describe-keymap)
 	 ("s" "Symbol, or emacs non-interactive function" helpful-symbol)
 	 ("m" "Macro (for elisp development)" helpful-macro)
 	 ("v" "Variable" helpful-variable)
@@ -143,12 +146,6 @@
 
 ;; (use-package org-tree-slide
 ;;   :ensure t)
-
-;; (use-package company-try-hard
-;;   :ensure t
-;;   :defer t
-;;   :bind
-;;   (("C-S-f" . company-try-hard)))
 
 ;; (use-package ansi-color
 ;;   :defer t
@@ -238,7 +235,7 @@
   :defer t
   :diminish smartparens-mode
   :bind
-  ("C-p" . sp-transient)
+  ("M-p" . sp-transient)
   :custom
   (sp-autoinsert-pair nil "Don't like it")
   (sp-autoskip-closing-pair "Even worse than auto-insert")
@@ -314,10 +311,7 @@
   :init
   (progn (unload-feature 'transient t) (require 'transient))
   :custom
-  (magit-section-visibility-indicator '("…" . t))
-  :custom-face
-  (magit-diff-added ((t (:extend t :foreground "#22aa22"))))
-  (magit-diff-their-highlight ((t (:inherit magit-diff-added-highlight)))))
+  (magit-section-visibility-indicator '("…" . t)))
 
 (use-package forge
   :after magit
@@ -337,11 +331,6 @@
   :ensure t
   :hook
   (magit-mode . abridge-diff-mode))
-
-(use-package editorconfig
-  :ensure t
-  :delight
-  :hook (prog-mode . editorconfig-mode))
 
 (use-package elmacro
   :ensure t
