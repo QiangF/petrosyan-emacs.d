@@ -61,6 +61,7 @@
  '(auth-sources '(default))
  '(blink-cursor-blinks 3)
  '(blink-cursor-interval 0.3)
+ '(corfu-auto t)
  '(cua-normal-cursor-color 'bar)
  '(cursor-type 'bar)
  '(custom-enabled-themes '(app-monochrome-themes-light-theme))
@@ -69,31 +70,29 @@
 	 "2aa1d824591abcb14d7e6ed285043e82eaeae5e784efd34bda22b27301bf629b"
 	 "c7fb1c0e2ebdfb73f0ccee8e536ba1978aa02dac17e2a18fd79e8ed6cbb3dcbf"
 	 default))
+ '(global-corfu-mode t)
  '(markdown-enable-highlighting-syntax t)
  '(markdown-unordered-list-item-prefix "  - ")
  '(org-num-face 'org-code)
  '(package-selected-packages
-   '(color-theme-buffer-local buffer-name-relative app-monochrome-theme
-							  app-monochrome-themes rmsbolt cua-mode
-							  evil ellama lsp-treemacs treemacs rustic
-							  rustic-mode avy lsp-ui lsp-mode
-							  emmet-mode consult-flyspell bind-key
-							  eglot eldoc faceup flymake jsonrpc org
-							  project soap-client tramp use-package
-							  use-package-ensure-system-package
-							  verilog-mode package-lint tabby-mode
-							  gsettings all-the-icons-dired
-							  code-review html-mode edit-indirect
-							  yaml-mode which-key vertico-posframe
-							  undo-tree smartparens rainbow-mode
-							  rainbow-delimiters projectile
-							  org-tree-slide org-modern orderless
-							  nix-mode markdown-mode marginalia magit
-							  kotlin-mode json-mode gcmh expreg
-							  embark-consult editorconfig
-							  dockerfile-mode diminish diff-hl delight
-							  crdt company cdlatex auctex async
-							  aggressive-indent))
+   '(aggressive-indent all-the-icons-dired app-monochrome-theme
+					   app-monochrome-themes async auctex avy bind-key
+					   buffer-name-relative cdlatex code-review
+					   color-theme-buffer-local company
+					   consult-flyspell corfu crdt cua-mode delight
+					   diff-hl diminish dockerfile-mode edit-indirect
+					   editorconfig eglot eldoc ellama embark-consult
+					   emmet-mode evil expreg faceup flymake gcmh
+					   gsettings html-mode json-mode jsonrpc kind-icon
+					   kotlin-mode lsp-mode lsp-treemacs lsp-ui magit
+					   marginalia markdown-mode nix-mode orderless org
+					   org-modern org-tree-slide package-lint project
+					   projectile rainbow-delimiters rainbow-mode
+					   rmsbolt rustic rustic-mode smartparens
+					   soap-client tabby-mode tramp treemacs undo-tree
+					   use-package use-package-ensure-system-package
+					   verilog-mode vertico-posframe which-key
+					   yaml-mode))
  '(safe-local-variable-values
    '((jinx-local-words . "Ok Recurse el fn frac impl todo")
 	 (jinx-local-words . "Fira Plex gmail")

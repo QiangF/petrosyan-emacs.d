@@ -32,6 +32,7 @@
 (global-set-key (kbd "C-d") 'kill-dwim)
 (global-set-key (kbd "C-S-r") 'cua-rectangle-mark-mode)
 (global-set-key (kbd "s-r") 'revert-buffer)
+(global-set-key (kbd "<C-[>") 'flymake-show-project-diagnostics)
 
 
 (provide 'keybinds)

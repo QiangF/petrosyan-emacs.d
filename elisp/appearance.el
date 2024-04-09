@@ -109,9 +109,8 @@
 (use-package consult
   :ensure t
   :bind
-  ("C-s" . consult-line)
   ("<f2>" . switch-to-minibuffer-or-consult-mode-command)
-  ("C-S-s" . consult-line-multi))
+  ("C-S-s" . consult-ripgrep))
 
 (use-package consult-company
   :after consult

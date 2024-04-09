@@ -43,9 +43,10 @@
   :ensure nil
   :functions org-fill-paragraph
   :bind
-  ("<f6>" . org-footnote-new)
-  ("M-." . full-stop)
-  ("<C-[>" . org-emphasize)
+  (:map org-mode-map
+		("<f6>" . org-footnote-new)
+		("M-." . full-stop)
+		("<C-[>" . org-emphasize))
   :custom
   (org-edit-src-auto-save-idle-delay 3)
   (org-edit-src-turn-on-auto-save t)
@@ -94,20 +95,13 @@
   :custom
   (eglot-autoshutdown t)
   (eglot-extend-to-xref t)
-  (eglot-send-changes-idle-time 2.0)
-  (global-flycheck-eglot-mode t))
+  (eglot-send-changes-idle-time 2.0))
 
 (use-package web-mode
   :ensure t)
 
 (use-package solidity-mode
   :ensure t)
-
-(use-package solidity-flycheck
-  :ensure t
-  :defines solidity-flycheck-solium-checker-active
-  :config
-  (setq solidity-flycheck-solium-checker-active t))
 
 (use-package eglot-x
   :disabled
@@ -119,12 +113,6 @@
   :config
   (with-eval-after-load 'eglot (require 'eglot-x)
 						(eglot-x-setup)))
-
-(use-package flycheck-eglot
-  :ensure t
-  :after (flycheck eglot)
-  :hook
-  (eglot . flycheck-eglot-mode))
 
 (use-package highlight-defined
   :disabled
@@ -168,7 +156,7 @@
 
 (use-package tide
   :ensure t
-  :after (typescript-mode company flycheck)
+  :after (typescript-mode company)
   :hook ((typescript-mode . tide-setup)
 		 (typescript-mode . tide-hl-identifier-mode)
 		 (before-save . tide-format-before-save)))
