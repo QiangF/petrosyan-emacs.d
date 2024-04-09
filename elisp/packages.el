@@ -166,40 +166,11 @@
   :defer t
   :after projectile
   :commands (git-grep git-grep-repo)
-  :config
-  (transient-define-prefix grep-transient ()
-	["Git"
-	 ("g" "Git grep" git-grep)
-	 ("r" "Git grep repo" git-grep-repo)
-	 ("c" "Git grep consult" consult-git-grep)
-	 ("C" "Grep consult" consult-grep)])
-  :bind ("C-c g" . grep-transient))
+  :bind ("C-c g" . consult-git-grep))
 
 ;; (use-package coverlay
 ;;   :ensure t
 ;;   :defer t)
-
-(use-package flycheck
-  :ensure t
-  :defer t
-  :hook (after-init . global-flycheck-mode)
-  :config
-  (transient-define-prefix flycheck-transient ()
-	:transient-suffix     'transient--do-stay
-	:transient-non-suffix 'transient--do-warn
-	["Flycheck basics"
-	 ("c" "Check buffer" flycheck-buffer)
-	 ("n" "Next error" flycheck-next-error)
-	 ("p" "Previous error" flycheck-previous-error)
-	 ("e" "Explain error at point" flycheck-explain-error-at-point)
-	 ("X" "Disable checker" flycheck-disable-checker)
-	 ("C-c" "Consult" consult-flycheck)])
-  :bind
-  ("C-c C-x C-c" . flycheck-transient))
-
-(use-package consult-flycheck
-  :after consult
-  :ensure t)
 
 (use-package string-inflection
   :ensure t
