@@ -68,6 +68,13 @@
 		(insert " ")
 		(forward-char 1)))))
 
+(use-package cc-mode
+  :ensure t
+  :bind
+  (:map c-mode-base-map
+		("C-d" . kill-dwim)
+		))
+
 (use-package org-elp
   :ensure t
   :config
@@ -138,7 +145,6 @@
 		("C-c p" . my:rust:pub))
   :hook (rust-ts-mode . aggressive-indent-mode)
   :hook (rust-ts-mode . eglot-ensure)
-  :hook (rust-ts-mode . yas-minor-mode)
   :hook (rust-ts-mode . subword-mode)
   :hook (rust-ts-mode . apheleia-mode))
 

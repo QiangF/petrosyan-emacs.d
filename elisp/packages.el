@@ -4,6 +4,7 @@
 
 ;;; Code:
 (use-package corfu
+  :ensure t
   ;; TAB-and-Go customizations
   :custom
   (corfu-cycle t)           ;; Enable cycling for `corfu-next/previous'
@@ -16,8 +17,12 @@
         ([tab] . corfu-next)
         ("S-TAB" . corfu-previous)
         ([backtab] . corfu-previous))
+  :init (global-corfu-mode))
+
+(use-package cape
+  :ensure t
   :init
-  (global-corfu-mode))
+  (add-to-list 'completion-at-point-functions #'cape-file))
 
 (use-package kind-icon
   :ensure t
@@ -27,6 +32,13 @@
   (kind-icon-default-face 'corfu-default) ; only needed with blend-background
   :config
   (add-to-list 'corfu-margin-formatters #'kind-icon-margin-formatter))
+
+(use-package docker-compose-mode
+  :ensure t)
+
+(use-package docker
+  :ensure t
+  :bind ("C-c d" . docker))
 
 (use-package smerge-mode
   :defer t

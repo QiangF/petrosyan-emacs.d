@@ -61,6 +61,9 @@
  '(auth-sources '(default))
  '(blink-cursor-blinks 3)
  '(blink-cursor-interval 0.3)
+ '(c-default-style
+   '((c++-mode . "bsd") (java-mode . "java") (awk-mode . "awk")
+	 (other . "gnu")))
  '(corfu-auto t)
  '(cua-normal-cursor-color 'bar)
  '(cursor-type 'bar)
@@ -71,28 +74,30 @@
 	 "c7fb1c0e2ebdfb73f0ccee8e536ba1978aa02dac17e2a18fd79e8ed6cbb3dcbf"
 	 default))
  '(global-corfu-mode t)
+ '(magit-revision-fill-summary-line 120)
+ '(magit-revision-show-gravatars t)
+ '(magit-revision-use-gravatar-kludge t)
  '(markdown-enable-highlighting-syntax t)
  '(markdown-unordered-list-item-prefix "  - ")
  '(org-num-face 'org-code)
  '(package-selected-packages
-   '(aggressive-indent all-the-icons-dired app-monochrome-theme
-					   app-monochrome-themes async auctex avy bind-key
-					   buffer-name-relative cdlatex code-review
-					   color-theme-buffer-local company
-					   consult-flyspell corfu crdt cua-mode delight
-					   diff-hl diminish dockerfile-mode edit-indirect
-					   editorconfig eglot eldoc ellama embark-consult
-					   emmet-mode evil expreg faceup flymake gcmh
-					   gsettings html-mode json-mode jsonrpc kind-icon
-					   kotlin-mode lsp-mode lsp-treemacs lsp-ui magit
-					   marginalia markdown-mode nix-mode orderless org
-					   org-modern org-tree-slide package-lint project
-					   projectile rainbow-delimiters rainbow-mode
-					   rmsbolt rustic rustic-mode smartparens
-					   soap-client tabby-mode tramp treemacs undo-tree
-					   use-package use-package-ensure-system-package
-					   verilog-mode vertico-posframe which-key
-					   yaml-mode))
+   '(aas abridge-diff aggressive-indent all-the-icons-completion
+		 all-the-icons-dired apheleia app-monochrome-themes async
+		 auctex buffer-name-relative cape cargo-mode cargo-transient
+		 cdlatex color-identifiers-mode consult-company consult-eglot
+		 corfu crdt delight diff-hl difftastic diminish dirvish
+		 docker-compose-mode dockerfile-mode drag-stuff
+		 electric-operator elisp-autofmt ellama elmacro elpy elpygen
+		 embark-consult emmet-mode eshell-git-prompt
+		 eshell-syntax-highlighting expreg fancy-compilation
+		 flymake-hadolint forge gcmh git-grep helpful
+		 highlight-indent-guides json-mode key-quiz kind-icon
+		 kotlin-mode logview marginalia multiple-cursors nix-mode
+		 olivetti orderless org-elp org-modern package-lint paradox
+		 pkgbuild-mode rainbow-delimiters rainbow-mode rmsbolt
+		 rust-mode scopeline simple-httpd smartparens solidity-mode
+		 string-inflection tabby-mode tide treemacs undo-tree vertico
+		 web-mode which-key yaml-mode zoom))
  '(safe-local-variable-values
    '((jinx-local-words . "Ok Recurse el fn frac impl todo")
 	 (jinx-local-words . "Fira Plex gmail")
