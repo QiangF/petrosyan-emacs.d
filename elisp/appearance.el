@@ -61,7 +61,6 @@
 (use-package org-modern
   :ensure t
   :config
-  (global-org-modern-mode)
   (defun org-toggle-emphasis ()
 	"Toggle hiding/showing of org emphasize markers."
 	(interactive)
@@ -214,6 +213,10 @@
   (eshell-syntax-highlighting-global-mode +1))
 
 (add-hook 'prog-mode-hook 'display-line-numbers-mode)
+
+;; Emacs 30 and newer: Disable Ispell completion function. As an alternative,
+;; try `cape-dict'.
+(setq text-mode-ispell-word-completion nil)
 
 (provide 'appearance)
 ;;; appearance.el ends here

@@ -67,7 +67,7 @@
  '(corfu-auto t)
  '(cua-normal-cursor-color 'bar)
  '(cursor-type 'bar)
- '(custom-enabled-themes '(app-monochrome-themes-light-theme))
+ '(custom-enabled-themes '(app-monochrome-themes-dark-theme))
  '(custom-safe-themes
    '("632ca9c171bbbe15b310a2cfd2a2e5005ce26530360dca77e2c600e008c34806"
 	 "2aa1d824591abcb14d7e6ed285043e82eaeae5e784efd34bda22b27301bf629b"
@@ -80,24 +80,7 @@
  '(markdown-enable-highlighting-syntax t)
  '(markdown-unordered-list-item-prefix "  - ")
  '(org-num-face 'org-code)
- '(package-selected-packages
-   '(aas abridge-diff aggressive-indent all-the-icons-completion
-		 all-the-icons-dired apheleia app-monochrome-themes async
-		 auctex buffer-name-relative cape cargo-mode cargo-transient
-		 cdlatex color-identifiers-mode consult-company consult-eglot
-		 corfu crdt delight diff-hl difftastic diminish dirvish
-		 docker-compose-mode dockerfile-mode drag-stuff
-		 electric-operator elisp-autofmt ellama elmacro elpy elpygen
-		 embark-consult emmet-mode eshell-git-prompt
-		 eshell-syntax-highlighting expreg fancy-compilation
-		 flymake-hadolint forge gcmh git-grep helpful
-		 highlight-indent-guides json-mode key-quiz kind-icon
-		 kotlin-mode logview marginalia multiple-cursors nix-mode
-		 olivetti orderless org-elp org-modern package-lint paradox
-		 pkgbuild-mode rainbow-delimiters rainbow-mode rmsbolt
-		 rust-mode scopeline simple-httpd smartparens solidity-mode
-		 string-inflection tabby-mode tide treemacs undo-tree vertico
-		 web-mode which-key yaml-mode zoom))
+ '(package-selected-packages nil)
  '(safe-local-variable-values
    '((jinx-local-words . "Ok Recurse el fn frac impl todo")
 	 (jinx-local-words . "Fira Plex gmail")
@@ -111,9 +94,15 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
+ '(error ((t (:box (:line-width (2 . 2) :color "Red" :style released-button) :weight bold))))
  '(highlight ((t (:background "#bcc" :foreground "black"))))
  '(italic ((t (:slant italic :weight normal :family "IBM Plex Sans"))))
  '(lsp-ui-doc-background ((t (:background "grey90"))))
+ '(markdown-header-face ((t (:weight bold :height 1.2 :family "Ubuntu"))))
+ '(markdown-header-face-1 ((t (:inherit markdown-header-face :height 0.8))))
+ '(markdown-header-face-2 ((t (:inherit markdown-header-face-1 :height 0.8))))
+ '(markdown-header-face-3 ((t (:inherit markdown-header-face-2 :height 0.8))))
+ '(markdown-header-face-4 ((t (:inherit markdown-header-face-3 :height 0.8))))
  '(orderless-match-face-0 ((t (:background "#8cc"))))
  '(orderless-match-face-1 ((t (:slant italic :inherit orderless-match-face-0))))
  '(org-level-2 ((t (:inherit markdown-header-face-1))))

@@ -3,6 +3,8 @@
 ;;; General purpose packages.
 
 ;;; Code:
+
+;; To silence the warning about `ispell-lookup-words` `paru -S extra/words`.
 (use-package corfu
   :ensure t
   ;; TAB-and-Go customizations
