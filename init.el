@@ -80,7 +80,25 @@
  '(markdown-enable-highlighting-syntax t)
  '(markdown-unordered-list-item-prefix "  - ")
  '(org-num-face 'org-code)
- '(package-selected-packages nil)
+ '(package-selected-packages
+   '(aas abridge-diff aggressive-indent all-the-icons-completion
+		 all-the-icons-dired apheleia app-monochrome-themes async
+		 auctex buffer-name-relative cape cargo-mode cargo-transient
+		 cdlatex color-identifiers-mode consult-company consult-eglot
+		 corfu crdt delight diff-hl difftastic diminish dirvish docker
+		 docker-compose-mode dockerfile-mode drag-stuff
+		 electric-operator elisp-autofmt ellama elmacro elpy elpygen
+		 embark-consult emmet-mode eshell-git-prompt
+		 eshell-syntax-highlighting expreg fancy-compilation
+		 flymake-hadolint forge gcmh git-grep helpful
+		 highlight-indent-guides json-mode key-quiz kind-icon
+		 kotlin-mode logview magit-file-icons marginalia
+		 multiple-cursors nix-mode olivetti orderless org-elp
+		 org-modern package-lint paradox pkgbuild-mode
+		 rainbow-delimiters rainbow-mode rmsbolt rust-mode scopeline
+		 simple-httpd smartparens solidity-mode string-inflection
+		 tabby-mode tide treemacs undo-tree vertico web-mode which-key
+		 zoom))
  '(safe-local-variable-values
    '((jinx-local-words . "Ok Recurse el fn frac impl todo")
 	 (jinx-local-words . "Fira Plex gmail")
