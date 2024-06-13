@@ -72,8 +72,8 @@
   :ensure t
   :bind
   (:map c-mode-base-map
-		("C-d" . kill-dwim)
-		))
+		("C-d" . kill-dwim))
+  :hook (c-mode . eglot))
 
 (use-package org-elp
   :ensure t
@@ -286,6 +286,27 @@
   :custom
   (cdlatex-paired-parens "")
   (cdlatex-use-dollar-to-ensure-math nil))
+
+(use-package dotenv-mode
+  :ensure t)
+
+(use-package languagetool
+  :ensure t
+  :defer t
+  :commands (languagetool-check
+             languagetool-clear-suggestions
+             languagetool-correct-at-point
+             languagetool-correct-buffer
+             languagetool-set-language
+             languagetool-server-mode
+             languagetool-server-start
+             languagetool-server-stop)
+  :config
+  (setq languagetool-java-arguments '("-Dfile.encoding=UTF-8"
+                                      "-cp" "/usr/share/languagetool:/usr/share/java/languagetool/*")
+		languagetool-console-command "org.languagetool.commandline.Main"
+		languagetool-server-command "org.languagetool.server.HTTPServer"))
+
 
 (use-package elpy
   :ensure t
