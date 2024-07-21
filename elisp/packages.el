@@ -104,6 +104,13 @@
   :init
   (dirvish-override-dired-mode))
 
+
+(use-package dape
+  :ensure t)
+
+(use-package projection-dape
+  :ensure t)
+
 (use-package rmsbolt
   :ensure t)
 
