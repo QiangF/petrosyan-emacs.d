@@ -74,7 +74,8 @@
 	(org-return nil nil t))
   :bind
   ("s-." . my:split-sentence)
-  ("C-s-<f11>" . org-toggle-emphasis))
+  ("C-s-<f11>" . org-toggle-emphasis)
+  :hook (org-mode . org-modern-mode))
 
 (use-package highlight-indent-guides
   :ensure t
@@ -133,13 +134,9 @@
   (use-package all-the-icons-completion
 	:ensure t
 	:hook (marginalia-mode . all-the-icons-completion-marginalia-setup))
-  (marginalia-mode))
-
-(use-package consult-eglot
-  :ensure t
-  :after consult
-  :bind
-  ("C-M-s" . consult-eglot-symbols))
+  (marginalia-mode)
+  :custom
+  (marginalia-align-offset 20))
 
 (use-package embark
   :ensure t

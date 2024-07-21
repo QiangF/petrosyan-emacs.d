@@ -201,10 +201,6 @@
   :hook (rust-ts-mode . subword-mode)
   :hook (rust-ts-mode . apheleia-mode))
 
-(use-package impatient-mode
-  :disabled
-  :ensure t)
-
 (use-package rust-mode
   :ensure t)
 
@@ -342,6 +338,17 @@
 
 (use-package dotenv-mode
   :ensure t)
+
+(use-package flymake-actionlint
+  :ensure t
+  :hook
+  (yaml-mode . flymake-actionlint-action-load-when-actions-file))
+
+(use-package flymake-proselint
+  :ensure t
+  :hook
+  (markdown-mode . (lambda () (progn (flymake-mode) (flymake-proselint-setup))))
+  (org-mode . (lambda () (progn (flymake-mode) (flymake-proselint-setup)))))
 
 (use-package languagetool
   :ensure t

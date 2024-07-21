@@ -74,31 +74,37 @@
 	 "c7fb1c0e2ebdfb73f0ccee8e536ba1978aa02dac17e2a18fd79e8ed6cbb3dcbf"
 	 default))
  '(global-corfu-mode t)
- '(magit-revision-fill-summary-line 120)
- '(magit-revision-show-gravatars t)
- '(magit-revision-use-gravatar-kludge t)
+ '(marginalia-align 'left)
+ '(marginalia-mode t)
+ '(marginalia-separator "|")
  '(markdown-enable-highlighting-syntax t)
  '(markdown-unordered-list-item-prefix "  - ")
- '(org-num-face 'org-code)
+ '(olivetti-style 'fancy)
+ '(org-num-face 'org-code nil nil "Customized with use-package org")
  '(package-selected-packages
    '(aas abridge-diff aggressive-indent all-the-icons-completion
 		 all-the-icons-dired apheleia app-monochrome-themes async
 		 auctex buffer-name-relative cape cargo-mode cargo-transient
 		 cdlatex color-identifiers-mode consult-company consult-eglot
-		 corfu crdt delight diff-hl difftastic diminish dirvish docker
-		 docker-compose-mode dockerfile-mode dotenv-mode drag-stuff
+		 context-transient corfu crdt dap-mode delight diff-hl
+		 difftastic diminish dirvish docker docker-compose-mode
+		 dockerfile-mode dotenv-mode drag-stuff dumb-jump eglot-x
 		 electric-operator elisp-autofmt ellama elmacro elpy elpygen
 		 embark-consult emmet-mode eshell-git-prompt
 		 eshell-syntax-highlighting expreg fancy-compilation
-		 flymake-hadolint flymake-languagetool forge gcmh git-grep
-		 helpful highlight-indent-guides json-mode key-quiz kind-icon
-		 kotlin-mode langtool languagetool logview magit-file-icons
-		 marginalia multiple-cursors nix-mode olivetti orderless
-		 org-elp org-modern package-lint paradox pkgbuild-mode
-		 rainbow-delimiters rainbow-mode rmsbolt rust-mode scopeline
-		 simple-httpd smartparens solidity-mode string-inflection
-		 tabby-mode tide treemacs undo-tree vertico web-mode which-key
-		 zoom))
+		 flymake-actionlint flymake-hadolint flymake-languagetool
+		 flymake-proselint forge gcmh git-grep helpful
+		 highlight-indent-guides json-mode key-quiz kind-icon
+		 kotlin-mode langtool languagetool logview lsp-mode
+		 lsp-treemacs lsp-ui lsp-ui-mode magit-file-icons marginalia
+		 mmm-mode multiple-cursors nix-mode olivetti orderless org-elp
+		 org-modern package-lint paradox pkgbuild-mode projection-dape
+		 projection-multi projection-multi-embark rainbow-delimiters
+		 rainbow-mode realgud rmsbolt rust-mode scopeline simple-httpd
+		 smartparens solidity-mode string-inflection tabby-mode tide
+		 treemacs undo-tree vertico vundo web-mode which-key zoom))
+ '(package-vc-selected-packages
+   '((eglot-x :url "https://github.com/nemethf/eglot-x" :branch "main")))
  '(safe-local-variable-values
    '((jinx-local-words . "Ok Recurse el fn frac impl todo")
 	 (jinx-local-words . "Fira Plex gmail")
@@ -106,12 +112,32 @@
 	 (jinx-local-words
 	  . "DEs Difftastic Greybeard Petrosyan barba devs dwim emph")))
  '(show-trailing-whitespace t)
- '(tabby-api-url "\"http://localhost:8080\""))
+ '(tabby-api-url "\"http://localhost:8080\"")
+ '(vertico-buffer-mode nil nil nil "It doesn't save space and looks weird")
+ '(vertico-count 8 nil nil "10 was default. It's taking up too much space, to be honest")
+ '(vertico-count-format '("%-6s " . "%s of %s") nil nil "")
+ '(vertico-cycle t nil nil "Customized with use-package vertico")
+ '(vertico-flat-mode nil)
+ '(vertico-grid-mode nil)
+ '(vertico-indexed-mode nil nil nil "Numbers in the left fringe don't work like they should")
+ '(vertico-mode t nil nil "Customized with use-package vertico")
+ '(vertico-mouse-mode t nil nil "Customized with use-package vertico")
+ '(vertico-multiform-mode t nil nil "Customized with use-package vertico")
+ '(vertico-reverse-mode nil nil nil "Customized with use-package vertico")
+ '(vertico-unobtrusive-mode nil nil nil "Customized with use-package vertico")
+ '(which-key-allow-imprecise-window-fit t)
+ '(which-key-compute-remaps t)
+ '(which-key-ellipsis "...")
+ '(which-key-idle-delay 2.0)
+ '(which-key-mode t)
+ '(zoom-minibuffer-preserve-layout nil)
+ '(zoom-mode t nil (zoom))
+ '(zoom-size '(100 . 24)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- )
+ '(lsp-ui-doc-background ((t (:background "grey50")))))
 
 (put 'secrets-mode 'disabled nil)
