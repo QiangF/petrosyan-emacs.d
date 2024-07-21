@@ -13,8 +13,8 @@
 
 (use-package transient
   :ensure t
+  :bind (:map outline-mode-map ("C-n" . outline-navigate))
   :config
-
   (transient-define-prefix outline-navigate ()
 	:transient-suffix     'transient--do-stay
 	:transient-non-suffix 'transient--do-warn
