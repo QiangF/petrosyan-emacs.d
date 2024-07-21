@@ -65,11 +65,8 @@
   (:map smerge-mode-map
 		("M-m M-m" . smerge-transient)))
 
-(use-package undo-tree
-  :ensure t
-  :custom
-  (undo-tree-save-history nil)
-  (undo-tree-visalizer-timestamps t))
+(use-package vundo
+  :ensure t)
 
 (use-package simple-httpd
   :ensure t)
