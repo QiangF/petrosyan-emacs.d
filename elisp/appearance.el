@@ -114,7 +114,15 @@
 
 (use-package vertico
   :ensure t
-  :config (vertico-mode 1))
+  :custom
+  (vertico-buffer-mode nil "It doesn't save space and looks weird")
+  (vertico-count 8 "10 was default. It's taking up too much space, to be honest")
+  (vertico-count-format '("%-6s " . "%s of %s") "")
+  (vertico-cycle t)
+  (vertico-indexed-mode nil "Numbers in the left fringe don't work like they should")
+  (vertico-mode t)
+  (vertico-mouse-mode t)
+  (vertico-multiform-mode t))
 
 (use-package marginalia
   :ensure t
