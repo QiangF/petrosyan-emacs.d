@@ -18,12 +18,6 @@
 	[("p" "previous visible heading" outline-previous-visible-heading)
 	 ("n" "next visible heading" outline-next-visible-heading)]))
 
-(use-package paradox
-  :ensure t
-  :config (paradox-enable)
-  :custom
-  (paradox-github-token t))
-
 (use-package compile
   :ensure t
   :bind ("<f5>" . compile))
