@@ -81,7 +81,11 @@
   :delight
   :hook
   (rust-mode . apheleia-mode)
-  (emacs-lisp-mode . apheleia-mode))
+  (emacs-lisp-mode . apheleia-mode)
+  (c-mode . apheleia-mode)
+  (cc-mode . apheleia-mode))
+
+
 
 ;; (use-package disposable-key
 ;;   :ensure t
