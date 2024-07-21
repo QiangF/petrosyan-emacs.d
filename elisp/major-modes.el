@@ -106,6 +106,12 @@
   (eglot-extend-to-xref t)
   (eglot-send-changes-idle-time 2.0))
 
+(use-package consult-eglot
+  :ensure t
+  :after consult
+  :bind
+  ("C-M-s" . consult-eglot-symbols))
+
 (use-package lsp-mode
   :ensure t
   :bind
