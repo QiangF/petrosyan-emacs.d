@@ -159,6 +159,7 @@
 
 (use-package zoom
   :ensure t
+  :delight
   :bind ("C-x C-1" . zoom-mode))
 
 (use-package which-key
