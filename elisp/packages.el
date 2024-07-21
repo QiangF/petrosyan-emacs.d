@@ -11,7 +11,7 @@
   :custom
   (corfu-cycle t)           ;; Enable cycling for `corfu-next/previous'
   (corfu-preselect 'prompt) ;; Always preselect the prompt
-
+  (corfu-auto t)
   ;; Use TAB for cycling, default is `corfu-complete'.
   :bind
   (:map corfu-map

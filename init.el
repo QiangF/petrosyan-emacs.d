@@ -64,7 +64,6 @@
  '(c-default-style
    '((c++-mode . "bsd") (java-mode . "java") (awk-mode . "awk")
 	 (other . "gnu")))
- '(corfu-auto t)
  '(cua-normal-cursor-color 'bar)
  '(cursor-type 'bar)
  '(custom-enabled-themes '(app-monochrome-themes-dark-theme))
