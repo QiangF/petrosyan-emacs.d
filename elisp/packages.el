@@ -42,10 +42,6 @@
   :ensure t
   :bind ("C-c d" . docker))
 
-(use-package context-transient
-  :defer nil
-  :bind ("<f6>" . context-transient))
-
 (use-package smerge-mode
   :defer t
   :config

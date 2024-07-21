@@ -49,10 +49,12 @@
 		("<C-[>" . org-emphasize))
   :custom
   (org-edit-src-auto-save-idle-delay 3)
+  (org-hide-emphasis-markers t)
   (org-edit-src-turn-on-auto-save t)
   (org-export-backends '(ascii html icalendar latex man md odt org texinfo))
   (org-export-creator-string "Aleksandr Petrosyan")
   (org-export-in-background t)
+  (org-num-face 'org-code)
   :config
   (defun my:full-stop ()
 	"Produce a full stop, fill column and save file."
@@ -104,22 +106,65 @@
   (eglot-extend-to-xref t)
   (eglot-send-changes-idle-time 2.0))
 
+(use-package lsp-mode
+  :ensure t
+  :bind
+  (:map lsp-mode-map
+		("C-." . xref-find-definitions)
+		("C-c C-r" . lsp-rename)
+		("C-<return>" . lsp-execute-code-action)
+		("C-c m" . lsp-rust-analyzer-open-cargo-toml))
+  :custom
+  (lsp-inlay-hint-enable t)
+  (lsp-rust-analyzer-closure-return-type-hints "with_block")
+  (lsp-rust-analyzer-display-chaining-hints t)
+  (lsp-rust-analyzer-display-closure-return-type-hints t)
+  (lsp-completion-enable nil)
+  (lsp-rust-analyzer-cargo-watch-command "clippy")
+  (lsp-rust-analyzer-display-reborrow-hints "mutable")
+  :hook
+  (lsp-mode . lsp-inlay-hints-mode))
+
+(use-package lsp-ui
+  :after lsp
+  :ensure t)
+
+(use-package dap-mode
+  :ensure t
+  :config
+  (dap-ui-mode)
+  (dap-ui-controls-mode 1)
+
+  (require 'dap-lldb)
+  (require 'dap-gdb-lldb)
+  (dap-gdb-lldb-setup)
+  
+  (dap-register-debug-template "Rust::GDB Run Configuration"
+                               (list :type "gdb"
+									 :request "launch"
+									 :name "GDB::Run"
+									 :gdbpath "rust-gdb"
+									 :target nil
+									 :cwd "${workspaceFolder}"
+									 :dap-compilation "cargo build"
+									 :dap-compilation-dir "${workspaceFolder}"
+									 )))
+
+(with-eval-after-load 'dap-mode
+  (setq dap-default-terminal-kind "integrated") ;; Make sure that terminal programs open a term for I/O in an Emacs buffer
+  (dap-auto-configure-mode +1))
+
+(use-package lsp-treemacs
+  :ensure t
+  :bind
+  (:map lsp-mode-map
+		("C-`" . lsp-treemacs-errors-list)))
+
 (use-package web-mode
   :ensure t)
 
 (use-package solidity-mode
   :ensure t)
-
-(use-package eglot-x
-  :disabled
-  :ensure t
-  :elpaca
-  (:host github
-		 :repo "nemethf/eglot-x"
-		 :branch "master")
-  :config
-  (with-eval-after-load 'eglot (require 'eglot-x)
-						(eglot-x-setup)))
 
 (use-package highlight-defined
   :disabled
@@ -144,7 +189,9 @@
 		("C-c i o" . my:rust:ok)
 		("C-c p" . my:rust:pub))
   :hook (rust-ts-mode . aggressive-indent-mode)
-  :hook (rust-ts-mode . eglot-ensure)
+
+  ;; :hook (rust-ts-mode . eglot-ensure)
+  :hook (rust-ts-mode . lsp)
   :hook (rust-ts-mode . subword-mode)
   :hook (rust-ts-mode . apheleia-mode))
 
@@ -163,17 +210,17 @@
 (use-package tide
   :ensure t
   :after (typescript-mode company)
-  :hook ((typescript-mode . tide-setup)
-		 (typescript-mode . tide-hl-identifier-mode)
-		 (before-save . tide-format-before-save)))
+  :hook (typescript-mode . tide-setup)
+  :hook (typescript-mode . tide-hl-identifier-mode)
+  :hook (before-save . tide-format-before-save))
 
 (use-package cargo-mode                 ;TODO sane bindings
   :ensure t
   :hook (rust-mode . cargo-minor-mode))
 
 (use-package emmet-mode
-  :hook (sgml-mode . emmet-mode)
-  :ensure t)
+  :ensure t
+  :hook (sgml-mode . emmet-mode))
 
 (use-package cargo-transient
   :ensure t
