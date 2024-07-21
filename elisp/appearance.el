@@ -6,7 +6,10 @@
 (notify-send "Tweaking appearance")
 
 (use-package all-the-icons
-  :ensure t)
+  :ensure t
+  :custom
+  (all-the-icons-completion-mode t)
+  (all-the-icons-dired-monochrome nil))
 
 (use-package transient
   :ensure t
