@@ -111,6 +111,11 @@
 (use-package projection-dape
   :ensure t)
 
+(use-package dumb-jump
+  :ensure t
+  :config
+  (add-hook 'xref-backend-functions #'dumb-jump-xref-activate))
+
 (use-package rmsbolt
   :ensure t)
 
