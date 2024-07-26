@@ -33,12 +33,6 @@
 		(typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
 		(yaml "https://github.com/ikatyang/tree-sitter-yaml")))
 
-(use-package jai-mode
-  :disabled
-  :elpaca
-  (:host github :repo "krig/jai-mode" :branch "master")
-  :ensure t)
-
 (use-package org
   :ensure nil
   :functions org-fill-paragraph

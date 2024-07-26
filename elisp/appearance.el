@@ -35,15 +35,6 @@
   :ensure t
   :hook ((prog-mode . fancy-compilation-mode)))
 
-;; (use-package app-monochrome-dark-theme
-;;   :ensure t
-;;   :elpaca (:host github :repo "Greybeard-Entertainment/app-monochrome" :branch "barba"))
-
-;; (use-package app-monochrome-light-theme
-;;   :ensure t
-;;   :defer t
-;;   :elpaca (:host github :repo "Greybeard-Entertainment/app-monochrome" :branch "barba"))
-
 (use-package olivetti
   :ensure t
   :delight

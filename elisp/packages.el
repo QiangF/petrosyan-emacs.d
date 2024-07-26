@@ -85,27 +85,24 @@
   (c-mode . apheleia-mode)
   (cc-mode . apheleia-mode))
 
-
-
-;; (use-package disposable-key
-;;   :ensure t
-;;   :elpaca
-;;   (:host github
-;;		 :repo "Greybeard-Entertainment/disposable-key"
-;;		 :branch "barba")
-;;   :bind
-;;   ("<f6>" . disposable-key-bind)
-;;   ("<f7>" . disposable-key-bind)
-;;   ("<f8>" . disposable-key-bind)
-;;   ("<f9>" . disposable-key-bind)
-;;   ;; f10 -- menu most DEs
-;;   ;; f11 -- full-screen. Why would you want that IDK, but it doesn't hurt anyone
-;;   ("<f12>" . disposable-key-bind)
-;;   ("C-x M-r" . disposable-key-force-rebind))
+(use-package disposable-key
+  :ensure t
+  :vc
+  (:url "https://github.com/Greybeard-Entertainment/disposable-key.git"
+		:branch "barba")
+  :bind
+  ("<f6>" . disposable-key-bind)
+  ("<f7>" . disposable-key-bind)
+  ("<f8>" . disposable-key-bind)
+  ("<f9>" . disposable-key-bind)
+  ;; f10 -- menu most DEs
+  ;; f11 -- full-screen. Why would you want that IDK, but it doesn't hurt anyone
+  ("<f12>" . disposable-key-bind)
+  ("C-x M-r" . disposable-key-force-rebind))
 
 (use-package dirvish
   :ensure t
-  :init
+  :config
   (dirvish-override-dired-mode))
 
 
@@ -162,15 +159,15 @@
   ;; Add the projection set-command bindings to `compile-multi-embark-command-map'.
   :config (projection-multi-embark-setup-command-map))
 
-;; Problematic
-;; (use-package jinx
-;;   :defer t
-;;   :config
-;;   (jinx--load-module)
-;;   (make-thread #'(lambda()(jinx--mod-dict "any-lang") "my/jinx-init"))
-;;   :hook (emacs-startup . global-jinx-mode)
-;;   :bind (("M-$" . jinx-correct)
-;;          ("C-M-$" . jinx-languages)))
+(use-package jinx
+  :ensure t
+  :disabled
+  :config
+  (jinx--load-module)
+  (make-thread #'(lambda()(jinx--mod-dict "any-lang") "my/jinx-init"))
+  :hook (emacs-startup . global-jinx-mode)
+  :bind (("M-$" . jinx-correct)
+         ("C-M-$" . jinx-languages)))
 
 (use-package crdt
   :ensure t
@@ -210,14 +207,6 @@
   :bind
   ("s-t" . treemacs-select-window))
 
-;; (use-package org-tree-slide
-;;   :ensure t)
-
-;; (use-package ansi-color
-;;   :defer t
-;;   ;; Built-in
-;;   :ensure nil)
-
 (use-package aggressive-indent
   :ensure t
   :delight
@@ -233,10 +222,6 @@
   :after projectile
   :commands (git-grep git-grep-repo)
   :bind ("C-c g" . consult-git-grep))
-
-;; (use-package coverlay
-;;   :ensure t
-;;   :defer t)
 
 (use-package string-inflection
   :ensure t
@@ -371,11 +356,6 @@
   :delight
   :hook
   (magit-mode . abridge-diff-mode))
-
-(use-package elmacro
-  :ensure t
-  :delight
-  :config (elmacro-mode))
 
 (use-package multiple-cursors
   :ensure t
