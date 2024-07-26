@@ -313,18 +313,18 @@
 	(org-inside-LaTeX-fragment-p))
 
   (sp-with-modes 'org-mode
-	(sp-local-pair "*" "*"
-				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
-				   :skip-match 'sp--org-skip-asterisk)
-	(sp-local-pair "/" "/"
-				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-	(sp-local-pair "~" "~"
-				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-	(sp-local-pair "=" "="
-				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-	(sp-local-pair "\\[" "\\]")
-	(sp-local-pair "\\(" "\\)")
-	(sp-local-pair "\emph{" "}")))
+				 (sp-local-pair "*" "*"
+								:unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
+								:skip-match 'sp--org-skip-asterisk)
+				 (sp-local-pair "/" "/"
+								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+				 (sp-local-pair "~" "~"
+								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+				 (sp-local-pair "=" "="
+								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+				 (sp-local-pair "\\[" "\\]")
+				 (sp-local-pair "\\(" "\\)")
+				 (sp-local-pair "\emph{" "}")))
 
 
 

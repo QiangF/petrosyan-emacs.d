@@ -123,7 +123,8 @@
   (lsp-rust-analyzer-cargo-watch-command "clippy")
   (lsp-rust-analyzer-display-reborrow-hints "mutable")
   :hook
-  (lsp-mode . lsp-inlay-hints-mode))
+  (lsp-mode . lsp-inlay-hints-mode)
+  (lsp-mode . yas-minor-mode))
 
 (use-package lsp-ui
   :after lsp
@@ -348,16 +349,16 @@
   :ensure t
   :defer t
   :commands (languagetool-check
-             languagetool-clear-suggestions
-             languagetool-correct-at-point
-             languagetool-correct-buffer
-             languagetool-set-language
-             languagetool-server-mode
-             languagetool-server-start
-             languagetool-server-stop)
+			 languagetool-clear-suggestions
+			 languagetool-correct-at-point
+			 languagetool-correct-buffer
+			 languagetool-set-language
+			 languagetool-server-mode
+			 languagetool-server-start
+			 languagetool-server-stop)
   :config
   (setq languagetool-java-arguments '("-Dfile.encoding=UTF-8"
-                                      "-cp" "/usr/share/languagetool:/usr/share/java/languagetool/*")
+									  "-cp" "/usr/share/languagetool:/usr/share/java/languagetool/*")
 		languagetool-console-command "org.languagetool.commandline.Main"
 		languagetool-server-command "org.languagetool.server.HTTPServer"))
 
@@ -386,3 +387,7 @@
 
 (provide 'major-modes)
 ;;; major-modes.el ends here
+
+;; Local Variables:
+;; jinx-local-words: "clippy eglot workspaceFolder"
+;; End:
