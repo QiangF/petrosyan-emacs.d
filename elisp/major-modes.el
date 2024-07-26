@@ -139,21 +139,21 @@
   (require 'dap-lldb)
   (require 'dap-gdb-lldb)
   (dap-gdb-lldb-setup)
-  
-  (dap-register-debug-template "Rust::GDB Run Configuration"
-                               (list :type "gdb"
-									 :request "launch"
-									 :name "GDB::Run"
-									 :gdbpath "rust-gdb"
-									 :target nil
-									 :cwd "${workspaceFolder}"
-									 :dap-compilation "cargo build"
-									 :dap-compilation-dir "${workspaceFolder}"
-									 )))
 
-(with-eval-after-load 'dap-mode
-  (setq dap-default-terminal-kind "integrated") ;; Make sure that terminal programs open a term for I/O in an Emacs buffer
-  (dap-auto-configure-mode +1))
+  (dap-register-debug-template
+   "Rust::GDB Run Configuration"
+   (list :type "gdb"
+		 :request "launch"
+		 :name "GDB::Run"
+		 :gdbpath "rust-gdb"
+		 :target nil
+		 :cwd "${workspaceFolder}"
+		 :dap-compilation "cargo build"
+		 :dap-compilation-dir "${workspaceFolder}"))
+
+  (with-eval-after-load 'dap-mode
+	(setq dap-default-terminal-kind "integrated") ;; Make sure that terminal programs open a term for I/O in an Emacs buffer
+	(dap-auto-configure-mode +1)))
 
 (use-package lsp-treemacs
   :ensure t
@@ -168,11 +168,9 @@
   :ensure t)
 
 (use-package highlight-defined
-  :disabled
   :ensure t
-  :elpaca (:host github
-				 :repo "Fanael/highlight-defined"
-				 :branch "master"))
+  :vc (:url "https://github.com/Fanael/highlight-defined" :branch "master")
+  :hook (emacs-lisp-mode . highlight-defined-mode))
 
 (use-package elisp-autofmt
   :ensure t
