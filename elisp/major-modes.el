@@ -113,7 +113,8 @@
 		("C-." . xref-find-definitions)
 		("C-c C-r" . lsp-rename)
 		("C-<return>" . lsp-execute-code-action)
-		("C-c m" . lsp-rust-analyzer-open-cargo-toml))
+		("C-c m" . lsp-rust-analyzer-open-cargo-toml)
+		("C-c f" . lsp-format-buffer))
   :custom
   (lsp-inlay-hint-enable t)
   (lsp-rust-analyzer-closure-return-type-hints "with_block")
@@ -121,7 +122,6 @@
   (lsp-rust-analyzer-display-closure-return-type-hints t)
   (lsp-completion-enable nil)
   (lsp-rust-analyzer-cargo-watch-command "clippy")
-  (lsp-rust-analyzer-display-reborrow-hints "mutable")
   :hook
   (lsp-mode . lsp-inlay-hints-mode)
   (lsp-mode . yas-minor-mode))
