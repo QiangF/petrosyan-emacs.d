@@ -36,10 +36,17 @@
   (add-to-list 'corfu-margin-formatters #'kind-icon-margin-formatter))
 
 (use-package docker-compose-mode
+  :disabled
   :ensure t)
+
+(use-package transient-posframe
+  :ensure t
+  :config
+  (transient-posframe-mode +1))
 
 (use-package docker
   :ensure t
+  :disabled
   :bind ("C-c d" . docker))
 
 (use-package smerge-mode
@@ -168,7 +175,7 @@
   (make-thread #'(lambda()(jinx--mod-dict "any-lang") "my/jinx-init"))
   :hook (emacs-startup . global-jinx-mode)
   :bind (("M-$" . jinx-correct)
-         ("C-M-$" . jinx-languages)))
+		 ("C-M-$" . jinx-languages)))
 
 (use-package crdt
   :ensure t

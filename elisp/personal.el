@@ -18,7 +18,9 @@
   (eldoc-documentation-strategy 'eldoc-documentation-compose-eagerly)
   (eldoc-echo-area-prefer-doc-buffer t)
   (eldoc-idle-delay 0.2)
-  (eldoc-minor-mode-string nil))
+  (eldoc-minor-mode-string nil)
+  :bind
+  ("C-x 4 d" . eldoc-doc-buffer))
 
 ;; (defun display-ansi-colors ()
 ;;   (interactive)
