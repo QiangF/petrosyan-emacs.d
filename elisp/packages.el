@@ -64,9 +64,6 @@
 (use-package vundo
   :ensure t)
 
-(use-package simple-httpd
-  :ensure t)
-
 (use-package avy
   :ensure t
   :bind
@@ -133,7 +130,7 @@
   ;; Require projections immediately after project.el.
   :config
   (with-eval-after-load 'project
-    (require 'projection))
+	(require 'projection))
 
   :config
   ;; Uncomment if you want to disable prompts for compile commands customized in .dir-locals.el
@@ -166,7 +163,6 @@
 
 (use-package jinx
   :ensure t
-  :disabled
   :config
   (jinx--load-module)
   (make-thread #'(lambda()(jinx--mod-dict "any-lang") "my/jinx-init"))
@@ -318,18 +314,18 @@
 	(org-inside-LaTeX-fragment-p))
 
   (sp-with-modes 'org-mode
-				 (sp-local-pair "*" "*"
-								:unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
-								:skip-match 'sp--org-skip-asterisk)
-				 (sp-local-pair "/" "/"
-								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-				 (sp-local-pair "~" "~"
-								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-				 (sp-local-pair "=" "="
-								:unless '(sp-point-after-word-p sp--org-inside-LaTeX))
-				 (sp-local-pair "\\[" "\\]")
-				 (sp-local-pair "\\(" "\\)")
-				 (sp-local-pair "\emph{" "}")))
+	(sp-local-pair "*" "*"
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX sp-point-at-bol-p)
+				   :skip-match 'sp--org-skip-asterisk)
+	(sp-local-pair "/" "/"
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+	(sp-local-pair "~" "~"
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+	(sp-local-pair "=" "="
+				   :unless '(sp-point-after-word-p sp--org-inside-LaTeX))
+	(sp-local-pair "\\[" "\\]")
+	(sp-local-pair "\\(" "\\)")
+	(sp-local-pair "\emph{" "}")))
 
 
 
