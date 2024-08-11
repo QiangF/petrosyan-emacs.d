@@ -201,6 +201,7 @@
 
 (use-package electric-operator
   :ensure t
+  :disabled
   :hook (python-mode . electric-operator-mode))
 
 (use-package treemacs
@@ -210,6 +211,7 @@
 
 (use-package aggressive-indent
   :ensure t
+  :disabled
   :delight
   :bind (("C-x <C-tab>" . aggressive-indent-mode))
   :hook ((emacs-lisp-mode rust-mode LaTeX-mode) . aggressive-indent-mode))
@@ -360,6 +362,7 @@
 
 (use-package multiple-cursors
   :ensure t
+  :disabled
   :defer t
   :bind
   ("M-m" . multicursor-transient)
@@ -402,6 +405,7 @@
 
 (use-package buffer-name-relative
   :ensure t
+  :disabled
   :config
   (buffer-name-relative-mode))
 

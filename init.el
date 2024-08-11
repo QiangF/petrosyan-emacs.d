@@ -31,13 +31,6 @@
 (use-package delight
   :ensure t)
 
-(use-package gcmh
-  :ensure t
-  :delight
-  :config (gcmh-mode)
-  :custom
-  (gcmh-idle-delay 1))
-
 (use-package autorevert
   :delight auto-revert-mode)
 
@@ -83,26 +76,28 @@
  '(package-selected-packages
    '(aas abridge-diff aggressive-indent all-the-icons-completion
 		 all-the-icons-dired apheleia app-monochrome-themes async
-		 auctex buffer-name-relative cape cargo-mode cargo-transient
-		 cdlatex color-identifiers-mode consult-company consult-eglot
-		 context-transient corfu crdt dap-mode delight diff-hl
-		 difftastic diminish dirvish disposable-key docker
-		 docker-compose-mode dockerfile-mode dotenv-mode drag-stuff
-		 dumb-jump eglot-x electric-operator elisp-autofmt ellama
-		 elmacro elpy elpygen embark-consult emmet-mode
-		 eshell-git-prompt eshell-syntax-highlighting expreg
-		 fancy-compilation flymake-actionlint flymake-hadolint
-		 flymake-languagetool flymake-proselint forge gcmh git-grep
-		 helpful highlight-defined highlight-indent-guides jinx
-		 json-mode key-quiz kind-icon kotlin-mode langtool
-		 languagetool logview lsp-mode lsp-treemacs lsp-ui lsp-ui-mode
-		 magit-file-icons marginalia mmm-mode multiple-cursors
-		 nix-mode olivetti orderless org-elp org-modern package-lint
-		 paradox pkgbuild-mode projection-dape projection-multi
+		 auctex buffer-name-relative bug-hunter cape cargo-mode
+		 cargo-transient cdlatex color-identifiers-mode
+		 consult-company consult-eglot context-transient corfu crdt
+		 dap-mode delight diff-hl difftastic diminish dirvish
+		 disposable-key docker docker-compose-mode dockerfile-mode
+		 dotenv-mode drag-stuff dtrt-indent dumb-jump eglot-x
+		 electric-operator elisp-autofmt ellama elmacro elpy elpygen
+		 embark-consult emmet-mode eshell-git-prompt
+		 eshell-syntax-highlighting expreg fancy-compilation
+		 flymake-actionlint flymake-hadolint flymake-languagetool
+		 flymake-proselint forge gcmh git-grep helpful
+		 highlight-defined highlight-indent-guides jinx json-mode
+		 key-quiz kind-icon kotlin-mode langtool languagetool logview
+		 lsp-mode lsp-treemacs lsp-ui lsp-ui-mode magit-file-icons
+		 marginalia mmm-mode multiple-cursors nix-mode olivetti
+		 orderless org-elp org-modern package-lint paradox
+		 pkgbuild-mode projection-dape projection-multi
 		 projection-multi-embark rainbow-delimiters rainbow-mode
 		 realgud rmsbolt rust-mode scopeline simple-httpd smartparens
-		 solidity-mode string-inflection tabby-mode tide treemacs
-		 undo-tree vertico vundo web-mode which-key zoom))
+		 solidity-mode string-inflection tabby-mode tide
+		 transient-posframe treemacs undo-tree vertico
+		 vertico-posframe vundo web-mode which-key zoom))
  '(package-vc-selected-packages
    '((highlight-defined :url
 						"https://github.com/Fanael/highlight-defined"
