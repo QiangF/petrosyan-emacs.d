@@ -76,6 +76,11 @@
   ("M-g M-g" . avy-goto-line)
   ("M-g m" . avy-pop-mark))
 
+(use-package dtrt-indent
+  :ensure t
+  :custom
+  (dtrt-indent-global-mode t))
+
 (use-package apheleia
   :ensure t
   :delight
