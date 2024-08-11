@@ -87,14 +87,14 @@
   :ensure t
   :bind
   (:map eglot-mode-map
-		("C-c C-c r" . eglot-rename)
+		("C-c r" . eglot-rename)
+		("C-c f" . eglot-format-buffer)
 		("C-<return>" . eglot-code-actions)
 		("C-<down-mouse-1>" . xref-find-definitions-at-mouse)
 		("C-S-<down-mouse-1>" . xref-find-definitions-other-window)
 		("M-<down-mouse-1>" . xref-find-references)
-		("M-." . xref-find-references)
-		("C-." . xref-find-definitions)
-		("C->" . xref-find-definitions-other-window))
+		("M-." . xref-find-definitions)
+		("C-x 4 ." . xref-find-definitions-other-window))
   :custom
   (eglot-autoshutdown t)
   (eglot-extend-to-xref t)
@@ -169,6 +169,7 @@
 
 (use-package highlight-defined
   :ensure t
+  :disabled
   :vc (:url "https://github.com/Fanael/highlight-defined" :branch "master")
   :hook (emacs-lisp-mode . highlight-defined-mode))
 
@@ -189,10 +190,11 @@
 		("C-c p" . my:rust:pub))
   :hook (rust-ts-mode . aggressive-indent-mode)
 
-  ;; :hook (rust-ts-mode . eglot-ensure)
-  :hook (rust-ts-mode . lsp)
+  :hook (rust-ts-mode . eglot-ensure)
+  ;; :hook (rust-ts-mode . lsp)
   :hook (rust-ts-mode . subword-mode)
-  :hook (rust-ts-mode . apheleia-mode))
+  ;; :hook (rust-ts-mode . apheleia-mode)
+  )
 
 (use-package rust-mode
   :ensure t)

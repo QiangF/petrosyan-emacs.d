@@ -70,6 +70,7 @@
 
 (use-package highlight-indent-guides
   :ensure t
+  :disabled 
   :delight
   :hook (prog-mode . highlight-indent-guides-mode)
   :custom
@@ -115,6 +116,9 @@
   (vertico-mode t)
   (vertico-mouse-mode t)
   (vertico-multiform-mode t))
+
+(use-package vertico-posframe
+  :ensure t)
 
 (use-package marginalia
   :ensure t

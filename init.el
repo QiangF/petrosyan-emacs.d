@@ -6,6 +6,7 @@
 ;;; Code:
 
 (setq read-process-output-max (* 1024 1024))
+(setq gc-cons-percentage 0.2)
 
 (defvar first-run nil)
 (defun notify-send (message)

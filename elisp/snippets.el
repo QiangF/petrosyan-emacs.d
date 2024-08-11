@@ -5,6 +5,11 @@
 ;;; Code:
 (require 'personal)
 
+(use-package yasnippet
+  :ensure t
+  :config
+  (yas-global-mode 1))
+
 (use-package aas
   :hook (rust-ts-mode . aas-activate-for-major-mode)
   :hook (emacs-lisp-mode . aas-activate-for-major-mode)
