@@ -1,5 +1,6 @@
 # -*- mode: snippet -*-
 # name: info
 # key: info
+# group: custom
 # --
-iroha_logger::info!("$1")
+tracing::info!("$1")
