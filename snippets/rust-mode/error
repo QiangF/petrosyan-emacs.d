@@ -1,6 +1,7 @@
 # -*- mode: snippet -*-
 # name: error
 # key: err
+# group: custom
 # --
 /// $1
 #[error("$1")]

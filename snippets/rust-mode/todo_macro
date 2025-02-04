@@ -1,5 +1,6 @@
 # -*- mode: snippet -*-
 # name: todo
 # key: T
+# group: custom
 # --
 todo!()

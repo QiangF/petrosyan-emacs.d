@@ -1,5 +1,6 @@
 # -*- mode: snippet -*-
 # name: must_use
 # key: mu
+# group: custom
 # --
 #[must_use]

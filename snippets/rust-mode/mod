@@ -1,5 +1,6 @@
 # key: m
 # name: mod
+# group: custom
 # --
 pub mod ${1:test} {
     $0
