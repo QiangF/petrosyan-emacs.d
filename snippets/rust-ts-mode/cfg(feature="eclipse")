@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: cfg(feature="eclipse")
+# key: cffe
+# --
+#[cfg(feature="eclipse")]

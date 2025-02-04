@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: cfg(not(feature = "eclipse"))
+# key: cfnfe
+# --
+#[cfg(not(feature = "eclipse"))]

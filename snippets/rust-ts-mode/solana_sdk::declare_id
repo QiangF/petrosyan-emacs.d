@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: solana_sdk::declare_id!
+# key: ssdi	
+# --
+solana_sdk::declare_id!("${1:`(yank)`}");

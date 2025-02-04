@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: lints
+# key: lints
+# --
+[lints]
+workspace = true
