@@ -4,10 +4,6 @@
 ;; personal function file
 
 ;;; Code:
-(notify-send "Installing personal packages")
-
-(define-key input-decode-map [?\C-m] (kbd "<C-m>"))
-
 (use-package diminish
   :ensure t)
 

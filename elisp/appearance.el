@@ -3,8 +3,6 @@
 ;; None
 
 ;;; Code:
-(notify-send "Tweaking appearance")
-
 (use-package all-the-icons
   :ensure t
   :custom

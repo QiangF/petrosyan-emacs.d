@@ -4,8 +4,6 @@
 ;;; Major-mode specific bindings
 
 ;;; Code:
-(notify-send "Installing language-specific packages\na.k.a. major modes")
-
 (setq major-mode-remap-alist
 	  '((yaml-mode . yaml-ts-mode)
 		(bash-mode . bash-ts-mode)
