@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: doc
-# key: d
-# --
-//`(if (or (previous-line-is-rust-docstring) (is-top-line)) "!" "/")` $0

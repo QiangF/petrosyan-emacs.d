@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: pub(crate)
-# key: pub
-# --
-pub(crate)

@@ -1,5 +1,0 @@
-# -*- mode: snippet -*-
-# name: debug
-# key: db
-# --
-iroha_logger::debug!("got $1");$0

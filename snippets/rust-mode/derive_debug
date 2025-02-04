@@ -1,5 +1,0 @@
-# key: #dbg
-# name: derive_debug
-# --
-
-#[derive(Debug$0)]

@@ -1,5 +1,6 @@
 # -*- mode: snippet -*-
 # name: Ok(())
 # key: k
+# group: custom
 # --
 Ok(${1:()})
