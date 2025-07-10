@@ -18,12 +18,14 @@
   :hook (emacs-lisp-mode . aas-activate-for-major-mode)
   :hook (org-mode . aas-activate-for-major-mode)
   :hook (markdown-mode . aas-activate-for-major-mode)
+  :hook (LaTeX-mode . aas-activate-for-major-mode)
   :functions aas-set-snippets
   :config
   (aas-set-snippets 'org-mode
     "]a" "#+AUTHOR: Aleksandr Petrosyan"
     "]t" "#+TITLE: "
     "]d" (lambda () (interactive) (insert "#+DATE: ") (insert (shell-command-to-string "echo -n $(date +%Y-%m-%d)")))
+	"]]a" (lambda () (interactive) (insert "#+BEGIN_aside") (save-excursion (insert "\n#+END_aside")) (funcall-interactively 'org-edit-special))
 	"<aside" "#+BEGIN_aside"
 	">aside" "#+END_aside"
 	"<quot" "#+BEGIN_QUOTE"
@@ -39,6 +41,7 @@
 	"teh" "the"
 	"e.g." "/e.g./ "
 	"i.e." "/i.e./ "
+	"c.f." "/c.f./ "
 	". " ".  "
 	"? " "?  "
 	"! " "!  ")
@@ -47,17 +50,16 @@
 	"? " "?  "
 	"! " "!  "
 	"e.g." "_e.g._"
-	"i.e." "_i.e._")
+	"i.e." "_i.e._"
+	"c.f." "_c.f._")
   (aas-set-snippets 'emacs-lisp-mode
-    "]up" #'insert-use-package
-    "(defun" #'insert-interactive-defun
-    "(define-key" #'insert-define-key
-	"(keymap-set" #'insert-define-key)
+    "(defun" #'insert-interactive-defun)
+  
   (aas-set-snippets 'rust-ts-mode
 	"mod test" "#[cfg(test)]\nmod test {\n    "
 	"fnnew" "/// Construct [`Self`]\n#[must_use]\npub fn new() -> Self {\ntodo!()\n}"
 	"muu" "#[must_use]"
-	"#d" "#[derive()]"
+	"#d" '(yas "#[derive(Debug$0)]")
 	"#c" "#[cfg(feature = "
 	"//t" "// TODO: "
 	"]t" "todo!()"
@@ -67,7 +69,15 @@
 	"..too" ".to_owned()"
 	"]s" "self."
 	"]p" "println!(\"{}\");"
-	";;" #'add-semicolon-at-end)
+	";;" #'add-semicolon-at-end
+	"cfnfe" "#[cfg(not(feature = \"eclipse\"))]"
+	"cffe" "#[cfg(feature=\"eclipse\")]"
+	"ssdi" '(yas "solana_sdk::declare_id!(\"${1:`(yank)`}\");"))
+  (aas-set-snippets 'LaTeX-mode
+	". " ".  "
+	"e.g." "\\textit{e.g.}"
+	"i.e." "\\textit{i.e.}"
+	"__" '(yas "_{$0}"))
   :ensure t)
 
 (defun insert-interactive-defun ()
