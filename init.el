@@ -99,6 +99,7 @@
 					 "https://github.com/Greybeard-Entertainment/disposable-key.git"
 					 :branch "barba")
 	 (eglot-x :url "https://github.com/nemethf/eglot-x" :branch "main")))
+ '(rust-ts-flymake-command '("cargo" "clippy"))
  '(safe-local-variable-values
    '((jinx-local-words . "Ok Recurse el fn frac impl todo")
 	 (jinx-local-words . "Fira Plex gmail")
