@@ -115,9 +115,6 @@
   (vertico-mouse-mode t)
   (vertico-multiform-mode t))
 
-(use-package vertico-posframe
-  :ensure t)
-
 (use-package marginalia
   :ensure t
   :bind
