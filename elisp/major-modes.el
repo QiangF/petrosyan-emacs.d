@@ -188,7 +188,6 @@
   :ensure nil
   :bind
   (:map rust-ts-mode-map
-		("M-<return>" . my:rust:doc)
 		("C-c i i" . my:rust:impl)
 		("C-c i f" . my:rust:fn)
 		("C-c i t" . my:rust:test)
