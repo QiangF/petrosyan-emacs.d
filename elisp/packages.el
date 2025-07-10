@@ -39,11 +39,6 @@
   :disabled
   :ensure t)
 
-(use-package transient-posframe
-  :ensure t
-  :config
-  (transient-posframe-mode +1))
-
 (use-package docker
   :ensure t
   :disabled
@@ -79,11 +74,6 @@
   ("M-g c" . avy-goto-char)
   ("M-g M-g" . avy-goto-line)
   ("M-g m" . avy-pop-mark))
-
-(use-package dtrt-indent
-  :ensure t
-  :custom
-  (dtrt-indent-global-mode t))
 
 (use-package apheleia
   :ensure t
