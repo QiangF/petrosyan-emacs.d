@@ -342,30 +342,6 @@
   :hook
   (yaml-mode . flymake-actionlint-action-load-when-actions-file))
 
-(use-package flymake-proselint
-  :ensure t
-  :hook
-  (markdown-mode . (lambda () (progn (flymake-mode) (flymake-proselint-setup))))
-  (org-mode . (lambda () (progn (flymake-mode) (flymake-proselint-setup)))))
-
-(use-package languagetool
-  :ensure t
-  :defer t
-  :commands (languagetool-check
-			 languagetool-clear-suggestions
-			 languagetool-correct-at-point
-			 languagetool-correct-buffer
-			 languagetool-set-language
-			 languagetool-server-mode
-			 languagetool-server-start
-			 languagetool-server-stop)
-  :config
-  (setq languagetool-java-arguments '("-Dfile.encoding=UTF-8"
-									  "-cp" "/usr/share/languagetool:/usr/share/java/languagetool/*")
-		languagetool-console-command "org.languagetool.commandline.Main"
-		languagetool-server-command "org.languagetool.server.HTTPServer"))
-
-
 (use-package elpy
   :ensure t
   :init
