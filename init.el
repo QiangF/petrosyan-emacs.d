@@ -139,6 +139,8 @@
  '(font-latex-string-face ((t (:inherit font-lock-string-face))))
  '(font-latex-underline-face ((t (:inherit underline))))
  '(font-latex-verbatim-face ((t (:inherit fixed-pitch))))
- '(font-latex-warning-face ((t (:inherit warning)))))
+ '(font-latex-warning-face ((t (:inherit warning))))
+ '(font-lock-keyword-face ((t (:weight bold :family "Ubuntu Mono"))))
+ '(org-table ((t (:foreground "White" :family "VictorMono Nerd Font")))))
 
 (put 'secrets-mode 'disabled nil)
