@@ -351,6 +351,10 @@
   (magit-revision-show-gravatars t)
   (magit-revision-use-gravatar-kludge t))
 
+(use-package magit-todos
+  :after magit
+  :config (magit-todos-mode 1))
+
 (use-package forge
   :after magit
   :custom
