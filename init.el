@@ -50,47 +50,58 @@
  '(cursor-type 'bar)
  '(custom-enabled-themes '(app-monochrome-themes-dark-theme))
  '(custom-safe-themes
-   '("13991e3237ea58af0974ddc2edb4811a188762d7f2f831313651fa5d321345e8"
+   '("eb82070cdd14be1f32fc49de6c1ffff0f972a033d95b641e60d073b3e7a51951"
+	 "13991e3237ea58af0974ddc2edb4811a188762d7f2f831313651fa5d321345e8"
 	 "1f57e271671474bcc878681e98424ff6aa56999f26a1b177fc1e14e97a0d232d"
 	 "632ca9c171bbbe15b310a2cfd2a2e5005ce26530360dca77e2c600e008c34806"
 	 "2aa1d824591abcb14d7e6ed285043e82eaeae5e784efd34bda22b27301bf629b"
 	 "c7fb1c0e2ebdfb73f0ccee8e536ba1978aa02dac17e2a18fd79e8ed6cbb3dcbf"
 	 default))
+ '(eglot-autoshutdown t)
+ '(eglot-code-action-indications '(mode-line))
+ '(eglot-code-action-indicator "⚡")
+ '(eglot-extend-to-xref t)
+ '(eglot-send-changes-idle-time 5.0)
+ '(flymake-indicator-type 'margins)
  '(marginalia-align 'left)
  '(marginalia-mode t)
  '(markdown-enable-highlighting-syntax t)
  '(markdown-unordered-list-item-prefix "  - ")
+ '(native-comp-always-compile t)
  '(olivetti-style 'fancy)
+ '(package-native-compile t)
  '(package-selected-packages
-   '(aas abridge-diff ace-popup-menu aggressive-indent
+   '(aas abridge-diff ac-inf-ruby ace-popup-menu aggressive-indent
 		 all-the-icons-completion all-the-icons-dired apheleia
-		 app-monochrome-themes async auctex biblio
+		 app-monochrome-themes auctex awk-ts-mode biblio bibtex-capf
 		 buffer-name-relative bug-hunter cape cargo-mode
 		 cargo-transient cdlatex color-identifiers-mode
-		 constult-compile-multi consult-company consult-compile-multi
-		 consult-eglot consult-todo consult-yasnippet
-		 context-transient corfu crdt dap-mode delight diff-hl
-		 difftastic diminish dirvish disposable-key docker
-		 docker-compose-mode dockerfile-mode dotenv-mode drag-stuff
-		 dumb-jump edit-indirect eglot-x electric-operator
-		 elisp-autofmt ellama elmacro elpy elpygen embark-consult
-		 emmet-mode epkg eshell-git-prompt eshell-syntax-highlighting
-		 expreg fancy-compilation flymake-actionlint flymake-hadolint
-		 flymake-languagetool flymake-proselint forge gcmh git-grep
-		 helpful highlight-defined highlight-indent-guides jinx
-		 json-mode key-quiz kind-icon kotlin-mode langtool
-		 languagetool logview lsp-mode lsp-treemacs lsp-ui lsp-ui-mode
-		 magit-file-icons marginalia mmm-mode multiple-cursors
-		 nix-mode olivetti orderless org-elp org-modern package-lint
-		 paradox pkgbuild-mode projection-dape projection-multi
-		 projection-multi-embark rainbow-delimiters rainbow-mode
-		 realgud rmsbolt rust-mode scopeline simple-httpd smartparens
+		 consult-company consult-compile-multi consult-eglot
+		 consult-todo consult-yasnippet context-transient corfu crdt
+		 dap-mode delight diff-hl difftastic diminish dirvish
+		 disposable-key docker docker-compose-mode dockerfile-mode
+		 dotenv-mode drag-stuff dumb-jump edit-indirect eglot-booster
+		 eglot-x electric-operator elisp-autofmt ellama elmacro elpy
+		 elpygen elsa embark-consult emmet-mode eshell-git-prompt
+		 eshell-syntax-highlighting expreg fancy-compilation
+		 flymake-actionlint flymake-hadolint flymake-languagetool
+		 flymake-proselint forge gcmh git-grep helpful
+		 highlight-defined highlight-indent-guides jinx json-mode
+		 key-quiz kind-icon kotlin-mode langtool languagetool logview
+		 lsp-ui magit-file-icons magit-todos marginalia mmm-mode
+		 multiple-cursors nix-mode olivetti orderless org-elp
+		 org-modern package-lint paradox pkgbuild-mode projection-dape
+		 projection-multi projection-multi-embark qml-mode
+		 rainbow-delimiters rainbow-mode reader realgud rmsbolt
+		 rust-mode rustic scopeline simple-httpd smartparens
 		 solidity-mode string-inflection sublimity syntactic-close
-		 tabby-mode tide transient-posframe treemacs undo-tree vertico
-		 vertico-posframe vundo web-mode which-key yasnippet-snippets
-		 zoom))
+		 tabby-mode tide transient-posframe treesit-fold undo-tree
+		 vertico-posframe vue-mode vundo web-mode which-key
+		 yasnippet-snippets zoom))
  '(package-vc-selected-packages
-   '((ultra-scroll :vc-backend Git :url
+   '((reader :url "https://codeberg.org/divyaranjan/emacs-reader" :make
+			 "all")
+	 (ultra-scroll :vc-backend Git :url
 				   "https://github.com/jdtsmith/ultra-scroll")
 	 (highlight-defined :url
 						"https://github.com/Fanael/highlight-defined"
