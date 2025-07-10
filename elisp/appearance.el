@@ -103,9 +103,6 @@
   :after consult
   :ensure t)
 
-(use-package consult-compile-multi
-  :ensure t)
-
 (use-package hl-todo
   :ensure t
   :config
