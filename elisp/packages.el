@@ -104,6 +104,11 @@
   ("<f7>" . disposable-key-bind)
   ("<f8>" . disposable-key-bind)
   ("<f9>" . disposable-key-bind)
+  ("<C-i>" . disposable-key-bind)		;For some reason this doesn't work.
+  ("C-;" . disposable-key-bind)
+  ("C-." . disposable-key-bind)
+  ("C-," . disposable-key-bind)
+  ("C-}" . disposable-key-bind)
   ;; f10 -- menu most DEs
   ;; f11 -- full-screen. Why would you want that IDK, but it doesn't hurt anyone
   ("<f12>" . disposable-key-bind)
