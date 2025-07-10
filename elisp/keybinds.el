@@ -8,9 +8,6 @@
 (require 'personal)
 (require 'packages)
 
-(global-set-key (kbd "<redo>") 'undo)
-(global-unset-key (kbd "s-k"))
-
 ;; Bringing emacs into the 21-st century
 (define-key input-decode-map [?\C-i] (kbd "<C-i>"))
 (define-key input-decode-map [?\C-m] (kbd "<C-m>"))
@@ -21,12 +18,12 @@
 ;; Window
 (global-set-key (kbd "C-a") 'nav-back)
 (global-set-key (kbd "<home>") 'nav-back)
-(global-set-key (kbd "C-o") 'other-window)
 (global-set-key (kbd "C-e") 'nav-forward)
 (global-set-key (kbd "C-w") 'select-and-yank-dwim)
 (global-set-key (kbd "<end>") 'nav-forward)
 (global-set-key (kbd "<delete>") 'delete-forward-char-dwim)
 (global-set-key (kbd "<backspace>") 'delete-backward-char-dwim)
+(global-set-key (kbd "M-<backspace>") 'sp-backward-delete-sexp)
 (global-set-key (kbd "C-d") 'kill-dwim)
 
 
