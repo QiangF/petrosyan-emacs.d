@@ -356,11 +356,15 @@
   :after elpy
   :ensure t)
 
-(use-package package-lint
-  :ensure t)
-
 (use-package nix-mode
   :ensure t)
+
+(use-package biblio
+  :ensure t)
+
+(use-package bibtex-capf
+  :ensure t
+  :hook ((org-mode markdown-mode tex-mode latex-mode reftex-mode) . bibtex-capf-mode))
 
 (provide 'major-modes)
 ;;; major-modes.el ends here
