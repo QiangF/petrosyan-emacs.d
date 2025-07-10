@@ -24,6 +24,7 @@
 (global-set-key (kbd "<delete>") 'delete-forward-char-dwim)
 (global-set-key (kbd "<backspace>") 'delete-backward-char-dwim)
 (global-set-key (kbd "M-<backspace>") 'sp-backward-delete-sexp)
+(global-set-key [remap dabbrev-expand] 'hippie-expand)
 (global-set-key (kbd "C-d") 'kill-dwim)
 
 

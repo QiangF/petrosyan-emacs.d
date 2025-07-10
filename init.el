@@ -143,16 +143,6 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(default ((t (:family "UbuntuMono Nerd Font" :foundry "DAMA" :slant normal :weight regular :height 98 :width normal))))
- '(font-latex-bold-face ((t (:inherit bold))))
- '(font-latex-italic-face ((t (:inherit italic))))
- '(font-latex-math-face ((t (:family "IBM Plex Mono"))))
- '(font-latex-sectioning-5-face ((t (:inherit org-level-5 :weight bold))))
- '(font-latex-string-face ((t (:inherit font-lock-string-face))))
- '(font-latex-underline-face ((t (:inherit underline))))
- '(font-latex-verbatim-face ((t (:inherit fixed-pitch))))
- '(font-latex-warning-face ((t (:inherit warning))))
- '(font-lock-keyword-face ((t (:weight bold :family "Ubuntu Mono"))))
- '(org-table ((t (:foreground "White" :family "VictorMono Nerd Font")))))
+ )
 
 ;;; init.el ends here
