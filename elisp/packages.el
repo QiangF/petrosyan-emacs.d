@@ -36,7 +36,9 @@
   :bind
   ("<C-[>" . flymake-show-project-diagnostics)
   ("C-{" . consult-flymake)
-  :hook (prog-mode . flymake-mode))
+  :hook (prog-mode . flymake-mode)
+  :custom
+  (flymake-indicator-type 'margins))
 
 (use-package docker-compose-mode
   :disabled

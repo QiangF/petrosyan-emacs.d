@@ -49,7 +49,7 @@
   :ensure t
   :config
   (defun org-toggle-emphasis ()
-	"Toggle hiding/showing of org emphasize markers."
+	"Toggle hiding/showing of org emphasis markers."
 	(interactive)
 	(if org-hide-emphasis-markers
 		(set-variable 'org-hide-emphasis-markers nil)
@@ -69,7 +69,7 @@
 
 (use-package highlight-indent-guides
   :ensure t
-  :disabled 
+  :disabled
   :delight
   :hook (prog-mode . highlight-indent-guides-mode)
   :custom
@@ -135,7 +135,9 @@
 	:hook (marginalia-mode . all-the-icons-completion-marginalia-setup))
   (marginalia-mode)
   :custom
-  (marginalia-align-offset 20))
+  (marginalia-align-offset 20)
+  (marginalia-mode t)
+  (marginalia-align 'left))
 
 (use-package embark
   :ensure t
@@ -156,12 +158,22 @@
 (use-package zoom
   :ensure t
   :delight
-  :bind ("C-x C-1" . zoom-mode))
+  :bind ("C-x C-1" . zoom-mode)
+  :custom
+  (zoom-minibuffer-preserve-layout nil)
+  (zoom-mode t nil (zoom))
+  (zoom-size '(100 . 24)))
 
 (use-package which-key
   :ensure t
   :delight
-  :config (which-key-mode))
+  :config (which-key-mode)
+  :custom
+  (which-key-allow-imprecise-window-fit t)
+  (which-key-compute-remaps t)
+  (which-key-ellipsis "...")
+  (which-key-idle-delay 2.0)
+  (which-key-mode t))
 
 (use-package capf-autosuggest
   :ensure nil
@@ -226,3 +238,7 @@
 
 (provide 'appearance)
 ;;; appearance.el ends here
+
+;; Local Variables:
+;; jinx-local-words: "Eshell darkred dimgray gray"
+;; End:

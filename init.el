@@ -29,7 +29,6 @@
 (require 'keybinds)
 
 (provide 'init)
-;;; init.el ends here
 
 
 (custom-set-variables
@@ -47,7 +46,7 @@
    '((c++-mode . "bsd") (java-mode . "java") (awk-mode . "awk")
 	 (other . "gnu")))
  '(cua-normal-cursor-color 'bar)
- '(cursor-type 'bar)
+ '(cursor-type 'box)
  '(custom-enabled-themes '(app-monochrome-themes-dark-theme))
  '(custom-safe-themes
    '("eb82070cdd14be1f32fc49de6c1ffff0f972a033d95b641e60d073b3e7a51951"
@@ -62,7 +61,18 @@
  '(eglot-code-action-indicator "⚡")
  '(eglot-extend-to-xref t)
  '(eglot-send-changes-idle-time 5.0)
- '(flymake-indicator-type 'margins)
+ '(enable-local-variables :all)
+ '(flymake-diagnostic-format-alist
+   '((:help-echo origin code message oneliner) (:eol oneliner)
+	 (:eldoc origin code message) (:eldoc-echo origin code oneliner)
+	 (t origin code oneliner)))
+ '(flymake-mode-line-counter-format
+   '("[" flymake-mode-line-error-counter
+	 flymake-mode-line-warning-counter flymake-mode-line-note-counter
+	 "]"))
+ '(flymake-mode-line-format
+   '(" " flymake-mode-line-title flymake-mode-line-exception
+	 flymake-mode-line-counters))
  '(marginalia-align 'left)
  '(marginalia-mode t)
  '(markdown-enable-highlighting-syntax t)
@@ -110,17 +120,11 @@
 					 "https://github.com/Greybeard-Entertainment/disposable-key.git"
 					 :branch "barba")
 	 (eglot-x :url "https://github.com/nemethf/eglot-x" :branch "main")))
- '(rust-ts-flymake-command '("cargo" "clippy"))
- '(safe-local-variable-values
-   '((jinx-local-words . "Ok Recurse el fn frac impl todo")
-	 (jinx-local-words . "Fira Plex gmail")
-	 (jinx-local-words . "Fira Plex el gmail")
-	 (jinx-local-words
-	  . "DEs Difftastic Greybeard Petrosyan barba devs dwim emph")))
+ '(rust-ts-flymake-command '("cargo" "clippy") nil nil "Customized with use-package rust-ts-mode")
  '(show-trailing-whitespace t)
  '(tabby-api-url "\"http://localhost:8080\"")
- '(tool-bar-mode nil)
- '(vertico-mode t nil nil "Customized with use-package vertico")
+ '(tool-bar-mode t)
+ '(vertico-mode t nil nil "Customized with use-package Vertico")
  '(which-key-allow-imprecise-window-fit t)
  '(which-key-compute-remaps t)
  '(which-key-ellipsis "...")
@@ -133,10 +137,7 @@
  '(yas-global-mode t)
  '(yas-snippet-dirs
    '("/home/app/.config/emacs/snippets" yasnippet-snippets-dir
-	 "/home/app/.config/emacs/elpa/elpy-20240109.1445/snippets/"))
- '(zoom-minibuffer-preserve-layout nil)
- '(zoom-mode t nil (zoom))
- '(zoom-size '(100 . 24)))
+	 "/home/app/.config/emacs/elpa/elpy-20240109.1445/snippets/")))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -154,4 +155,4 @@
  '(font-lock-keyword-face ((t (:weight bold :family "Ubuntu Mono"))))
  '(org-table ((t (:foreground "White" :family "VictorMono Nerd Font")))))
 
-(put 'secrets-mode 'disabled nil)
+;;; init.el ends here

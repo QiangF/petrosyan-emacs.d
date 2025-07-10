@@ -67,7 +67,8 @@
   :bind
   (:map c-mode-base-map
 		("C-d" . kill-dwim))
-  :hook (c-mode . eglot))
+  ;; :hook (c-mode . eglot)
+  :hook (c-mode . lsp))
 
 (use-package org-elp
   :ensure t
@@ -194,7 +195,9 @@
   :hook (rust-ts-mode . subword-mode)
   :hook (rust-ts-mode . apheleia-mode)
   :hook (rust-ts-mode . completion-preview-mode)
-  :hook (rust-ts-mode . treesit-fold-mode))
+  :hook (rust-ts-mode . treesit-fold-mode)
+  :custom
+  (rust-ts-flymake-command '("cargo" "clippy")))
 
 (use-package rust-mode
   :init
@@ -274,7 +277,7 @@
 	  (insert "\\(\\)")))
 
   (defun undollar ()
-	"Remove the obsolete LaTeX $ math mode delineation."
+	"Remove the obsolete LaTeX $ mathematics mode delineation."
 	(interactive)
 	(if (texmathp)
 		(progn (save-excursion (search-backward "$")
@@ -362,5 +365,5 @@
 ;;; major-modes.el ends here
 
 ;; Local Variables:
-;; jinx-local-words: "clippy eglot workspaceFolder"
+;; jinx-local-words: "Okular cdr clippy eglot eqref ispell pdf setcar setq tex tsx workspaceFolder"
 ;; End:
