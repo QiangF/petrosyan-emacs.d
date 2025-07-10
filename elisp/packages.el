@@ -57,7 +57,7 @@
 	:transient-non-suffix 'transient-do-warn
 	["Navigation"
 	 ("n" "Next conflict" smerge-next)
-	 ("p" "Previous conflict" smerge-previous)]
+	 ("p" "Previous conflict" smerge-prev)]
 	["Conflict resolution"
 	 ("<up>" "Keep upper (TODO, figure out if it's ours or theirs)" smerge-keep-upper)
 	 ("<down>" "Keep lower (TODO, figure out if it's ours or theirs)" smerge-keep-lower)
@@ -118,7 +118,6 @@
   :ensure t
   :config
   (dirvish-override-dired-mode))
-
 
 (use-package dape
   :ensure t)
