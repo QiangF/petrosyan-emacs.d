@@ -128,6 +128,9 @@
   :after lsp
   :ensure t)
 
+(use-package edit-indirect
+  :ensure t)
+
 (use-package dap-mode
   :ensure t
   :config
