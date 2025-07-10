@@ -251,10 +251,6 @@
   :functions texmathp TeX-add-symbols
   ;; :hook (tex-mode . (lambda () (setq ispell-parser 'tex)))
   :config
-  (defvar reftex-label-alist)
-  (defvar reftex-plug-into-AUCTeX)
-  (defvar ispell-parser)
-  (defvar tex-mode-map)
   (setq reftex-label-alist '((nil ?e nil "~\\eqref{%s}" nil nil)))
   (setq reftex-plug-into-AUCTeX t)
 
