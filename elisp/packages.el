@@ -387,7 +387,10 @@
   :ensure t)
 
 (use-package treesit-fold
-  :ensure t)
+  :ensure t
+  :bind
+  (:map treesit-fold-mode-map
+		("C-." . treesit-fold-toggle)))
 
 (use-package reader
   :init
