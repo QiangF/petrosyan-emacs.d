@@ -26,14 +26,17 @@
   :init
   (add-to-list 'completion-at-point-functions #'cape-file))
 
-(use-package kind-icon
-  :ensure t
-  :after corfu
-  :custom
-  (kind-icon-blend-background t)
-  (kind-icon-default-face 'corfu-default) ; only needed with blend-background
-  :config
-  (add-to-list 'corfu-margin-formatters #'kind-icon-margin-formatter))
+(use-package whitespace
+  :ensure nil ; built-in
+  :bind
+  ("C-c w" . whitespace-cleanup))
+
+(use-package flymake
+  :ensure nil  ; built-in
+  :bind
+  ("<C-[>" . flymake-show-project-diagnostics)
+  ("C-{" . consult-flymake)
+  :hook (prog-mode . flymake-mode))
 
 (use-package docker-compose-mode
   :disabled
