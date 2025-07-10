@@ -174,10 +174,6 @@
   :hook (emacs-lisp-mode . highlight-defined-mode))
 
 (use-package elisp-autofmt
-  :commands (elisp-autofmt-mode elisp-autofmt-buffer)
-  :hook (emacs-lisp-mode . elisp-autofmt-mode))
-
-(use-package elisp-autofmt
   :ensure t
   :commands (elisp-autofmt-mode elisp-autofmt-buffer)
   :hook (emacs-lisp-mode . elisp-autofmt-mode)
