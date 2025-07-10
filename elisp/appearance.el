@@ -214,6 +214,10 @@
   ;; Enable in all Eshell buffers.
   (eshell-syntax-highlighting-global-mode +1))
 
+(use-package flyover
+  :ensure t
+  :init (setq flyover-checkers '(flymake)))
+
 (add-hook 'prog-mode-hook 'display-line-numbers-mode)
 
 ;; Emacs 30 and newer: Disable Ispell completion function. As an alternative,

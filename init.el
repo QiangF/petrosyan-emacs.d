@@ -85,7 +85,7 @@
 		 elpygen elsa embark-consult emmet-mode eshell-git-prompt
 		 eshell-syntax-highlighting expreg fancy-compilation
 		 flymake-actionlint flymake-hadolint flymake-languagetool
-		 flymake-proselint forge gcmh git-grep helpful
+		 flymake-proselint flyover forge gcmh git-grep helpful
 		 highlight-defined highlight-indent-guides jinx json-mode
 		 key-quiz kind-icon kotlin-mode langtool languagetool logview
 		 lsp-ui magit-file-icons magit-todos marginalia mmm-mode
