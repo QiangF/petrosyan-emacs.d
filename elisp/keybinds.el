@@ -1,4 +1,4 @@
-;;; keybindings --- my personal key binds.
+;;; keybindings --- my personal key binds.  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
