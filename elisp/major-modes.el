@@ -175,9 +175,14 @@
   :hook (emacs-lisp-mode . highlight-defined-mode))
 
 (use-package elisp-autofmt
-  :ensure t
   :commands (elisp-autofmt-mode elisp-autofmt-buffer)
   :hook (emacs-lisp-mode . elisp-autofmt-mode))
+
+(use-package elisp-autofmt
+  :ensure t
+  :commands (elisp-autofmt-mode elisp-autofmt-buffer)
+  :hook (emacs-lisp-mode . elisp-autofmt-mode)
+  :hook (emacs-lisp-mode . completion-preview-mode))
 
 (use-package rust-ts-mode
   :ensure nil
