@@ -103,6 +103,17 @@
   :after consult
   :ensure t)
 
+(use-package consult-compile-multi
+  :ensure t)
+
+(use-package hl-todo
+  :ensure t
+  :config
+  (hl-todo-mode +1))
+
+(use-package consult-todo
+  :ensure t)
+
 (use-package vertico
   :ensure t
   :custom
