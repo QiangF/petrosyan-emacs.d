@@ -302,10 +302,6 @@
 			   (setq TeX-electric-math t)
 			   (turn-on-reftex)))
 		 )
-  :bind
-  (:map tex-mode-map
-		("s-u" . undollar)
-		("C-4" . insert-math-env))
   :custom
   (TeX-source-correlate-mode t)
   (TeX-source-correlate-start-server t))
