@@ -194,14 +194,17 @@
 		("C-c i o" . my:rust:ok)
 		("C-c p" . my:rust:pub))
   :hook (rust-ts-mode . aggressive-indent-mode)
-
-  :hook (rust-ts-mode . eglot-ensure)
-  ;; :hook (rust-ts-mode . lsp)
+  ;; :hook (rust-ts-mode . eglot-ensure)
+  :hook (rust-ts-mode . lsp)
   :hook (rust-ts-mode . subword-mode)
-  ;; :hook (rust-ts-mode . apheleia-mode)
-  )
+  :hook (rust-ts-mode . apheleia-mode)
+  :hook (rust-ts-mode . completion-preview-mode))
 
 (use-package rust-mode
+  :init
+  (setq rust-mode-treesitter-derive t))
+
+(use-package rustic
   :ensure t)
 
 (use-package projectile
