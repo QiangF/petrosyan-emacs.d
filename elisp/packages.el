@@ -378,6 +378,15 @@
 (use-package key-quiz
   :ensure t)
 
+(use-package treesit-fold
+  :ensure t)
+
+(use-package reader
+  :init
+  (setq package-vc-allow-build-commands t)
+  :vc (:url "https://codeberg.org/divyaranjan/emacs-reader"
+  			:make "all"))
+
 (provide 'packages)
 ;;; packages.el ends here
 
