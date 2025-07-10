@@ -310,6 +310,7 @@
 
 (use-package cdlatex
   :ensure t
+  :after tex
   :bind (:map cdlatex-mode-map
 			  ("(" . LaTeX-insert-left-brace)
 			  ("[" . LaTeX-insert-left-brace)
