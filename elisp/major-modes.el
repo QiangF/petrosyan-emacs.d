@@ -348,10 +348,6 @@
   :config
   :bind (:map elpy-mode-map ("M-q" . elpy-format-code)))
 
-(use-package tabby-mode
-  :custom (tabby-api-url "http://localhost:8080")
-  :ensure t)
-
 (use-package elpygen
   :after elpy
   :ensure t)
