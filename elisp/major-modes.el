@@ -108,7 +108,6 @@
   :ensure t
   :bind
   (:map lsp-mode-map
-		("C-." . xref-find-definitions)
 		("C-c C-r" . lsp-rename)
 		("C-<return>" . lsp-execute-code-action)
 		("C-c m" . lsp-rust-analyzer-open-cargo-toml)
@@ -198,7 +197,8 @@
   :hook (rust-ts-mode . lsp)
   :hook (rust-ts-mode . subword-mode)
   :hook (rust-ts-mode . apheleia-mode)
-  :hook (rust-ts-mode . completion-preview-mode))
+  :hook (rust-ts-mode . completion-preview-mode)
+  :hook (rust-ts-mode . treesit-fold-mode))
 
 (use-package rust-mode
   :init
