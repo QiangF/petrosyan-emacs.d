@@ -76,7 +76,8 @@
   ("M-l" . avy-goto-char)
   ("M-g c" . avy-goto-char)
   ("M-g M-g" . avy-goto-line)
-  ("M-g m" . avy-pop-mark))
+  ("M-g m" . avy-pop-mark)
+  ("<mouse-8>" . avy-pop-mark))
 
 (use-package apheleia
   :ensure t
