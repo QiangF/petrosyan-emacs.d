@@ -39,6 +39,7 @@
   :bind
   ("C-<f11>" . olivetti-mode)
   ("C-S-<f11>" . variable-pitch-mode))
+
 (use-package scopeline
   :ensure t
   :delight
