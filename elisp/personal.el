@@ -112,6 +112,12 @@
   (interactive)
   (eq (line-beginning-position) 1))
 
+(defun unfill-paragraph ()
+  "Takes a multi-line paragraph and makes it into a single line of text."
+  (interactive)
+  (let ((fill-column (point-max)))
+    (fill-paragraph nil)))
+
 (when (eq system-type 'darwin)
   (progn
     (customize-set-value 'mac-command-modifier 'super)

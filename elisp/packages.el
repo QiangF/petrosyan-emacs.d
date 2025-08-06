@@ -100,7 +100,6 @@
   ("<f7>" . disposable-key-bind)
   ("<f8>" . disposable-key-bind)
   ("<f9>" . disposable-key-bind)
-  ("<C-i>" . disposable-key-bind)		;For some reason this doesn't work.
   ("C-;" . disposable-key-bind)
   ("C-." . disposable-key-bind)
   ("C-," . disposable-key-bind)
@@ -134,9 +133,11 @@
   :config
   (jinx--load-module)
   (make-thread #'(lambda()(jinx--mod-dict "any-lang") "my/jinx-init"))
-  :hook (emacs-startup . global-jinx-mode)
-  :bind (("M-$" . jinx-correct)
-		 ("C-M-$" . jinx-languages)))
+  :hook
+  (emacs-startup . global-jinx-mode)
+  :bind
+  (("M-$" . jinx-correct)
+   ("C-M-$" . jinx-languages)))
 
 (use-package crdt
   :ensure t
@@ -146,9 +147,10 @@
 (use-package color-identifiers-mode
   :ensure t
   :delight
-  :hook (emacs-lisp-mode . color-identifiers-mode)
-  :hook (python-mode . color-identifiers-mode)
-  :hook (rust-ts-mode . color-identifiers-mode))
+  :hook
+  (emacs-lisp-mode . color-identifiers-mode)
+  (python-mode . color-identifiers-mode)
+  (rust-ts-mode . color-identifiers-mode))
 
 (use-package helpful
   :ensure t
@@ -170,7 +172,8 @@
 (use-package electric-operator
   :ensure t
   :disabled
-  :hook (python-mode . electric-operator-mode))
+  :hook
+  (python-mode . electric-operator-mode))
 
 (use-package treemacs
   :ensure t
@@ -235,7 +238,6 @@
   (sp-wrap-entire-symbol 'globally)
   :hook
   (prog-mode . smartparens-mode)
-  :hook
   (org-mode . smartparens-mode)
   :config
   (transient-define-prefix sp-transient--left ()
@@ -398,7 +400,7 @@
   :init
   (setq package-vc-allow-build-commands t)
   :vc (:url "https://codeberg.org/divyaranjan/emacs-reader"
-  			:make "all"))
+			:make "all"))
 
 (provide 'packages)
 ;;; packages.el ends here
