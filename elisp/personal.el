@@ -18,10 +18,6 @@
   :bind
   ("C-x 4 d" . eldoc-doc-buffer))
 
-;; (defun display-ansi-colors ()
-;;   (interactive)
-;;   (ansi-color-apply-on-region (point-min) (point-max)))
-
 (defun ansi-colour-no-modify()
   "Colourise the display of a buffer using `tty-format'."
   (interactive)

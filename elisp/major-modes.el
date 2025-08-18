@@ -274,7 +274,8 @@
 		  (insert "\\)")
 		  (goto-char start)
 		  (insert "\\("))
-	  (insert "\\(\\)")))
+	  (progn (insert "\\("))
+	  (save-excursion (insert "\\)"))))
 
   (defun undollar ()
 	"Remove the obsolete LaTeX $ mathematics mode delineation."
@@ -303,7 +304,8 @@
 		 )
   :custom
   (TeX-source-correlate-mode t)
-  (TeX-source-correlate-start-server t))
+  (TeX-source-correlate-start-server t)
+  (TeX-electric-math '("\\(" . "\\)")))
 
 (use-package cdlatex
   :ensure t
@@ -324,12 +326,15 @@
 			  ("⅛" . my:LaTeX-insert-frac)
 			  ("⅔" . my:LaTeX-insert-frac)
 			  ("$" . insert-math-env)
+			  ("<C-i>" . indent-for-tab-command)
 			  ;; ("s-]" . org-ref-helm-insert-ref-link)
 			  ;; ("s-[" . org-ref-helm-insert-label-link)
 			  )
   :custom
   (cdlatex-paired-parens "")
-  (cdlatex-use-dollar-to-ensure-math nil))
+  (cdlatex-use-dollar-to-ensure-math nil)
+  :hook
+  (LaTeX-mode . cdlatex-mode))
 
 (use-package dotenv-mode
   :ensure t)
