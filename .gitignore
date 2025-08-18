@@ -26,3 +26,8 @@ session.*
 /elpaca/
 *.el#
 /.DS_Store
+/elisp-autofmt-cache/
+/forge-database.sqlite
+/elisp/*.elc
+/ellama-sessions/
+/projects
