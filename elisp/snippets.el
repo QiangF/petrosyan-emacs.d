@@ -8,7 +8,8 @@
 (use-package yasnippet
   :ensure t
   :config
-  (yas-global-mode 1))
+  (yas-global-mode 1)
+  :bind ("<C-i>" . indent-for-tab-command))
 
 (use-package yasnippet-snippets
   :ensure t)
