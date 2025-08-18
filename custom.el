@@ -5,8 +5,7 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(TeX-view-program-selection
-   '(((output-dvi has-no-display-manager) "dvi2tty")
-	 ((output-dvi style-pstricks) "dvips and gv") (output-dvi "xdvi")
+   '(((output-dvi style-pstricks) "dvips and gv") (output-dvi "xdvi")
 	 (output-pdf "Okular") (output-html "xdg-open")))
  '(blink-cursor-blinks 3)
  '(blink-cursor-interval 0.3)
@@ -25,8 +24,6 @@
 	 "2aa1d824591abcb14d7e6ed285043e82eaeae5e784efd34bda22b27301bf629b"
 	 "c7fb1c0e2ebdfb73f0ccee8e536ba1978aa02dac17e2a18fd79e8ed6cbb3dcbf"
 	 default))
- '(eglot-code-action-indications '(mode-line))
- '(eglot-code-action-indicator "⚡")
  '(enable-local-variables :all)
  '(flymake-diagnostic-format-alist
    '((:help-echo origin code message oneliner) (:eol oneliner)
