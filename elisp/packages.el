@@ -178,7 +178,7 @@
 (use-package treemacs
   :ensure t
   :bind
-  ("s-t" . treemacs-select-window))
+  ("M-t" . treemacs-select-window))
 
 (use-package aggressive-indent
   :ensure t
@@ -204,7 +204,7 @@
 	:transient-suffix 'transient--do-stay
 	:transient-non-suffix 'transient--do-exit
 	[["String inflection"
-	  ("c" "Capitalise" string-inflection-capital-underscore)
+	  ("c" "Capitalise" string-inflection-capital-snake-case)
 	  ("C" "PascalCase" string-inflection-camelcase)
 	  ("C-c" "(lower)camelCase" string-inflection-lower-camelcase)
 	  ("l" "downcase word" downcase-dwim)
@@ -340,7 +340,6 @@
 
 (use-package multiple-cursors
   :ensure t
-  :disabled
   :defer t
   :bind
   ("M-m" . multicursor-transient)
@@ -380,6 +379,8 @@
   (setopt ellama-provider
 		  (make-llm-ollama
 		   :chat-model "codestral" :embedding-model "codestral")))
+
+
 
 (use-package buffer-name-relative
   :ensure t
