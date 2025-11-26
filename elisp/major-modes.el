@@ -67,8 +67,9 @@
   :bind
   (:map c-mode-base-map
 		("C-d" . kill-dwim))
-  ;; :hook (c-mode . eglot)
-  :hook (c-mode . lsp))
+  :hook (c-mode . eglot)
+  ;; :hook (c-mode . lsp)
+  )
 
 (use-package org-elp
   :ensure t
@@ -105,24 +106,24 @@
   :bind
   ("C-M-s" . consult-eglot-symbols))
 
-(use-package lsp-mode
-  :ensure t
-  :bind
-  (:map lsp-mode-map
-		("C-c C-r" . lsp-rename)
-		("C-<return>" . lsp-execute-code-action)
-		("C-c m" . lsp-rust-analyzer-open-cargo-toml)
-		("C-c f" . lsp-format-buffer))
-  :custom
-  (lsp-inlay-hint-enable t)
-  (lsp-rust-analyzer-closure-return-type-hints "with_block")
-  (lsp-rust-analyzer-display-chaining-hints t)
-  (lsp-rust-analyzer-display-closure-return-type-hints t)
-  (lsp-completion-enable nil)
-  (lsp-rust-analyzer-cargo-watch-command "clippy")
-  :hook
-  (lsp-mode . lsp-inlay-hints-mode)
-  (lsp-mode . yas-minor-mode))
+;; (use-package lsp-mode
+;;   :ensure t
+;;   :bind
+;;   (:map lsp-mode-map
+;; 		("C-c C-r" . lsp-rename)
+;; 		("C-<return>" . lsp-execute-code-action)
+;; 		("C-c m" . lsp-rust-analyzer-open-cargo-toml)
+;; 		("C-c f" . lsp-format-buffer))
+;;   :custom
+;;   (lsp-inlay-hint-enable t)
+;;   (lsp-rust-analyzer-closure-return-type-hints "with_block")
+;;   (lsp-rust-analyzer-display-chaining-hints t)
+;;   (lsp-rust-analyzer-display-closure-return-type-hints t)
+;;   (lsp-completion-enable nil)
+;;   (lsp-rust-analyzer-cargo-watch-command "clippy")
+;;   :hook
+;;   (lsp-mode . lsp-inlay-hints-mode)
+;;   (lsp-mode . yas-minor-mode))
 
 (use-package lsp-ui
   :after lsp
@@ -156,12 +157,6 @@
 	(setq dap-default-terminal-kind "integrated") ;; Make sure that terminal programs open a term for I/O in an Emacs buffer
 	(dap-auto-configure-mode +1)))
 
-(use-package lsp-treemacs
-  :ensure t
-  :bind
-  (:map lsp-mode-map
-		("C-`" . lsp-treemacs-errors-list)))
-
 (use-package web-mode
   :ensure t)
 
@@ -190,8 +185,8 @@
 		("C-c i o" . my:rust:ok)
 		("C-c p" . my:rust:pub))
   :hook (rust-ts-mode . aggressive-indent-mode)
-  ;; :hook (rust-ts-mode . eglot-ensure)
-  :hook (rust-ts-mode . lsp)
+  :hook (rust-ts-mode . eglot-ensure)
+  ;; :hook (rust-ts-mode . lsp)
   :hook (rust-ts-mode . subword-mode)
   :hook (rust-ts-mode . apheleia-mode)
   :hook (rust-ts-mode . completion-preview-mode)
@@ -202,9 +197,6 @@
 (use-package rust-mode
   :init
   (setq rust-mode-treesitter-derive t))
-
-(use-package rustic
-  :ensure t)
 
 (use-package projectile
   :delight
