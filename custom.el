@@ -14,7 +14,7 @@
 	 (other . "gnu")))
  '(cua-normal-cursor-color 'bar)
  '(cursor-type 'box)
- '(custom-enabled-themes '(app-monochrome-themes-light-theme))
+ '(custom-enabled-themes '(app-monochrome-themes-dark-theme))
  '(custom-safe-themes
    '("8875c365379c51bd7a0685cab960130e45bd9fe357b874144ef460876fd5d5c9"
 	 "eb82070cdd14be1f32fc49de6c1ffff0f972a033d95b641e60d073b3e7a51951"
@@ -97,4 +97,4 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- )
+ '(default ((t (:inherit nil :extend nil :stipple nil :background "grey12" :foreground "white" :inverse-video nil :box nil :strike-through nil :overline nil :underline nil :slant normal :weight regular :height 98 :width normal :foundry "DAMA" :family "UbuntuMono Nerd Font")))))
