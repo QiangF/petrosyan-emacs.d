@@ -137,6 +137,18 @@
 		(forward-to-indentation 0)
 	  (end-of-visual-line))))
 
+(defun steno-extract-other-window ()
+  "Mark current word and extract it into a list in the other window"
+  (interactive)
+  (kill-word 1)
+  (yank)
+  (other-window 1)
+  (end-of-buffer)
+  (yank)
+  (insert "\n")
+  (other-window 1))
+
+
 (defun kill-dwim ()
   "Kill smartly.
 
