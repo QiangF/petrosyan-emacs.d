@@ -309,10 +309,11 @@
   :ensure t
   :bind ("C-x g" . magit-status)
   :custom
-  (magit-section-visibility-indicator '("…" . t))
   (magit-revision-fill-summary-line 120)
   (magit-revision-show-gravatars t)
   (magit-revision-use-gravatar-kludge t))
+
+
 
 (use-package magit-todos
   :after magit

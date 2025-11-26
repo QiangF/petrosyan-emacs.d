@@ -30,5 +30,6 @@
 (global-set-key (kbd "s-S-w") 'delete-other-windows)
 (global-set-key (kbd "s-d") 'bookmark-set)
 (global-set-key (kbd "M-Q") 'unfill-paragraph)
+
 (provide 'keybinds)
 ;;; keybinds.el ends here
